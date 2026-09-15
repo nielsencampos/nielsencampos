@@ -1,6 +1,7 @@
 # Nielsen Campos
-Building Scalable Backend Systems
-I design and build distributed services, high-throughput APIs, and production-grade platforms using Python, AWS, and modern architectures.
+Data Platform Engineer & Technical Lead
+
+I architect data platforms and lead the teams that build them — from large-scale ingestion pipelines to the backend services and AI agent systems built on top, using Python, Snowflake, AWS, and modern distributed architectures.
 
 ## 🚀 Featured Projects
 
@@ -13,23 +14,14 @@ Production-ready CRUD API showcasing clean layered architecture and conscious de
 
 🔗 https://github.com/nielsencampos/dummy-user-manager
 
-### Chess Reporter *(in development)*
-Modular backend system for chess game analysis built with Python and domain-driven design.
-- PGN processing and structured event pipelines
-- Engine evaluation and position-level analytics
-- Domain-driven design and graph-based modeling
-- DuckDB-based analytical storage
-
-🔗 https://github.com/nielsencampos/chess-reporter
-
 ## ⚙️ Tech Stack
 - Python • FastAPI • Pydantic
+- Snowflake • dbt • Airflow
 - AWS • Docker • Kubernetes
-- Kafka • DuckDB • Airflow
-- GitHub Actions • CI/CD
+- Kafka • DuckDB • GitHub Actions
 
 ## 🧠 Focus
+- Data Platform Architecture & Leadership
 - Backend Systems & APIs
-- Scalable Architectures
-- System Design & Distributed Services
-- Event-Driven & Streaming Systems
+- AI Agent Systems
+- Distributed, Event-Driven & Streaming Architectures
