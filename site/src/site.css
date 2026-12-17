@@ -62,3 +62,40 @@
   color: var(--sl-color-gray-3);
   text-align: center;
 }
+
+/* The logo of a topic, on a light tile so a dark brand color reads in the dark theme too. */
+.cv-logo {
+  display: inline-block;
+  vertical-align: middle;
+  background: #fff;
+  border-radius: 0.3em;
+  padding: 0.15em;
+  box-sizing: content-box;
+}
+
+.cv-logo-small {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.cv-logo-large {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.4rem;
+}
+
+.cv-topic {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cv-topic p {
+  margin: 0;
+  color: var(--sl-color-gray-3);
+}
+
+.cv-trademarks {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}

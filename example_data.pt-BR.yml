@@ -46,9 +46,6 @@ content:
 interests:
   hiking: {name: Trilhas}
   piano: {name: Piano}
-topics:
-  Data Quality:
-    explain: Checagens que barram dados ruins antes que alguém os use.
 linkedin:
   about: |-
     Oito anos de pipelines em Python e SQL, na AWS e no Snowflake.

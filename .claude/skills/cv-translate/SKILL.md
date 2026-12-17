@@ -33,8 +33,9 @@ not a word-for-word copy of the English, and never a different fact.
 
 The keys are those of `cv.i18n.source_texts` (`src/cv/i18n.py`): headline,
 tagline, pitch, work mode, summaries, titles, locations, bullets, degrees,
-languages, content roles and descriptions, interests, topic explanations and
-`linkedin.about`, by item id. The other languages are those of `cv.toml`
+languages, content roles and descriptions, interests and `linkedin.about`,
+by item id. The explanations of the topics are not data: `/cv-explain` writes
+them in `topics/`. The other languages are those of `cv.toml`
 after the first one. List the keys to work on, by name only (no text is
 printed):
 

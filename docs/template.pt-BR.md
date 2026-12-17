@@ -75,6 +75,11 @@ Três regras valem para todo item:
 - **`todo`**: uma pergunta em aberto sobre um item, como um número que falta. Enquanto houver uma,
   o build para e diz onde.
 
+Cada tópico também precisa da sua explicação em `topics/`, em todas as línguas: arquivos públicos
+de conhecimento geral, não dados, com o logotipo do produto quando houver um. Muitos já estão lá;
+para um novo, a skill `/cv-explain` faz o rascunho dos três arquivos
+([ADR 0007](adr/0007-topic-explanations.pt-BR.md)).
+
 A foto é pública: coloque-a em `assets/photo.png` e defina `identity.photo: assets/photo.png`.
 
 ### Traduções

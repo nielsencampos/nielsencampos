@@ -72,6 +72,10 @@ Three rules hold for every item:
 - **`todo`**: an open question about an item, such as a missing number. While there is one, the
   build stops and says where.
 
+Each topic also needs its explanation in `topics/`, in every language: public files of general
+knowledge, not data, with the product's logo when it has one. Many are already there; for a new
+one, the `/cv-explain` skill drafts the three files ([ADR 0007](adr/0007-topic-explanations.md)).
+
 The photo is public: put it in `assets/photo.png` and set `identity.photo: assets/photo.png`.
 
 ### Translations

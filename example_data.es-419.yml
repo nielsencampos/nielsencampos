@@ -47,9 +47,6 @@ content:
 interests:
   hiking: {name: Senderismo}
   piano: {name: Piano}
-topics:
-  Data Quality:
-    explain: Controles que detienen los datos malos antes de que alguien los use.
 linkedin:
   about: |-
     Ocho años de pipelines en Python y SQL, en AWS y Snowflake.

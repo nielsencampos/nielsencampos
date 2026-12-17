@@ -174,9 +174,8 @@ def test_translated_texts(src: Source) -> None:
     assert pt.content[0].role == "Autor"
     assert pt.interests[0].name == "Trilhas"
     assert pt.education[0].degree == "Bacharelado em Ciência da Computação"
-    assert (
-        pt.topics["data"][1].explain == "Checagens que barram dados ruins antes que alguém os use."
-    )
+    assert pt.topics["data"][1].topic == "Data Quality"  # a name: the same in every language
+    assert pt.topics["data"][1].slug == "data-quality"
     assert pt.linkedin_about.startswith("Oito anos")
 
 
@@ -361,7 +360,7 @@ def test_readme_with_empty_sections(tmp_path: Path) -> None:
             exp["stack"] = []
 
     def translate(t: dict[str, Any]) -> None:
-        for key in ("projects", "education", "languages", "content", "topics"):
+        for key in ("projects", "education", "languages", "content"):
             del t[key]
 
     s = source(tmp_path, edit, translations={"pt-BR": translate, "es-419": translate})

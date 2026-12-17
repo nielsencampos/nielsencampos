@@ -255,7 +255,7 @@ class Topic(Model):
     # own evidence.
     evidence: Text | None = None
     tier: Literal["primary", "secondary"] | None = None
-    explain: Text | None = None
+    # The explanation is general knowledge, not data: topics/<slug>.md (cv.topics).
 
 
 TopicEntry = Annotated[Topic, BeforeValidator(lambda v: {"topic": v} if isinstance(v, str) else v)]

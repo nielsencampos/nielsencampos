@@ -25,6 +25,8 @@ content/
       skills.txt           one per line, without the ones still being studied
       languages.txt
       interests.txt
+    topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)
+  logos/<file>.svg         the logos of those topics, from topics/logos/
 README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
@@ -38,7 +40,7 @@ JSON, porque el sitio (Astro) lo lee de forma nativa. Cada archivo es un `Resume
 
 | Clave | Qué |
 |---|---|
-| `format` | versión de la forma (2) |
+| `format` | versión de la forma (3) |
 | `version` | el tag de versión del build (`cv.version.tag()`), que se muestra en el pie del sitio |
 | `lang`, `size`, `tags`, `channel`, `build_date` | cómo se hizo la selección |
 | `identity` | exactamente los campos públicos: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links` y `location` ("Ciudad, Estado, País · Remoto", derivado de la dirección) |
@@ -47,7 +49,7 @@ JSON, porque el sitio (Astro) lo lee de forma nativa. Cada archivo es un `Resume
 | `projects` | solo los que tienen una viñeta de este tamaño y estos tags |
 | `education` | sin fechas ni nota (esas son opciones `--show` del PDF) |
 | `certifications` | con `expired`, calculado sobre `build_date` |
-| `languages`, `skills`, `content`, `interests`, `topics` | `topics` conservan su `tier` y su `explain` |
+| `languages`, `skills`, `content`, `interests`, `topics` | `topics` conservan su `tier` y reciben el `slug` de su explicación |
 | `linkedin_about` | el Acerca de tal como está escrito, sin pitch ni el bloque de temas |
 
 Nada más de `identity` puede llegar a estos archivos: `PublicIdentity` no tiene ningún campo para

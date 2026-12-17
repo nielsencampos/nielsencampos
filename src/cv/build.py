@@ -14,7 +14,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from cv import i18n, linkedin, pdf, readme, repository, version
+from cv import i18n, linkedin, pdf, readme, repository, topics, version
 from cv.config import Config
 from cv.errors import BuildError
 from cv.labels import labels
@@ -26,7 +26,8 @@ from cv.select import Channel, Resume, Translations, select
 
 # Bumped when the shape of the JSON in content/ changes, so the site can tell.
 # 2: "version", the tag of the build (the site shows it in its footer).
-CONTENT_FORMAT = 2
+# 3: topics have a "slug" and no "explain"; their explanations are in <lang>/topics/<slug>.json.
+CONTENT_FORMAT = 3
 # The checkout this package runs from: where docs/ is.
 REPOSITORY = Path(__file__).resolve().parents[2]
 
@@ -142,7 +143,8 @@ def public_pdf(lang: str, size: Size) -> str:
 
 def build_public(src: Source, out: Path) -> list[Path]:
     """content/<lang>/<size>.json, content/<lang>/labels.json, content/<lang>/linkedin/*.txt,
-    README[.<lang>].md and build/release/cv-<size>.<lang>.pdf (no tags, no --show).
+    content/<lang>/topics/<slug>.json with content/logos/ (cv.topics), README[.<lang>].md and
+    build/release/cv-<size>.<lang>.pdf (no tags, no --show).
 
     content/ and build/release/ are generated: they are emptied first, so nothing stale (a removed
     item) stays."""
@@ -180,6 +182,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
         guide = repository.blob(where, template_doc(lang))
         path.write_text(readme.render(short, links, src.version, pdfs, guide), encoding="utf-8")
         written.append(path)
+    written += topics.write(src.data, src.config, content)
     return written
 
 

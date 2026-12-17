@@ -182,7 +182,8 @@ def test_forbidden_terms_match_whole_words(tmp_path: Path) -> None:
         d["experience"][0]["id"] = "acme-senior"  # a whole word: ids end up in file names
         d["experience"][0]["stack"].append("Acme")  # only this one
 
-    assert messages(run(tmp_path, edit)) == [
+    # Not strict: Leadership has no explanation in topics/ either, a warning here.
+    assert [m for m in messages(run(tmp_path, edit, strict=False)) if m.startswith("error")] == [
         "error: experience[0].id: mentions a forbidden term ('Acme')",
         "error: experience[0].stack[4]: mentions a forbidden term ('Acme')",
     ]
@@ -193,7 +194,8 @@ def test_topic_without_evidence(tmp_path: Path) -> None:
         d["topics"]["data"] += ["Kafka", {"topic": "Leadership", "evidence": "Led a team"}]
         d["linkedin"]["about"] += "\nKafka"  # the About does not prove anything
 
-    assert messages(run(tmp_path, edit)) == [
+    # Not strict: Leadership has no explanation in topics/ either, a warning here.
+    assert [m for m in messages(run(tmp_path, edit, strict=False)) if m.startswith("error")] == [
         "error: topics.data[Kafka]: the topic 'Kafka' is not in any bullet, stack, skill or "
         "summary",
         "error: topics.data[Leadership]: its evidence 'Led a team' is not in any bullet, stack, "
@@ -218,7 +220,8 @@ def test_about_does_not_repeat_the_pitch(tmp_path: Path) -> None:
     def edit(d: dict[str, Any]) -> None:
         d["linkedin"]["about"] = d["identity"]["pitch"] + "\n\n" + d["linkedin"]["about"]
 
-    assert messages(run(tmp_path, edit)) == [
+    # Not strict: Leadership has no explanation in topics/ either, a warning here.
+    assert [m for m in messages(run(tmp_path, edit, strict=False)) if m.startswith("error")] == [
         "error: linkedin.about: starts with identity.pitch, which the build already adds"
     ]
 

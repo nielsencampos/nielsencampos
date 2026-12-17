@@ -9,7 +9,7 @@ from typing import Any, cast
 import yaml
 from pydantic import ValidationError
 
-from cv import checks, i18n
+from cv import checks, i18n, topics
 from cv.checks import Problem
 from cv.config import Config
 from cv.schema import CVData
@@ -113,10 +113,11 @@ def check_translation(data: CVData, path: Path, strict: bool) -> list[Problem]:
 
 
 def validate(path: Path, config: Config, strict: bool = False) -> Report:
-    """The whole check: schema, cross-item rules and translations. Raises DataError when the main
-    file cannot be read at all."""
+    """The whole check: schema, cross-item rules, translations and the explanations of the topics.
+    Raises DataError when the main file cannot be read at all."""
     data = load_data(path)
     report = Report(data, checks.check(data))
     for lang in config.translations:
         report.problems += check_translation(data, i18n.translation_file(path, lang), strict)
+    report.problems += topics.check(data, config, strict)
     return report
