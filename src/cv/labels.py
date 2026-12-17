@@ -1,0 +1,111 @@
+"""The words the build writes itself, per language: month names, section titles, small labels.
+
+Everything a person writes lives in data.yml and its translations; this table only holds what
+the generator adds around it. A language in cv.toml without an entry here stops the build.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from cv.errors import BuildError
+
+
+@dataclass(frozen=True)
+class Labels:
+    # The name of the language in itself, for the links between the READMEs.
+    self_name: str
+    months: tuple[str, ...]
+    present: str
+    experience: str
+    projects: str
+    education: str
+    certifications: str
+    skills: str
+    languages: str
+    interests: str
+    content: str
+    topics: str
+    client: str
+    stack: str
+    learning: str
+    valid_through: str
+    expired: str
+    read_in: str
+
+
+LABELS: dict[str, Labels] = {
+    "en": Labels(
+        self_name="English",
+        months=tuple(
+            ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        ),
+        present="Present",
+        experience="Experience",
+        projects="Projects",
+        education="Education",
+        certifications="Certifications",
+        skills="Skills",
+        languages="Languages",
+        interests="Interests",
+        content="Content",
+        topics="Topics",
+        client="Client",
+        stack="Stack",
+        learning="learning",
+        valid_through="valid through",
+        expired="expired",
+        read_in="Read in",
+    ),
+    "pt-BR": Labels(
+        self_name="Português (Brasil)",
+        months=tuple(
+            ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+        ),
+        present="atual",
+        experience="Experiência",
+        projects="Projetos",
+        education="Formação",
+        certifications="Certificações",
+        skills="Habilidades",
+        languages="Idiomas",
+        interests="Interesses",
+        content="Conteúdo",
+        topics="Tópicos",
+        client="Cliente",
+        stack="Stack",
+        learning="em estudo",
+        valid_through="válida até",
+        expired="expirada",
+        read_in="Leia em",
+    ),
+    "es-419": Labels(
+        self_name="Español (Latinoamérica)",
+        months=tuple(
+            ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+        ),
+        present="actualidad",
+        experience="Experiencia",
+        projects="Proyectos",
+        education="Educación",
+        certifications="Certificaciones",
+        skills="Habilidades",
+        languages="Idiomas",
+        interests="Intereses",
+        content="Contenido",
+        topics="Temas",
+        client="Cliente",
+        stack="Stack",
+        learning="en estudio",
+        valid_through="válida hasta",
+        expired="vencida",
+        read_in="Leer en",
+    ),
+}
+
+
+def labels(lang: str) -> Labels:
+    try:
+        return LABELS[lang]
+    except KeyError:
+        raise BuildError(f"no labels for language {lang!r}: add them to cv/labels.py") from None

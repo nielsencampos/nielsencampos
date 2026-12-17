@@ -1,0 +1,54 @@
+# content/: the public output of the build
+
+`cv build` writes everything public into `content/` (plus the profile READMEs at the root). It is
+the only generated data that is committed, the input of the site (Phase 4), and what the leak test
+scans. It is emptied and rewritten on every build, so never edit it by hand: change `data.yml`.
+
+```
+content/
+  <lang>/                  one folder per language of cv.toml: en, pt-BR, es-419
+    short.json             the resume in each size, channel "site", no tags
+    medium.json
+    extended.json
+    linkedin/              the LinkedIn texts, an exact mirror of extended
+      headline.txt
+      about.txt            pitch + linkedin.about + generated Topics block
+      experience-NN-<id>.txt
+      project-NN-<id>.txt
+      featured-NN-<id>.txt the content channel items
+      education-NN-<id>.txt
+      certification-NN-<id>.txt
+      skills.txt           one per line, without the ones still being studied
+      languages.txt
+      interests.txt
+README.md                  short, main language, links to the others
+README.<lang>.md           short, one per other language
+```
+
+`NN` keeps LinkedIn's order (most recent first, as in `data.yml`).
+
+## The JSON
+
+JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
+`src/cv/select.py`, plus `"format"`, bumped when the shape changes:
+
+| Key | What |
+|---|---|
+| `format` | shape version (1) |
+| `lang`, `size`, `tags`, `channel`, `build_date` | how it was selected |
+| `identity` | exactly the public fields: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links`, and `location` ("City, State, Country · Remote", derived from the address) |
+| `summary` | the summary of this size |
+| `experience` | in the lookback window, with `start`, `end` and `dates` already written in the language; `bullets` of this size and tags |
+| `projects` | only those with a bullet of this size and tags |
+| `education` | without dates or grade (those are PDF `--show` options) |
+| `certifications` | with `expired`, computed on `build_date` |
+| `languages`, `skills`, `content`, `interests`, `topics` | `skills` and `topics` keep `learning`, so a page can mark them |
+| `linkedin_about` | the About as written, without pitch or Topics |
+
+Nothing else from `identity` can reach these files: `PublicIdentity` has no field for it.
+
+## What is not here
+
+- `build/cv-<size>[-<tags>].<lang>.json`: the selection asked for with `--size`, `--tags` and
+  `--lang`, the input of the PDF (Phase 3). `build/` is gitignored.
+- Private fields (`--show`): only in the local PDF, never in `content/`.

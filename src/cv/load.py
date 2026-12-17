@@ -19,7 +19,7 @@ class DataError(Exception):
     """The file cannot be read as resume data. The message lists every problem."""
 
 
-def _read_yaml(path: Path) -> Any:
+def read_yaml(path: Path) -> Any:
     try:
         with path.open(encoding="utf-8") as file:
             return yaml.safe_load(file)
@@ -58,7 +58,7 @@ def _path(raw: Any, loc: tuple[int | str, ...]) -> str:
 
 
 def load_data(path: Path) -> CVData:
-    raw = _read_yaml(path)
+    raw = read_yaml(path)
     if not isinstance(raw, dict):
         raise DataError(f"{path}: expected a mapping of sections at the top")
     try:
@@ -87,7 +87,7 @@ def check_translation(data: CVData, path: Path, strict: bool) -> list[Problem]:
     level = "error" if strict else "warning"
     if not path.exists():
         return [Problem(level, path.name, "no translation file")]
-    raw = _read_yaml(path)
+    raw = read_yaml(path)
     try:
         translated = i18n.flatten(raw)
     except ValueError as error:

@@ -1,0 +1,90 @@
+"""The GitHub profile README: the short version, public, one file per language."""
+
+from __future__ import annotations
+
+from cv.labels import labels
+from cv.select import Resume, SkillView
+
+LINK_NAMES = {"linkedin": "LinkedIn", "github": "GitHub", "website": "Website"}
+
+
+def group_name(key: str) -> str:
+    """cloud_infra -> Cloud Infra. Group keys are not translated yet (see the report of Phase 2)."""
+    return " ".join(word.capitalize() for word in key.split("_"))
+
+
+def skill_name(skill: SkillView, learning_word: str) -> str:
+    return f"{skill.name} ({learning_word})" if skill.learning else skill.name
+
+
+def render(resume: Resume, readmes: dict[str, str]) -> str:
+    """readmes: language -> file name of every README, this one included."""
+    words = labels(resume.lang)
+    who = resume.identity
+    links = " · ".join(f"[{LINK_NAMES.get(name, name)}]({url})" for name, url in who.links.items())
+    others = " · ".join(
+        f"[{labels(lang).self_name}]({name})"
+        for lang, name in readmes.items()
+        if lang != resume.lang
+    )
+    lines = [
+        f"# {who.name}",
+        "",
+        f"**{who.headline}**",
+        "",
+        f"{who.location} · {links}",
+        "",
+    ]
+    if others:
+        lines += [f"{words.read_in}: {others}", ""]
+    lines += [who.pitch, "", resume.summary, ""]
+
+    if resume.experience:
+        lines += [f"## {words.experience}", ""]
+        for exp in resume.experience:
+            lines += [f"### {exp.title} · {exp.company}", "", f"{exp.dates} · {exp.location}"]
+            if exp.client:
+                lines += ["", f"{words.client}: {exp.client}"]
+            lines.append("")
+            lines += [f"- {b.text}" for b in exp.bullets]
+            if exp.bullets:
+                lines.append("")
+
+    if resume.projects:
+        lines += [f"## {words.projects}", ""]
+        for project in resume.projects:
+            version = f" · {project.version}" if project.version else ""
+            lines += [f"### [{project.name}]({project.url}){version}", "", project.dates, ""]
+            lines += [f"- {b.text}" for b in project.bullets]
+            lines.append("")
+            if project.stack:
+                lines += [f"{words.stack}: {', '.join(project.stack)}", ""]
+
+    if resume.skills:
+        lines += [f"## {words.skills}", ""]
+        for key, skills in resume.skills.items():
+            names = ", ".join(skill_name(s, words.learning) for s in skills)
+            lines.append(f"- **{group_name(key)}:** {names}")
+        lines.append("")
+
+    if resume.education:
+        lines += [f"## {words.education}", ""]
+        lines += [f"- {e.degree} · {e.school}" for e in resume.education]
+        lines.append("")
+
+    if resume.certifications:
+        lines += [f"## {words.certifications}", ""]
+        for cert in resume.certifications:
+            line = f"- {cert.name} · {cert.issuer} · {cert.issued}"
+            if cert.valid_through:
+                state = words.expired if cert.expired else words.valid_through
+                line += f" ({state} {cert.valid_through})"
+            lines.append(line)
+        lines.append("")
+
+    if resume.languages:
+        lines += [f"## {words.languages}", ""]
+        lines.append(" · ".join(f"{lang.name} ({lang.level})" for lang in resume.languages))
+        lines.append("")
+
+    return "\n".join(lines).rstrip("\n") + "\n"
