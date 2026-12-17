@@ -151,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
 
     build = commands.add_parser(
         "build",
-        help="build content/, the profile READMEs, the LinkedIn texts and the PDF "
+        help="build content/, the profile READMEs, the LinkedIn texts and the PDFs "
         "(with no --size, asks)",
     )
     build.add_argument("--size", choices=SIZES, help="short, medium or extended")

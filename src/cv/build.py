@@ -1,6 +1,7 @@
 """Everything a build needs before it writes anything: the data, checked strictly, its translations
-and the build date. Then build_public() writes the public outputs: content/ (the JSON, the LinkedIn
-texts and the public PDFs, so the leak test covers them all) and the profile READMEs; and
+and the build date. Then build_public() writes the public outputs: content/ (the JSON and the
+LinkedIn texts), the profile READMEs and the public PDFs in build/release/ (attached to the
+release, never committed; the leak test covers them too); and
 build_private() writes the resume asked for, with its --show fields, in the gitignored build/.
 """
 
@@ -97,19 +98,27 @@ def readme_name(lang: str, config: Config) -> str:
     return "README.md" if lang == config.main_language else f"README.{lang}.md"
 
 
+# The public PDFs: gitignored, attached to the release of each version, linked from the site and
+# the README through the latest release.
+RELEASE = Path("build") / "release"
+
+
 def public_pdf(lang: str, size: Size) -> str:
-    """Where the site finds the public PDF to download, relative to content/."""
-    return f"{lang}/cv-{size}.pdf"
+    """The name of a public PDF, in build/release/ and as a release asset."""
+    return f"cv-{size}.{lang}.pdf"
 
 
 def build_public(src: Source, out: Path) -> list[Path]:
-    """content/<lang>/<size>.json, content/<lang>/cv-<size>.pdf (no tags, no --show),
-    content/<lang>/linkedin/*.txt and README[.<lang>].md.
+    """content/<lang>/<size>.json, content/<lang>/linkedin/*.txt, README[.<lang>].md and
+    build/release/cv-<size>.<lang>.pdf (no tags, no --show).
 
-    content/ is generated: it is emptied first, so nothing stale (a removed item) stays."""
+    content/ and build/release/ are generated: they are emptied first, so nothing stale (a removed
+    item) stays."""
     content = out / "content"
-    if content.exists():
-        shutil.rmtree(content)
+    release = out / RELEASE
+    for folder in (content, release):
+        if folder.exists():
+            shutil.rmtree(folder)
     written: list[Path] = []
     for lang in src.config.languages:
         for size in SIZES:
@@ -117,7 +126,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
             selected = resume(src, size=size, lang=lang)
             write_json(path, selected)
             written.append(path)
-            path = content / public_pdf(lang, size)
+            path = release / public_pdf(lang, size)
             pdf.write(path, selected, Shown(), src.version)
             written.append(path)
         mirror = resume(src, size="extended", lang=lang, channel="linkedin")

@@ -5,7 +5,7 @@
 
 | Path | What | Committed |
 |---|---|---|
-| `content/<lang>/cv-<size>.pdf` | public: every language and size, no tags, no `--show` field, no photo. The site (Phase 4) links these for download. | yes |
+| `build/release/cv-<size>.<lang>.pdf` | public: every language and size, no tags, no `--show` field, no photo. Attached to the release of each version; the site and the README link them through the latest release. | no: release assets only |
 | `build/cv-<size>[-<tags>].<lang>.pdf` | the resume asked for, with the `--show` fields | no (`build/` is gitignored) |
 
 ```

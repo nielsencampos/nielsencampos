@@ -1,7 +1,7 @@
 """The leak test, first version: the non-public values of identity, used as patterns against the
-public files, the public PDFs included (their text, metadata and link targets). Phase 6 runs it on
-every committed file, in CI (with generic patterns, since CI has no data.yml) and as a pre-commit
-hook.
+public files, the public PDFs in build/release/ included (their text, metadata and link targets).
+Phase 6 runs it on every committed file and on the release assets, in CI (with generic patterns,
+since CI has no data.yml) and as a pre-commit hook.
 """
 
 from __future__ import annotations

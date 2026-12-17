@@ -17,7 +17,7 @@ from test_data import CONFIG, EXAMPLE, ROOT, write
 from weasyprint import HTML
 
 from cv import leak, pdf, version
-from cv.build import Source, build_private, build_public, prepare, public_pdf, resume
+from cv.build import RELEASE, Source, build_private, build_public, prepare, public_pdf, resume
 from cv.cli import main
 from cv.errors import BuildError
 from cv.private import (
@@ -65,7 +65,7 @@ def test_example_fits_its_page_budgets(built: Path) -> None:
     """Counted on the written PDFs: short in 1 A4 page, medium in 2, every language."""
     for lang in CONFIG.languages:
         for size in SIZES:
-            reader = PdfReader(built / "content" / public_pdf(lang, size))
+            reader = PdfReader(built / RELEASE / public_pdf(lang, size))
             budget = pdf.PAGE_BUDGET[size]
             assert budget is None or len(reader.pages) <= budget
             box = reader.pages[0].mediabox  # A4: 210 x 297 mm
@@ -99,7 +99,7 @@ def test_over_budget_fails_and_names_the_size(src: Source, tmp_path: Path) -> No
 
 
 def test_public_pdf(built: Path, src: Source) -> None:
-    path = built / "content" / "en" / "cv-short.pdf"
+    path = built / RELEASE / "cv-short.en.pdf"
     reader = PdfReader(path)
     text = "\n".join(page.extract_text() for page in reader.pages)
     # Real text, standard section titles, one column.
@@ -119,7 +119,7 @@ def test_public_pdf(built: Path, src: Source) -> None:
     assert "2008" not in text and "2011" not in text  # no education dates
     assert images_of(path.read_bytes()) == 0
     # Translated.
-    pt = leak.pdf_text(built / "content" / "pt-BR" / "cv-medium.pdf")
+    pt = leak.pdf_text(built / RELEASE / "cv-medium.pt-BR.pdf")
     assert "EXPERIÊNCIA" in pt and "mar 2023 – atual" in pt and "INTERESSES" in pt
 
 
@@ -313,7 +313,8 @@ def test_build_private(src: Source, tmp_path: Path) -> None:
         "build/cv-medium-fde.pt-BR.pdf",
     ]
     assert "alex@example.com" in leak.pdf_text(written[1])
-    assert not (tmp_path / "content").exists()  # private output never goes to content/
+    # Private output never goes where public files live.
+    assert not (tmp_path / "content").exists() and not (tmp_path / RELEASE).exists()
 
 
 # --- the command -------------------------------------------------------------------------------
@@ -328,7 +329,7 @@ def test_cli_show(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli(*common, "--show", "email,phone") == 0
     private = leak.pdf_text(tmp_path / "build" / "cv-short.en.pdf")
     assert "alex@example.com" in private and "+1 555-555-0123" in private
-    public = leak.pdf_text(tmp_path / "content" / "en" / "cv-short.pdf")
+    public = leak.pdf_text(tmp_path / RELEASE / "cv-short.en.pdf")
     assert "alex@example.com" not in public
     capsys.readouterr()
     with pytest.raises(SystemExit):

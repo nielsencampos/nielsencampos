@@ -10,9 +10,6 @@ content/
     short.json             the resume in each size, channel "site", no tags
     medium.json
     extended.json
-    cv-short.pdf           the public PDF of each size: no tags, no --show field, no photo;
-    cv-medium.pdf          what the site offers for download (Phase 4)
-    cv-extended.pdf
     linkedin/              the LinkedIn texts, an exact mirror of extended
       headline.txt
       about.txt            pitch + linkedin.about + generated Topics block
@@ -51,6 +48,11 @@ JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
 Nothing else from `identity` can reach these files: `PublicIdentity` has no field for it.
 
 ## What is not here
+
+- The public PDFs: `build/release/cv-<size>.<lang>.pdf`, one per size and language, with no tags, no
+  `--show` field and no photo. They are gitignored and attached to the release of each version, so
+  the repository keeps no binaries; the site and the README link them through the latest release.
+  See `docs/pdf.md`.
 
 - `build/cv-<size>[-<tags>].<lang>.json` and `.pdf`: the resume asked for with `--size`, `--tags`,
   `--lang` and `--show`. The JSON is the selection; the PDF adds the `--show` fields. `build/` is
