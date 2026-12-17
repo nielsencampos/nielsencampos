@@ -34,7 +34,7 @@ do build vai para o repositório: o `content/` e os READMEs do perfil.
 As skills do Claude Code em `.claude/skills/` são a única exceção, e só quando você escolhe usá-las:
 `/cv-write` (bullets como habilidade + resultado mensurável), `/cv-review` (uma lista ordenada do
 que corrigir, sem mudar nada), `/cv-tailor` (a variante para uma vaga, sem palavras-chave falsas),
-`/cv-translate` (pt-BR e es-419) e `/cv-release` (todas as verificações, e o release só depois do
+`/cv-translate` (`pt-BR` e `es-419`) e `/cv-release` (todas as verificações, e o release só depois do
 seu sim) leem o seu `data.yml` na sua própria sessão, então o assistente vê o que elas leem. Elas
 nunca mostram os campos privados de `identity`, nunca inventam um número (o que falta vira um
 `todo:`, que bloqueia o build) e nunca copiam os seus dados para um commit, uma issue ou um pull

@@ -15,6 +15,10 @@ all = [
     # The words of the project: the timezone data, the window of experience and git's ignore.
     "metazone", "lookback", "gitignored", "READMEs", "PDFs", "tagline", "pitch", "headline",
     "schema", "medallion",
+    # A resume's bullet points, as recruiters and developers say it in every language.
+    "bullets",
+    # "Claude Code", the AI assistant the skills in .claude/skills/ run in.
+    "Claude", "Code",
     # File names in prose and the language links at the top of every doc.
     "README", "CONTRIBUTING", "SECURITY", "English", "Português", "Brasil", "Español",
     "Latinoamérica",
