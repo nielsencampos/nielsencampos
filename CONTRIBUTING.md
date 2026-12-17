@@ -4,6 +4,19 @@
 
 Thanks for your interest in contributing to this project!
 
+## What this repository takes
+
+This repository is two things at once: a template, the code that builds a resume, and one resume
+built with it, Nielsen's. Contributions go to the template:
+
+- a bug in it: the build, the PDF, the site, the checks or the docs breaking for your resume;
+- a leak: anything private reaching a public file (report it privately, see [SECURITY](SECURITY.md));
+- an idea that makes it better for everyone's resume.
+
+Suggestions for Nielsen's own resume are politely declined: it already has a `/cv-review` skill
+and a very attached owner. Thanks for caring, though. A pull request that edits `content/` or the
+profile README by hand would be overwritten by the next build anyway: both are generated.
+
 ## Getting Started
 
 1. Fork the repository

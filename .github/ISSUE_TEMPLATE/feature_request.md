@@ -5,6 +5,11 @@ title: "[FEATURE] "
 labels: enhancement
 ---
 
+<!--
+Ideas for the template, for everyone's resume. Not for the content of Nielsen's: that one has a
+very attached owner (see CONTRIBUTING.md).
+-->
+
 ## Description
 Describe the feature you'd like.
 

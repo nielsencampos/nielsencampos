@@ -27,3 +27,7 @@ country) into `content/`, the profile READMEs, the site and the public PDFs of e
 other field of `identity` reaching one of them (an email, a phone number in any format, a street,
 a postal code, a birth date), in text, metadata or a link, counts as a vulnerability, and so does
 a way to make the build or the leak test let one through.
+
+Out of scope: the template breaking for your resume is a bug, so open an issue for it. And the
+content of Nielsen's resume is not a security matter: a weak bullet point is not a
+vulnerability, however much it hurts.

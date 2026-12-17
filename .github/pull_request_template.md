@@ -30,6 +30,7 @@ Describe the steps to test this change:
 - [ ] Self-review has been done
 - [ ] Changes were tested locally (`uv run pytest --cov`, `ruff check`, `ruff format --check`, `pyright`, `codespell`)
 - [ ] No real data: only `example_data.yml` in tests, examples and screenshots
+- [ ] Changes the template, not Nielsen's resume (`content/` and the profile README are generated)
 - [ ] Documentation updated in English, Brazilian Portuguese and Latin American Spanish (if needed)
 
 ## Additional Notes

@@ -4,6 +4,21 @@
 
 Obrigado pelo interesse em contribuir com o projeto!
 
+## O que este repositório aceita
+
+Este repositório é duas coisas ao mesmo tempo: um template, o código que monta um currículo, e um
+currículo montado com ele, o do Nielsen. As contribuições são para o template:
+
+- Um bug nele: o build, o PDF, o site, as checagens ou a documentação quebrando no seu currículo;
+- Um vazamento: qualquer dado privado chegando a um arquivo público (relate de forma privada, veja
+  a [Política de Segurança](SECURITY.pt-BR.md));
+- Uma ideia que deixe o template melhor para o currículo de todo mundo.
+
+Sugestões para o currículo do próprio Nielsen são recusadas com carinho: ele já tem a skill
+`/cv-review` e um dono muito apegado. Mas obrigado pela preocupação. Um pull request que edite o
+`content/` ou o README do perfil à mão seria sobrescrito no build seguinte de qualquer jeito: os
+dois são gerados.
+
 ## Primeiros passos
 
 1. Faça um fork do repositório

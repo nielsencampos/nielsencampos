@@ -28,3 +28,7 @@ públicos de cada release. Cualquier otro campo de `identity` que llegue a uno d
 correo, un teléfono en cualquier formato, una calle, un código postal, una fecha de nacimiento),
 en el texto, en los metadatos o en un enlace, cuenta como vulnerabilidad, igual que una forma de
 hacer que el build o la prueba de filtración dejen pasar uno.
+
+Fuera del alcance: que la plantilla falle con tu currículum es un error, así que abre un issue para
+eso. Y el contenido del currículum de Nielsen no es un tema de seguridad: un bullet flojo no es
+una vulnerabilidad, por mucho que duela.

@@ -15,8 +15,8 @@ all = [
     # The words of the project: the timezone data, the window of experience and git's ignore.
     "metazone", "lookback", "gitignored", "READMEs", "PDFs", "tagline", "pitch", "headline",
     "schema", "medallion",
-    # A resume's bullet points, as recruiters and developers say it in every language.
-    "bullets",
+    # A resume's bullet points and the Claude Code skills, as developers say them in every language.
+    "bullet", "bullets", "skill", "skills",
     # "Claude Code", the AI assistant the skills in .claude/skills/ run in.
     "Claude", "Code",
     # File names in prose and the language links at the top of every doc.
@@ -53,6 +53,9 @@ pt-BR = [
     # "o build" is masculine in the jargon.
     { text = "o build", rule = "ERRO_DE_CONCORDNCIA_DO_GÉNERO_MASCULINO_O" },
     { text = "do build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "no build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    # "template": what this repository is, the word Brazilian developers use for it.
+    { text = "template", rule = "PT_BARBARISMS_REPLACE_TEMPLATE" },
 ]
 es-419 = []
 

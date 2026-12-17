@@ -4,6 +4,22 @@
 
 ¡Gracias por tu interés en contribuir con este proyecto!
 
+## Qué acepta este repositorio
+
+Este repositorio es dos cosas a la vez: una plantilla, el código que arma un currículum, y un
+currículum armado con ella, el de Nielsen. Las contribuciones son para la plantilla:
+
+- Un error en ella: el build, el PDF, el sitio, las verificaciones o la documentación fallando con
+  tu currículum;
+- Una filtración: cualquier dato privado que llegue a un archivo público (repórtala de forma
+  privada, consulta la [Política de seguridad](SECURITY.es-419.md));
+- Una idea que mejore la plantilla para el currículum de todos.
+
+Las sugerencias para el currículum del propio Nielsen se rechazan con cariño: ya tiene la skill
+`/cv-review` y un dueño muy apegado. Pero gracias por preocuparte. Un pull request que edite
+`content/` o el README del perfil a mano se sobrescribiría en el siguiente build de todos modos:
+los dos se generan.
+
 ## Primeros pasos
 
 1. Haz un fork del repositorio

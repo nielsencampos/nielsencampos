@@ -28,3 +28,7 @@ release. Qualquer outro campo do `identity` que chegue a um deles (um e-mail, um
 qualquer formato, uma rua, um CEP, uma data de nascimento), no texto, nos metadados ou num link,
 conta como vulnerabilidade, assim como um jeito de fazer o build ou o teste de vazamento deixar
 um deles passar.
+
+Fora do escopo: o template quebrando no seu currículo é bug, então abra uma issue para isso. E o
+conteúdo do currículo do Nielsen não é assunto de segurança: um bullet fraco não é
+vulnerabilidade, por mais que doa.

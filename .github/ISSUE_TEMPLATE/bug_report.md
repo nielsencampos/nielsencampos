@@ -5,7 +5,12 @@ title: "[BUG] "
 labels: bug
 ---
 
-<!-- Never paste your real data.yml or a private PDF here. Reproduce with example_data.yml. -->
+<!--
+Bugs in the template: the build, the PDF, the site, the checks or the docs.
+A leak of private data? Report it privately instead: see SECURITY.md.
+Suggestions for Nielsen's own resume? Thanks, but no: see CONTRIBUTING.md.
+Never paste your real data.yml or a private PDF here. Reproduce with example_data.yml.
+-->
 
 ## Description
 A clear description of the bug.
