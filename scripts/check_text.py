@@ -4,11 +4,12 @@ Check Text
 Checks the grammar and spelling of the docs and of the public resume, in English, Brazilian
 Portuguese and Latin American Spanish, with a local LanguageTool server.
 
-- Every Markdown doc at the root and under `docs/` goes through LanguageTool's HTTP API in the
-  language its name gives (`CONTRIBUTING.pt-BR.md` is pt-BR, `CONTRIBUTING.es-419.md` is es-419,
-  `CONTRIBUTING.md` is en-US). Markdown that is not prose (code, link targets, HTML, table rules,
-  file and identifier names) is not checked; a fenced block marked `text` is. The profile READMEs
-  are not docs: `cv build` writes them from content/, which is checked instead.
+- Every Markdown doc at the root and under `docs/`, and every explanation of a topic in
+  `topics/`, goes through LanguageTool's HTTP API in the language its name gives
+  (`CONTRIBUTING.pt-BR.md` is pt-BR, `CONTRIBUTING.es-419.md` is es-419, `CONTRIBUTING.md` is
+  en-US). Markdown that is not prose (a front matter, code, link targets, HTML, table rules, file
+  and identifier names) is not checked; a fenced block marked `text` is. The profile READMEs are
+  not docs: `cv build` writes them from content/, which is checked instead.
 - content/ (or the one `--content` names, such as a build of `example_data.yml`): the prose of
   every `<lang>/<size>.json`, in the language of its folder, each text its own paragraph. Names
   (companies, schools, skills) are not prose and are left out.
@@ -43,7 +44,7 @@ LANGUAGES: Final[dict[str, str]] = {"en-US": "en-US", "pt-BR": "pt-BR", "es-419"
 GENERATED: Final[re.Pattern[str]] = re.compile(r"README(?:\.[\w-]+)?\.md")
 # The keys of the content JSON that hold prose; everything else is a name, a date or a link.
 PROSE_KEYS: Final[frozenset[str]] = frozenset(
-    {"headline", "tagline", "pitch", "summary", "text", "description", "linkedin_about", "explain"}
+    {"headline", "tagline", "pitch", "summary", "text", "description", "linkedin_about"}
 )
 CONTENT_LANGUAGES: Final[dict[str, str]] = {"en": "en-US", "pt-BR": "pt-BR", "es-419": "es-419"}
 
@@ -67,6 +68,8 @@ MARKUP: Final[re.Pattern[str]] = re.compile(
 )
 STANDS_FOR: Final[dict[str, str]] = {"word": "X", "none": "", "cell": "\n\n"}
 FENCE: Final[re.Pattern[str]] = re.compile(r"^[ \t]*```(\w*)[ \t]*$")
+# The YAML at the top of an explanation in topics/: names, a logo and links, not prose.
+FRONT_MATTER: Final[re.Pattern[str]] = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 WORD: Final[re.Pattern[str]] = re.compile(r"[\w'\u2019-]+")  # \u2019: the typographic apostrophe
 
 # A chunk of text: (is_markup, chunk, what LanguageTool reads in its place).
@@ -119,7 +122,7 @@ def split_markdown(text: str) -> list[Part]:
     Split a Markdown file into prose and markup chunks.
 
     Fenced code blocks are markup and read as a paragraph break, except blocks marked `text`,
-    whose fences are markup and whose content is prose.
+    whose fences are markup and whose content is prose. A front matter at the top is markup too.
 
     Args:
         text (str): The whole file.
@@ -131,6 +134,10 @@ def split_markdown(text: str) -> list[Part]:
     prose: list[str] = []
     code: list[str] | None = None
     in_text_block: bool = False
+
+    if front := FRONT_MATTER.match(text):
+        parts.append((True, front.group(), "\n\n"))
+        text = text[front.end() :]
 
     for line in text.splitlines(keepends=True):
         fence: re.Match[str] | None = FENCE.match(line.rstrip("\n"))
@@ -315,7 +322,7 @@ def main() -> int:
     }
     docs: list[Path] = args.paths or sorted(
         path
-        for pattern in ("*.md", "docs/**/*.md")
+        for pattern in ("*.md", "docs/**/*.md", "topics/*.md")
         for path in ROOT.glob(pattern)
         if not (path.parent == ROOT and GENERATED.fullmatch(path.name))
     )

@@ -159,10 +159,11 @@ interests:
 
 topics:
   # Keywords as job posts write them. Each needs evidence: a plain topic appears in a bullet,
-  # stack, skill or summary; an abstract one points to the phrase that proves it.
+  # stack, skill or summary; an abstract one points to the phrase that proves it. Each has its
+  # explanation, general knowledge, in topics/<name>.md and its translations (the cv-explain skill).
   data:
     - {topic: Data Engineering, evidence: "Data Engineer"}
-    - {topic: Data Quality, tier: primary, explain: "Checks that stop bad data before anyone uses it."}
+    - {topic: Data Quality, tier: primary}
     - {topic: Data Migration, evidence: "Migrated 120"}
     - Snowflake
     - dbt

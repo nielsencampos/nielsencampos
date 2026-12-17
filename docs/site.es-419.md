@@ -18,11 +18,13 @@ En cada idioma:
 | Inicio | nombre, tagline, headline, ubicación, pitch, el resumen corto, la foto; botones para el PDF, el currículum y cada enlace |
 | `resume/` | `extended.json`: resumen, experiencia, proyectos, formación, certificaciones, idiomas, aptitudes, contenido, intereses; con una línea para cambiar a los otros tamaños y para descargar el PDF de este tamaño |
 | `resume/medium/`, `resume/short/` | `medium.json`, `short.json`, de la misma forma |
-| `topics/` | los temas de `extended.json`, por grupo, con su nivel y su explicación cuando la hay |
+| `topics/` | los temas de `extended.json`, por grupo, con su nivel y su logotipo, cada uno con un enlace a su página |
+| `topics/<slug>/` | `topics/<slug>.json`: el logotipo, el grupo y el nivel del tema, su explicación y dónde aprender más ([ADR 0007](adr/0007-topic-explanations.es-419.md)) |
 | `template/` | `docs/template.md` en el idioma de la página (en inglés cuando no tiene traducción), sin su título ni su línea de idiomas; los enlaces a otros archivos del repositorio van a GitHub |
 
 Las certificaciones vencidas llevan una marca `expired`, y los temas primarios y secundarios la de
-su nivel. Los títulos de las secciones y esas marcas son las
+su nivel. Los logotipos de productos son marcas de sus dueños y solo identifican el producto; las
+páginas con logotipos lo dicen en una nota breve. Los títulos de las secciones y esas marcas son las
 palabras del build (`content/<lang>/labels.json`, de `src/cv/labels.py`); las pocas palabras que
 solo escribe el sitio ("Descargar PDF", los nombres de los tamaños) están en `site/words.mjs`.
 

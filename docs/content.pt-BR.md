@@ -25,6 +25,8 @@ content/
       skills.txt           one per line, without the ones still being studied
       languages.txt
       interests.txt
+    topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)
+  logos/<file>.svg         the logos of those topics, from topics/logos/
 README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
@@ -38,7 +40,7 @@ mais o `"format"`, que sobe quando o formato muda:
 
 | Chave | O quê |
 |---|---|
-| `format` | versão do formato (2) |
+| `format` | versão do formato (3) |
 | `version` | a tag de versão do build (`cv.version.tag()`), mostrada no rodapé do site |
 | `lang`, `size`, `tags`, `channel`, `build_date` | como ele foi selecionado |
 | `identity` | exatamente os campos públicos: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links` e `location` ("Cidade, Estado, País · Remoto", derivado do endereço) |
@@ -47,7 +49,7 @@ mais o `"format"`, que sobe quando o formato muda:
 | `projects` | só os que têm um bullet deste tamanho e destas tags |
 | `education` | sem datas nem nota (essas são opções `--show` do PDF) |
 | `certifications` | com `expired`, calculado na `build_date` |
-| `languages`, `skills`, `content`, `interests`, `topics` | `topics` mantêm o `tier` e o `explain` |
+| `languages`, `skills`, `content`, `interests`, `topics` | `topics` mantêm o `tier` e ganham o `slug` da sua explicação |
 | `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos |
 
 Nada mais da `identity` chega a esses arquivos: o `PublicIdentity` não tem campo para isso.

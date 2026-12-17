@@ -50,6 +50,9 @@ changes nothing), `/cv-tailor` (the variant for a job post, without untrue keywo
 yes) read your `data.yml` in your own session, so the assistant sees what they read. They never
 print the private `identity` fields, never invent a number and never copy your data into a commit,
 an issue or a pull request. A missing number becomes a `todo:`, which blocks the build.
+`/cv-explain` drafts the explanation of a topic, or of the items of a job post, in `topics/` in
+the three languages: general knowledge checked against the official docs, never your data. It does
+not open `data.yml`; it only suggests the `topics` entry and its evidence for you to add.
 
 ## Making Changes
 

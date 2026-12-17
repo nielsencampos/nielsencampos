@@ -32,7 +32,8 @@ def end_of(written: str, words: dict[str, Any]) -> date | None:
 def outside(content: Path, lookback_years: int) -> list[str]:
     """Every experience of content/ that ended before the window of its build."""
     found: list[str] = []
-    for folder in sorted(p for p in content.iterdir() if p.is_dir()):
+    # One folder per language; content/logos/ holds the logos of the topics.
+    for folder in sorted(p for p in content.iterdir() if (p / "labels.json").is_file()):
         words = json.loads((folder / "labels.json").read_text(encoding="utf-8"))
         for size in SIZES:
             path = folder / f"{size}.json"

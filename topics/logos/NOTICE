@@ -1,0 +1,111 @@
+Logos and icons of the topics
+=============================
+
+These SVG files are copied, unchanged except for their color, from two icon sets, and vendored
+here so the site loads nothing from another server.
+
+Brand logos: Simple Icons 16.41.0 (https://simpleicons.org, npm package simple-icons).
+The Simple Icons project is released under CC0 1.0; an icon may carry its own license, given
+below when the project's data names one. Each logo keeps the brand color that Simple Icons
+records. Every brand logo is a trademark of its owner. It is shown only to identify the product a
+topic is about, next to its name, and implies no endorsement, sponsorship or affiliation. See
+https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md and each brand's
+guidelines.
+
+Brands that Simple Icons does not carry (among them Amazon Web Services, Microsoft Azure,
+Microsoft Fabric and dbt) and topics that are not products get a neutral icon instead.
+
+Neutral icons: Lucide 1.94.0 (https://lucide.dev, npm package lucide-static), ISC license:
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Files
+-----
+
+apache-airflow.svg  Simple Icons 16.41.0, icons/apacheairflow.svg, color #017CEE; license: Apache-2.0; trademark of its owner; guidelines: https://www.apache.org/foundation/marks
+apache-kafka.svg  Simple Icons 16.41.0, icons/apachekafka.svg, color #231F20; license: Apache-2.0; trademark of its owner; guidelines: https://www.apache.org/foundation/marks
+apache-spark.svg  Simple Icons 16.41.0, icons/apachespark.svg, color #E25A1C; license: Apache-2.0; trademark of its owner; guidelines: https://www.apache.org/foundation/marks
+claude-code.svg  Simple Icons 16.41.0, icons/claudecode.svg, color #D97757; license: CC0-1.0 (Simple Icons); trademark of its owner
+databricks.svg  Simple Icons 16.41.0, icons/databricks.svg, color #FF3621; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://brand.databricks.com/Styleguide/Guide/
+docker.svg  Simple Icons 16.41.0, icons/docker.svg, color #6172FF; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.docker.com/company/newsroom/media-resources/
+fastapi.svg  Simple Icons 16.41.0, icons/fastapi.svg, color #009688; license: CC0-1.0 (Simple Icons); trademark of its owner
+github-actions.svg  Simple Icons 16.41.0, icons/githubactions.svg, color #2088FF; license: CC0-1.0 (Simple Icons); trademark of its owner
+go.svg  Simple Icons 16.41.0, icons/go.svg, color #00ADD8; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://blog.golang.org/go-brand
+helm.svg  Simple Icons 16.41.0, icons/helm.svg, color #0F1689; license: CC0-1.0 (Simple Icons); trademark of its owner
+kubernetes.svg  Simple Icons 16.41.0, icons/kubernetes.svg, color #326CE5; license: CC0-1.0 (Simple Icons); trademark of its owner
+model-context-protocol.svg  Simple Icons 16.41.0, icons/modelcontextprotocol.svg, color #000000; license: CC0-1.0 (Simple Icons); trademark of its owner
+mysql.svg  Simple Icons 16.41.0, icons/mysql.svg, color #4479A1; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.mysql.com/about/legal/logos.html
+openapi-initiative.svg  Simple Icons 16.41.0, icons/openapiinitiative.svg, color #6BA539; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.openapis.org/faq/style-guide
+postgresql.svg  Simple Icons 16.41.0, icons/postgresql.svg, color #4169E1; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.postgresql.org/about/policies/trademarks/
+pydantic.svg  Simple Icons 16.41.0, icons/pydantic.svg, color #E92063; license: CC0-1.0 (Simple Icons); trademark of its owner
+pytest.svg  Simple Icons 16.41.0, icons/pytest.svg, color #0A9EDC; license: CC0-1.0 (Simple Icons); trademark of its owner
+python.svg  Simple Icons 16.41.0, icons/python.svg, color #3776AB; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.python.org/community/logos/
+snowflake.svg  Simple Icons 16.41.0, icons/snowflake.svg, color #29B5E8; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.snowflake.com/brand-guidelines/
+streamlit.svg  Simple Icons 16.41.0, icons/streamlit.svg, color #FF4B4B; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.streamlit.io/brand
+teradata.svg  Simple Icons 16.41.0, icons/teradata.svg, color #F37440; license: CC0-1.0 (Simple Icons); trademark of its owner
+terraform.svg  Simple Icons 16.41.0, icons/terraform.svg, color #844FBA; license: CC0-1.0 (Simple Icons); trademark of its owner; guidelines: https://www.hashicorp.com/brand
+layers.svg  Lucide 1.94.0 (lucide-static), icons/layers.svg, stroke #475569; license: ISC
+network.svg  Lucide 1.94.0 (lucide-static), icons/network.svg, stroke #475569; license: ISC
+database.svg  Lucide 1.94.0 (lucide-static), icons/database.svg, stroke #475569; license: ISC
+medal.svg  Lucide 1.94.0 (lucide-static), icons/medal.svg, stroke #475569; license: ISC
+shield-check.svg  Lucide 1.94.0 (lucide-static), icons/shield-check.svg, stroke #475569; license: ISC
+scale.svg  Lucide 1.94.0 (lucide-static), icons/scale.svg, stroke #475569; license: ISC
+table-2.svg  Lucide 1.94.0 (lucide-static), icons/table-2.svg, stroke #475569; license: ISC
+history.svg  Lucide 1.94.0 (lucide-static), icons/history.svg, stroke #475569; license: ISC
+arrow-right-left.svg  Lucide 1.94.0 (lucide-static), icons/arrow-right-left.svg, stroke #475569; license: ISC
+lightbulb.svg  Lucide 1.94.0 (lucide-static), icons/lightbulb.svg, stroke #475569; license: ISC
+handshake.svg  Lucide 1.94.0 (lucide-static), icons/handshake.svg, stroke #475569; license: ISC
+book-open.svg  Lucide 1.94.0 (lucide-static), icons/book-open.svg, stroke #475569; license: ISC
+compass.svg  Lucide 1.94.0 (lucide-static), icons/compass.svg, stroke #475569; license: ISC
+graduation-cap.svg  Lucide 1.94.0 (lucide-static), icons/graduation-cap.svg, stroke #475569; license: ISC
+drafting-compass.svg  Lucide 1.94.0 (lucide-static), icons/drafting-compass.svg, stroke #475569; license: ISC
+rocket.svg  Lucide 1.94.0 (lucide-static), icons/rocket.svg, stroke #475569; license: ISC
+cloud.svg  Lucide 1.94.0 (lucide-static), icons/cloud.svg, stroke #475569; license: ISC
+plug.svg  Lucide 1.94.0 (lucide-static), icons/plug.svg, stroke #475569; license: ISC
+bot.svg  Lucide 1.94.0 (lucide-static), icons/bot.svg, stroke #475569; license: ISC
+globe.svg  Lucide 1.94.0 (lucide-static), icons/globe.svg, stroke #475569; license: ISC
+infinity.svg  Lucide 1.94.0 (lucide-static), icons/infinity.svg, stroke #475569; license: ISC
+workflow.svg  Lucide 1.94.0 (lucide-static), icons/workflow.svg, stroke #475569; license: ISC
+blocks.svg  Lucide 1.94.0 (lucide-static), icons/blocks.svg, stroke #475569; license: ISC

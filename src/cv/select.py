@@ -36,6 +36,7 @@ from cv.schema import (
     Tag,
     YearMonth,
 )
+from cv.topics import slug
 
 EN_DASH = "\u2013"
 Channel = Literal["site", "linkedin"]
@@ -136,8 +137,9 @@ class InterestView(View):
 
 class TopicView(View):
     topic: str
+    # The name of its explanation in content/<lang>/topics/ (cv.topics.slug).
+    slug: str
     tier: Literal["primary", "secondary"] | None
-    explain: str | None
 
 
 class Resume(View):
@@ -367,15 +369,7 @@ def select(
         ],
         topics={
             group: [
-                TopicView(
-                    topic=topic.topic,
-                    tier=topic.tier,
-                    explain=(
-                        t(("topics", topic.topic, "explain"), topic.explain)
-                        if topic.explain
-                        else None
-                    ),
-                )
+                TopicView(topic=topic.topic, slug=slug(topic.topic), tier=topic.tier)
                 for topic in topics
             ]
             for group, topics in data.topics.items()

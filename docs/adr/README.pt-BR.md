@@ -14,6 +14,7 @@ opções, a escolhida e o que ela custa. O código mostra *o que* foi feito; est
 | 4 | [A geração é local](0004-generation-is-local.pt-BR.md) | Os dados reais nunca chegam ao git nem ao CI; o CI confere e publica o que foi commitado |
 | 5 | [Os PDFs públicos são assets de release](0005-public-pdfs-are-release-assets.pt-BR.md) | Nenhum binário no git; o site e o README apontam para a release mais recente |
 | 6 | [Onde fica a documentação do template](0006-where-the-template-docs-live.pt-BR.md) | Em `docs/` e no site, porque o README da raiz é gerado |
+| 7 | [As explicações dos tópicos](0007-topic-explanations.pt-BR.md) | Arquivos públicos em `topics/`, copiados para o `content/` pelo build, porque são de conhecimento geral |
 
 Uma decisão pode mudar. Aí a página antiga fica, diz qual a substituiu, e a nova ganha o próximo
 número.

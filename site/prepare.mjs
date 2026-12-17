@@ -1,5 +1,6 @@
 // Makes the pages of the site from the public content/ that `cv build` writes, so the site has no resume text of its
-// own: the home page, the resume in each size and the topics, in every language. One more page, how the resume is
+// own: the home page, the resume in each size, the topics and a page for each topic with its explanation, in every
+// language. One more page, how the resume is
 // built, comes from docs/template.md and its translations. Everything written here is ignored by git. It never reads
 // data.yml.
 
@@ -123,6 +124,22 @@ function resumePage(locale, size) {
   };
 }
 
+/** The explanation of a topic, content/<lang>/topics/<slug>.json (cv.topics), or null when it has none. */
+function explanation(lang, slug) {
+  const path = join(CONTENT, lang, 'topics', `${slug}.json`);
+
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
+}
+
+/** The logo of a topic, copied from content/logos/ to public/logos/; decorative, since its name is next to it. */
+function logo(file, size) {
+  if (!file) return '';
+  mkdirSync(join(PUBLIC, 'logos'), { recursive: true });
+  copyFileSync(join(CONTENT, file), join(PUBLIC, file));
+
+  return `<img class="cv-logo cv-logo-${size}" src="${base}/${file}" alt="" width="${size === 'large' ? 48 : 20}" height="${size === 'large' ? 48 : 20}">`;
+}
+
 function topicsPage(locale) {
   const lang = locales[locale].content;
   const cv = resume(lang, 'extended');
@@ -133,13 +150,36 @@ function topicsPage(locale) {
   for (const [group, topics] of Object.entries(cv.topics)) {
     out.push(`## ${md(groupName(group))}`, '');
     for (const topic of topics) {
+      const found = explanation(lang, topic.slug);
       const marks = [topic.tier && badge(w.tiers[topic.tier], topic.tier)].filter(Boolean);
-      out.push(`- **${md(topic.topic)}**${marks.length ? ` ${marks.join(' ')}` : ''}${topic.explain ? ` — ${md(topic.explain)}` : ''}`);
+      const name = found ? `[${md(topic.topic)}](${pageUrl(locale, `topics/${topic.slug}`)})` : md(topic.topic);
+      out.push(`- ${found?.logo ? `${logo(found.logo, 'small')} ` : ''}**${name}**${marks.length ? ` ${marks.join(' ')}` : ''}`);
     }
     out.push('');
   }
+  out.push(`<p class="cv-trademarks">${html(w.trademarks)}</p>`, '');
 
   return { title: label.topics, description: cv.identity.headline, body: out.join('\n') };
+}
+
+/**
+ * The page of one topic: its logo, tier and group, the explanation (general knowledge, written in topics/ of the
+ * repository and copied by `cv build`) and where to learn more. The explanation is Markdown, as written.
+ */
+function topicPage(locale, group, topic, found) {
+  const lang = locales[locale].content;
+  const label = labels(lang);
+  const w = words(lang);
+  const marks = [md(groupName(group)), topic.tier && badge(w.tiers[topic.tier], topic.tier)].filter(Boolean);
+  const out = [`<div class="cv-topic">${logo(found.logo, 'large')}<p>${marks.join(' · ')}</p></div>`, '', found.body, ''];
+
+  if (found.links.length) {
+    out.push(`## ${md(w.learnMore)}`, '', ...found.links.map((link) => `- [${md(link.title)}](${href(link.url)})`), '');
+  }
+  out.push(`[← ${md(label.topics)}](${pageUrl(locale, 'topics')})`, '');
+  if (found.logo) out.push(`<p class="cv-trademarks">${html(w.trademarks)}</p>`, '');
+
+  return { title: topic.topic, description: found.body.split('\n')[0].replace(/[`*_]/g, '').slice(0, 160), body: out.join('\n') };
 }
 
 function homePage(locale, photo) {
@@ -239,6 +279,13 @@ for (const locale of Object.keys(locales)) {
   write(locale, '', homePage(locale, `${base}/${photoFile}`));
   for (const size of SIZES) write(locale, sizeSlug(size), resumePage(locale, size));
   write(locale, 'topics', topicsPage(locale));
+  const lang = locales[locale].content;
+  for (const [group, topics] of Object.entries(resume(lang, 'extended').topics)) {
+    for (const topic of topics) {
+      const found = explanation(lang, topic.slug);
+      if (found) write(locale, `topics/${topic.slug}`, topicPage(locale, group, topic, found));
+    }
+  }
   write(locale, 'template', templatePage(locale));
 }
 

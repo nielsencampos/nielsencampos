@@ -53,7 +53,10 @@ que corrigir, sem mudar nada), `/cv-tailor` (a variante para uma vaga, sem palav
 seu sim) leem o seu `data.yml` na sua própria sessão, então o assistente vê o que elas leem. Elas
 nunca mostram os campos privados de `identity`, nunca inventam um número (o que falta vira um
 `todo:`, que bloqueia o build) e nunca copiam os seus dados para um commit, uma issue ou um pull
-request.
+request. `/cv-explain` faz o rascunho da explicação de um tópico, ou dos itens de uma vaga, em
+`topics/` nas três línguas: conhecimento geral conferido na documentação oficial, nunca os seus
+dados. Ela não abre o `data.yml`; só sugere a entrada de `topics` e a sua evidência para você
+adicionar.
 
 ## Fazendo mudanças
 

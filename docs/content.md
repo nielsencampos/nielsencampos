@@ -24,6 +24,8 @@ content/
       skills.txt           one per line, without the ones still being studied
       languages.txt
       interests.txt
+    topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)
+  logos/<file>.svg         the logos of those topics, from topics/logos/
 README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
@@ -37,7 +39,7 @@ JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
 
 | Key | What |
 |---|---|
-| `format` | shape version (2) |
+| `format` | shape version (3) |
 | `version` | the version tag of the build (`cv.version.tag()`), shown in the footer of the site |
 | `lang`, `size`, `tags`, `channel`, `build_date` | how it was selected |
 | `identity` | exactly the public fields: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links`, and `location` ("City, State, Country · Remote", derived from the address) |
@@ -46,7 +48,7 @@ JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
 | `projects` | only those with a bullet of this size and tags |
 | `education` | without dates or grade (those are PDF `--show` options) |
 | `certifications` | with `expired`, computed on `build_date` |
-| `languages`, `skills`, `content`, `interests`, `topics` | `topics` keep their `tier` and `explain` |
+| `languages`, `skills`, `content`, `interests`, `topics` | `topics` keep their `tier` and get the `slug` of their explanation |
 | `linkedin_about` | the About as written, without pitch or Topics |
 
 Nothing else from `identity` can reach these files: `PublicIdentity` has no field for it.

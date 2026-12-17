@@ -17,10 +17,13 @@ In each language:
 | Home | name, tagline, headline, location, pitch, the short summary, the photo; buttons for the PDF, the resume and each link |
 | `resume/` | `extended.json`: summary, experience, projects, education, certifications, languages, skills, content, interests; with a line to switch to the other sizes and to download the PDF of this size |
 | `resume/medium/`, `resume/short/` | `medium.json`, `short.json`, the same way |
-| `topics/` | the topics of `extended.json`, by group, with their tier and their explanation when there is one |
+| `topics/` | the topics of `extended.json`, by group, with their tier and logo, each linking to its own page |
+| `topics/<slug>/` | `topics/<slug>.json`: the logo, group and tier of the topic, its explanation and where to learn more ([ADR 0007](adr/0007-topic-explanations.md)) |
 | `template/` | `docs/template.md` in the language of the page (English when it has no translation), without its title and its line of languages; links to other files of the repository go to GitHub |
 
-Expired certifications carry an `expired` mark, and primary and secondary topics their tier.
+Expired certifications carry an `expired` mark, and primary and secondary topics their tier. The
+logos of products are trademarks of their owners and only identify the product; the pages with
+logos say so in a short note.
 Section titles and those marks are the words of the build (`content/<lang>/labels.json`, from
 `src/cv/labels.py`); the few words only the site writes ("Download PDF", the size names) are in
 `site/words.mjs`.

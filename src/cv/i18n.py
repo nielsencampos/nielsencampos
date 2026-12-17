@@ -47,10 +47,6 @@ def source_texts(data: CVData) -> dict[KeyPath, str]:
         texts[("content", item.id, "description")] = item.description
     for interest in data.interests:
         texts[("interests", interest.id, "name")] = interest.name
-    for group in data.topics.values():
-        for topic in group:
-            if topic.explain:
-                texts[("topics", topic.topic, "explain")] = topic.explain
     texts[("linkedin", "about")] = data.linkedin.about
     return texts
 

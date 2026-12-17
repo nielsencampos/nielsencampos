@@ -54,7 +54,10 @@ palabras clave falsas), `/cv-translate` (`pt-BR` y `es-419`) y `/cv-release` (to
 y el release solo después de tu sí) leen tu `data.yml` en tu propia sesión, así que el asistente ve
 lo que ellas leen. Nunca muestran los campos privados de `identity`, nunca inventan un número (el
 que falta se vuelve un `todo:`, que bloquea el build) y nunca copian tus datos a un commit, un
-issue o un pull request.
+issue o un pull request. `/cv-explain` hace el borrador de la explicación de un tema, o de los
+elementos de una vacante, en `topics/` en los tres idiomas: conocimiento general verificado en la
+documentación oficial, nunca tus datos. No abre el `data.yml`; solo sugiere la entrada de `topics`
+y su evidencia para que tú la agregues.
 
 ## Haciendo cambios
 

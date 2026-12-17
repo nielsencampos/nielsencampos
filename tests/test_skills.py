@@ -17,7 +17,7 @@ from test_data import ROOT
 from cv.cli import parser
 
 SKILLS = sorted((ROOT / ".claude" / "skills").glob("*/SKILL.md"))
-CV_SKILLS = {"cv-write", "cv-review", "cv-tailor", "cv-translate", "cv-release"}
+CV_SKILLS = {"cv-write", "cv-review", "cv-tailor", "cv-translate", "cv-release", "cv-explain"}
 
 FENCED = re.compile(r"^[ \t]*```[^\n]*\n(.*?)^[ \t]*```", re.DOTALL | re.MULTILINE)
 INLINE = re.compile(r"`([^`\n]+)`")
