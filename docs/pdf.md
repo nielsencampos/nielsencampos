@@ -45,9 +45,8 @@ field (`src/cv/private.py`):
 - Inter, bundled in `assets/fonts/` (OFL, `assets/fonts/OFL.txt`); an installed Inter otherwise.
 - Footer: the version tag and `page/pages`. The tag comes from `cv.version.tag()`:
   `YYYYMMDD.HHMMSS.TZ`, the moment of the build (see `docs/release.md`).
-- An entry splits across pages only with at least 3 bullets on each side: one with fewer than 6
-  bullets moves to the next page whole. Never inside a bullet, never between the title row and the
-  first bullets, never before the stack line.
+- A page may break inside an entry, never inside a bullet, nor between an entry's title row and its
+  first bullet.
 
 ## Page budgets
 

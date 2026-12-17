@@ -34,15 +34,10 @@ h2 {
   break-after: avoid;
 }
 
-/* An entry splits across pages only with at least 3 bullets on each side, so a reader never turns
-   the page for a stray bullet or two: an entry with fewer than 6 bullets moves to the next page
-   whole. Never inside a bullet, never between the title row and the first bullets, never before
-   the stack line. A break before bullet k leaves k-1 bullets behind and n-k+1 ahead. */
+/* Entries may break across pages, but never inside a bullet, nor between the title row of an
+   entry and its first bullet (the lesson of the prototype). */
 .entry { margin-bottom: 5pt; }
 .entry .row { display: flex; justify-content: space-between; gap: 8pt; break-after: avoid; }
-.entry li:nth-child(-n+3) { break-before: avoid; }       /* at least 3 stay with the title */
-.entry li:nth-last-child(-n+2) { break-before: avoid; }  /* at least 3 go to the next page */
-.entry .stack { break-before: avoid; }
 .entry .title { font-weight: 600; }
 .entry .org { color: #333c48; }
 .entry .when { color: #5b6573; font-size: 8.8pt; white-space: nowrap; }

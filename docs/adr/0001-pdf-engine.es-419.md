@@ -63,9 +63,7 @@ Lo que enseñó el prototipo queda en la plantilla y en el CSS:
 
 - Los saltos de página se permiten **dentro** de una experiencia; se evitan solo dentro de una
   viñeta y entre la fila del título de una entrada y su primera viñeta (y justo después de un
-  título de sección). Mantener junta una experiencia entera deja un hueco al final de la página.
-  *Enmienda:* el dueño prefirió menos divisiones, así que una entrada ahora solo se divide con al
-  menos 3 viñetas de cada lado (entera cuando tiene menos de 6), consulta `docs/pdf.es-419.md`;
+  título de sección). Mantener junta una experiencia entera deja un hueco al final de la página;
 - Las aptitudes en dos columnas (cada línea es un `Group: a, b, c` completo en sí mismo, así que el
   orden de lectura sigue siendo correcto para los analizadores);
 - Un pie de página con el tag de versión y `page/pages`.

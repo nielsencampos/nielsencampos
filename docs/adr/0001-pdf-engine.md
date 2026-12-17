@@ -59,9 +59,7 @@ What the prototype taught stays in the template and CSS:
 
 - page breaks are allowed **inside** an experience; they are avoided only inside a bullet and
   between an entry's title row and its first bullet (and right after a section title). Keeping a
-  whole experience together leaves a hole at the end of the page. *Amended:* the owner preferred
-  fewer splits, so an entry now splits only with at least 3 bullets on each side (whole when it
-  has fewer than 6), see `docs/pdf.md`;
+  whole experience together leaves a hole at the end of the page;
 - skills in two columns (each line is a self-contained `Group: a, b, c`, so the reading order stays
   right for parsers);
 - a footer with the version tag and `page/pages`.

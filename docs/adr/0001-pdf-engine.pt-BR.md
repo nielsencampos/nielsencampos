@@ -61,9 +61,7 @@ O que o protótipo ensinou fica no template e no CSS:
 
 - quebras de página são permitidas **no meio** de uma experiência; elas são evitadas só no meio de
   um bullet e entre a linha de título de uma entrada e o primeiro bullet dela (e logo após um
-  título de seção). Manter uma experiência inteira junta deixa um buraco no fim da página.
-  *Emenda:* o dono preferiu menos divisões, então uma entrada agora só se divide com pelo menos
-  3 bullets de cada lado (inteira quando tem menos de 6), veja o `docs/pdf.pt-BR.md`;
+  título de seção). Manter uma experiência inteira junta deixa um buraco no fim da página;
 - habilidades em duas colunas (cada linha é um `Group: a, b, c` completo, então a ordem de leitura
   continua certa para os parsers);
 - um rodapé com a tag de versão e `page/pages`.

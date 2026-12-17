@@ -32,7 +32,7 @@ from cv.private import (
     shown,
 )
 from cv.schema import SIZES, Address
-from cv.select import BulletView, ExperienceView, Resume
+from cv.select import BulletView
 
 BUILD = date(2026, 12, 17)
 VERSION = "20261217.000000.BRT"  # only the date given: midnight in America/Sao_Paulo
@@ -94,48 +94,6 @@ def test_over_budget_fails_and_names_the_size(src: Source, tmp_path: Path) -> No
     pdf.check_budget(bloated.model_copy(update={"size": "extended"}), 9)
     with pytest.raises(BuildError, match=r"^medium \(en\): 3 pages, over its budget of 2"):
         pdf.check_budget(short.model_copy(update={"size": "medium", "tags": []}), 3)
-
-
-def pages_of(resume_: Resume) -> list[str]:
-    reader = PdfReader(io.BytesIO(pdf.render(resume_, Shown(), VERSION).pdf))
-    return [page.extract_text() for page in reader.pages]
-
-
-@pytest.mark.parametrize("filler", range(0, 36, 3))
-def test_entries_split_with_three_bullets_a_side(src: Source, filler: int) -> None:
-    """Experiences of 2 to 8 bullets, pushed down the page by a growing first experience: whatever
-    falls on a page break, an entry is either whole on one page or split with at least 3 bullets
-    on each side, the title with its first bullets and the stack with its last."""
-    base = resume(src, "extended", "en")
-    text = "Rewrote a nightly job on AWS, from 4 hours to 25 minutes, with tests on every step."
-
-    def entry(key: str, n: int) -> ExperienceView:
-        bullets = [BulletView(id=f"{key}{k}", text=f"{key}-{k} {text}", tags=["backend"])
-                   for k in range(1, n + 1)]  # fmt: skip
-        return base.experience[0].model_copy(
-            update={
-                "id": key,
-                "title": f"Title-{key}",
-                "bullets": bullets,
-                "stack": [f"Stack-{key}"],
-            }
-        )
-
-    sizes = {"fill": filler, "two": 2, "five": 5, "six": 6, "eight": 8, "seven": 7}
-    entries = [entry(key, n) for key, n in sizes.items() if n]
-    pages = pages_of(base.model_copy(update={"experience": entries}))
-    assert len(pages) > 1
-    for key, n in sizes.items():
-        if key == "fill" or not n:
-            continue
-        where = [
-            next(i for i, p in enumerate(pages) if f"{key}-{k} " in p) for k in range(1, n + 1)
-        ]
-        title = next(i for i, p in enumerate(pages) if f"Title-{key}" in p)
-        stack = next(i for i, p in enumerate(pages) if f"Stack-{key}" in p)
-        assert title == where[0] and stack == where[-1], (key, where)
-        counts = [where.count(page) for page in sorted(set(where))]
-        assert len(counts) == 1 or min(counts) >= 3, (key, filler, counts)
 
 
 # --- the public PDF ----------------------------------------------------------------------------
