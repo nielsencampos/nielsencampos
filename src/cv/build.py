@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import shutil
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,10 +34,17 @@ class Source:
     build_date: date
     # The folder of data.yml: identity.photo is relative to it.
     base: Path = Path()
+    # The moment of the build (timezone-aware), for the version tag. None: midnight of build_date.
+    built_at: datetime | None = None
+
+    @property
+    def moment(self) -> datetime:
+        zone = ZoneInfo(self.data.settings.timezone)
+        return self.built_at or datetime.combine(self.build_date, time(), zone)
 
     @property
     def version(self) -> str:
-        return version.tag(self.build_date, self.data.settings.timezone, self.config)
+        return version.tag(self.moment, self.data.settings.timezone, self.config)
 
 
 def todos(data: CVData) -> list[str]:
@@ -48,13 +55,21 @@ def todos(data: CVData) -> list[str]:
     return found
 
 
+def now(data: CVData) -> datetime:
+    """The moment of the build, in the timezone of the data."""
+    return datetime.now(ZoneInfo(data.settings.timezone))
+
+
 def today(data: CVData) -> date:
     """The build date, in the timezone of the data."""
-    return datetime.now(ZoneInfo(data.settings.timezone)).date()
+    return now(data).date()
 
 
-def prepare(data_path: Path, config: Config, build_date: date | None = None) -> Source:
-    """Read and check everything. Any error, any todo and any missing translation stops here."""
+def prepare(data_path: Path, config: Config, when: date | datetime | None = None) -> Source:
+    """Read and check everything. Any error, any todo and any missing translation stops here.
+
+    when: the moment of the build (timezone-aware), or only its date (the tag then says 000000),
+    or None for now."""
     report = validate(data_path, config, strict=True)
     assert report.data is not None  # validate raises when the file cannot be read
     data = report.data
@@ -66,7 +81,13 @@ def prepare(data_path: Path, config: Config, build_date: date | None = None) -> 
     for lang in config.translations:
         # Checked strictly above: every key is there and none is unknown.
         translations[lang] = i18n.flatten(read_yaml(i18n.translation_file(data_path, lang)))
-    return Source(data, config, translations, build_date or today(data), data_path.parent)
+    moment = now(data) if when is None else when
+    if isinstance(moment, datetime):
+        if moment.tzinfo is None:
+            raise BuildError(f"the build moment {moment} has no timezone")
+        local = moment.astimezone(ZoneInfo(data.settings.timezone))
+        return Source(data, config, translations, local.date(), data_path.parent, local)
+    return Source(data, config, translations, moment, data_path.parent)
 
 
 def resume(
@@ -134,7 +155,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
         short = resume(src, size="short", lang=lang)
         links = {other: readme_name(other, src.config) for other in src.config.languages}
         path = out / readme_name(lang, src.config)
-        path.write_text(readme.render(short, links), encoding="utf-8")
+        path.write_text(readme.render(short, links, src.version), encoding="utf-8")
         written.append(path)
     return written
 

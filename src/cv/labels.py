@@ -32,6 +32,7 @@ class Labels:
     valid_through: str
     expired: str
     read_in: str
+    version: str  # the README's last line: "Version 20261217.081100.BRT"
     # The PDF: the summary title, the document title, and the --show fields.
     summary: str
     resume: str
@@ -62,6 +63,7 @@ LABELS: dict[str, Labels] = {
         valid_through="valid through",
         expired="expired",
         read_in="Read in",
+        version="Version",
         summary="Summary",
         resume="Resume",
         age="{years} years old",
@@ -89,6 +91,7 @@ LABELS: dict[str, Labels] = {
         valid_through="válida até",
         expired="expirada",
         read_in="Leia em",
+        version="Versão",
         summary="Resumo",
         resume="Currículo",
         age="{years} anos",
@@ -116,6 +119,7 @@ LABELS: dict[str, Labels] = {
         valid_through="válida hasta",
         expired="vencida",
         read_in="Leer en",
+        version="Versión",
         summary="Resumen",
         resume="Currículum",
         age="{years} años",

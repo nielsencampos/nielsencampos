@@ -302,11 +302,14 @@ def test_readmes(built: Path) -> None:
     assert "Client: Initech" in en
     assert "- **Cloud Infra:** AWS, Docker, Kubernetes (learning)" in en
     assert "(valid through May 2027)" in en
+    assert en.endswith("---\n\n<sub>Version 20261217.000000.BRT</sub>\n")
     pt = (built / "README.pt-BR.md").read_text("utf-8")
     assert "Leia em: [English](README.md) · [Español (Latinoamérica)](README.es-419.md)" in pt
     assert "## Experiência" in pt
+    assert "<sub>Versão 20261217.000000.BRT</sub>" in pt
     es = (built / "README.es-419.md").read_text("utf-8")
     assert "Leer en: [English](README.md) · [Português (Brasil)](README.pt-BR.md)" in es
+    assert "<sub>Versión 20261217.000000.BRT</sub>" in es
     assert readme_name("en", CONFIG) == "README.md"
 
 
@@ -354,7 +357,7 @@ def test_readme_with_empty_sections(tmp_path: Path) -> None:
     res = resume(s, "short", "en", tags=["fde"])
     from cv import readme
 
-    text = readme.render(res, {"en": "README.md"})
+    text = readme.render(res, {"en": "README.md"}, "V")
     assert "### Senior Data Engineer · Acme Data\n\nMar 2023 – Present · Remote\n\n###" in text
     assert "Skills:" not in files(tmp_path, "en")["experience-01-acme-senior.txt"]
     # Every experience outside the window: no Experience section at all.
@@ -363,7 +366,7 @@ def test_readme_with_empty_sections(tmp_path: Path) -> None:
         update={"experience": [e.model_copy(update={"end": e.start}) for e in s.data.experience]}
     )
     old = resume(Source(ended, s.config, s.translations, later.build_date), "short", "en")
-    assert "## Experience" not in readme.render(old, {"en": "README.md"})
+    assert "## Experience" not in readme.render(old, {"en": "README.md"}, "V")
 
 
 # --- LinkedIn ----------------------------------------------------------------------------------
