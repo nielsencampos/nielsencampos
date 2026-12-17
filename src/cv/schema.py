@@ -1,6 +1,6 @@
 """The shape of data.yml (and of example_data.yml): every field, its type and the rules of one item.
 
-Rules that compare items with each other (evidence of topics, forbidden terms, learning topics)
+Rules that compare items with each other (evidence of topics, forbidden terms, the pitch)
 are in checks.py; translations are in i18n.py.
 """
 
@@ -244,8 +244,6 @@ class LanguageSkill(Model):
 
 class Skill(Model):
     name: Text
-    # Still studying it: shown as learning, and kept off the About and the LinkedIn skills.
-    learning: bool = False
 
 
 SkillEntry = Annotated[Skill, BeforeValidator(lambda v: {"name": v} if isinstance(v, str) else v)]
@@ -256,7 +254,6 @@ class Topic(Model):
     # The phrase in a bullet, stack or skill that proves an abstract topic. A plain topic is its
     # own evidence.
     evidence: Text | None = None
-    learning: bool = False
     tier: Literal["primary", "secondary"] | None = None
     explain: Text | None = None
 

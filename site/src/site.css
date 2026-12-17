@@ -31,7 +31,7 @@
   color: var(--sl-color-gray-3);
 }
 
-/* learning, expired, primary, secondary: small marks after an item. */
+/* expired, primary, secondary: small marks after an item. */
 .cv-badge {
   display: inline-block;
   padding: 0 0.45em;
@@ -40,10 +40,6 @@
   line-height: 1.6;
   vertical-align: middle;
   border: 1px solid currentColor;
-}
-
-.cv-badge-learning {
-  color: var(--sl-color-orange);
 }
 
 .cv-badge-expired {

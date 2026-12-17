@@ -66,9 +66,7 @@ One sentence per bullet, as the content rules want it:
    happened.
 5. **Keywords as job posts write them:** "Apache Airflow", "CI/CD", "data
    quality", "Snowflake", not internal names or abbreviations nobody searches
-   for. A technology the user is still learning is never claimed as a skill:
-   in a bullet it is a fact of the work ("the same API in Python or Go"), and
-   its `skills`/`topics` entry has `learning: true`.
+   for.
 6. **Names:** a client only if the user allows it; otherwise the sector ("a
    healthcare client", "a public-sector energy company"). Never a forbidden
    term.

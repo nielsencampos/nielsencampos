@@ -47,7 +47,7 @@ mais o `"format"`, que sobe quando o formato muda:
 | `projects` | só os que têm um bullet deste tamanho e destas tags |
 | `education` | sem datas nem nota (essas são opções `--show` do PDF) |
 | `certifications` | com `expired`, calculado na `build_date` |
-| `languages`, `skills`, `content`, `interests`, `topics` | `skills` e `topics` mantêm o `learning`, para que uma página possa marcá-los |
+| `languages`, `skills`, `content`, `interests`, `topics` | `topics` mantêm o `tier` e o `explain` |
 | `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos |
 
 Nada mais da `identity` chega a esses arquivos: o `PublicIdentity` não tem campo para isso.

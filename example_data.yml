@@ -142,7 +142,7 @@ languages:
 skills:
   languages: [Python, SQL]
   data: [Snowflake, dbt, Airflow, Spark, PostgreSQL]
-  cloud_infra: [AWS, Docker, {name: Kubernetes, learning: true}]
+  cloud_infra: [AWS, Docker, Kubernetes]
 
 content:
   - id: blog
@@ -169,7 +169,7 @@ topics:
   delivery:
     - AWS
     - Docker
-    - {topic: Kubernetes, learning: true}
+    - Kubernetes
     - {topic: Mentoring, evidence: "Mentored"}
 
 linkedin:

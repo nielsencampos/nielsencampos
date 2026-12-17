@@ -47,7 +47,7 @@ JSON, porque el sitio (Astro) lo lee de forma nativa. Cada archivo es un `Resume
 | `projects` | solo los que tienen una viñeta de este tamaño y estos tags |
 | `education` | sin fechas ni nota (esas son opciones `--show` del PDF) |
 | `certifications` | con `expired`, calculado sobre `build_date` |
-| `languages`, `skills`, `content`, `interests`, `topics` | `skills` y `topics` conservan `learning`, para que una página pueda marcarlos |
+| `languages`, `skills`, `content`, `interests`, `topics` | `topics` conservan su `tier` y su `explain` |
 | `linkedin_about` | el Acerca de tal como está escrito, sin pitch ni el bloque de temas |
 
 Nada más de `identity` puede llegar a estos archivos: `PublicIdentity` no tiene ningún campo para

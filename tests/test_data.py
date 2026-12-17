@@ -201,18 +201,17 @@ def test_topic_without_evidence(tmp_path: Path) -> None:
     ]
 
 
-def test_learning_is_marked_everywhere(tmp_path: Path) -> None:
-    def edit(d: dict[str, Any]) -> None:
-        d["skills"]["cloud_infra"][2] = "Kubernetes"  # the topic says learning
-        d["skills"]["languages"].append({"name": "Go", "learning": True})
-        d["projects"][0]["stack"].append("Go")
-        d["topics"]["delivery"].append("Go")  # the skill says learning
-        d["linkedin"]["about"] += "\nThe same API in Python or Go."  # a fact, allowed
+def test_learning_is_gone(tmp_path: Path) -> None:
+    """There is no learning mark any more: a file that still has one says where."""
 
-    assert messages(run(tmp_path, edit)) == [
-        "error: skills.cloud_infra[Kubernetes]: still learning it: add learning: true",
-        "error: topics.delivery[Go]: still learning it: add learning: true",
-    ]
+    def edit(d: dict[str, Any]) -> None:
+        d["skills"]["languages"].append({"name": "Go", "learning": True})
+        d["topics"]["delivery"][2] = {"topic": "Kubernetes", "learning": True}
+
+    with pytest.raises(DataError) as error:
+        run(tmp_path, edit)
+    assert "skills.languages[Go].learning: Extra inputs are not permitted" in str(error.value)
+    assert "topics.delivery[2].learning: Extra inputs are not permitted" in str(error.value)
 
 
 def test_about_does_not_repeat_the_pitch(tmp_path: Path) -> None:

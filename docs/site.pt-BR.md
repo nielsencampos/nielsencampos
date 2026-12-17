@@ -21,8 +21,8 @@ Em cada língua:
 | `topics/` | os tópicos do `extended.json`, por grupo, com o nível e a explicação quando houver uma |
 | `template/` | o `docs/template.md` na língua da página (em inglês quando não há tradução), sem o título e sem a linha de línguas; os links para outros arquivos do repositório vão para o GitHub |
 
-Habilidades e tópicos ainda em estudo levam uma marca `learning`, e certificações expiradas uma
-marca `expired`. Os títulos de seção e essas marcas são as palavras do build
+Certificações expiradas levam uma marca `expired`, e os tópicos primários e secundários a do seu
+nível. Os títulos de seção e essas marcas são as palavras do build
 (`content/<lang>/labels.json`, do `src/cv/labels.py`); as poucas palavras que só o site escreve
 ("Baixar PDF", os nomes dos tamanhos) ficam no `site/words.mjs`.
 

@@ -57,8 +57,8 @@ data = load_data(Path("data.yml"))
 places = [(f"{w}.bullets[{b.id}] sizes={b.sizes} tags={b.tags}", b.text) for w, b in data.all_bullets()]
 places += [(f"experience[{e.id}].stack", s) for e in data.experience for s in e.stack]
 places += [(f"projects[{p.id}].stack", s) for p in data.projects for s in p.stack]
-places += [(f"skills.{g}[{s.name}]" + (" LEARNING" if s.learning else ""), s.name) for g, ss in data.skills.items() for s in ss]
-places += [(f"topics.{g}[{t.topic}]" + (" LEARNING" if t.learning else ""), t.topic) for g, ts in data.topics.items() for t in ts]
+places += [(f"skills.{g}[{s.name}]", s.name) for g, ss in data.skills.items() for s in ss]
+places += [(f"topics.{g}[{t.topic}]", t.topic) for g, ts in data.topics.items() for t in ts]
 for word in sys.argv[1:]:
     found = [where for where, text in places if mentions(text, word)]
     print(f"{word}: {'; '.join(found) or 'NO EVIDENCE'}")
@@ -71,9 +71,9 @@ Then sort every keyword into one group:
 - **Synonym:** the data proves it under another name ("Apache Airflow" in the
   post, "MWAA" in a stack). Say which bullet proves it; suggest the post's
   wording only where the text is still true.
-- **Learning:** only in a `learning: true` skill or topic. It stays marked as
-  learning; it is never promoted to a skill or written in a bullet as a
-  result.
+- **Listed only:** in a skill or topic but in no bullet or stack. Say so: the
+  post's keyword is claimed but not shown in the work; offer `/cv-write` for a
+  true bullet with its result.
 - **No evidence:** nowhere in the work. Say so plainly, with what the user
   could say in an interview instead. Never add it to the data, to a skill or
   to a topic. If the user says they did use it, that is new information:
@@ -113,8 +113,8 @@ the page budget, say which bullet to demote.
 Very simple English (or the user's language). In this order:
 
 1. `Job:` the job type and the problem the team wants solved, one line.
-2. A table: keyword, must/nice, group (proven, synonym, learning, no
-   evidence), where (item and bullet id).
+2. A table: keyword, must/nice, group (proven, synonym, listed only,
+   no evidence), where (item and bullet id).
 3. `Not proven:` the keywords with no evidence, one line each, and what the
    owner can say honestly instead.
 4. The proposal: tags, promote/demote, topics, wording.

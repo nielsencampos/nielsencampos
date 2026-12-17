@@ -54,7 +54,6 @@ function resumePage(locale, size) {
   const cv = resume(lang, size);
   const label = labels(lang);
   const w = words(lang);
-  const learning = (item) => (item.learning ? ` ${badge(label.learning, 'learning')}` : '');
   const out = [sizeLine(locale, size, w), ''];
   const section = (title, items, render) => {
     if (!items.length) return;
@@ -101,7 +100,7 @@ function resumePage(locale, size) {
   if (cv.languages.length) out.push('');
 
   section(label.skills, Object.entries(cv.skills), ([group, skills]) => [
-    `- **${md(groupName(group))}:** ${skills.map((skill) => `${md(skill.name)}${learning(skill)}`).join(', ')}`,
+    `- **${md(groupName(group))}:** ${skills.map((skill) => md(skill.name)).join(', ')}`,
   ]);
   if (Object.keys(cv.skills).length) out.push('');
 
@@ -134,7 +133,7 @@ function topicsPage(locale) {
   for (const [group, topics] of Object.entries(cv.topics)) {
     out.push(`## ${md(groupName(group))}`, '');
     for (const topic of topics) {
-      const marks = [topic.tier && badge(w.tiers[topic.tier], topic.tier), topic.learning && badge(label.learning, 'learning')].filter(Boolean);
+      const marks = [topic.tier && badge(w.tiers[topic.tier], topic.tier)].filter(Boolean);
       out.push(`- **${md(topic.topic)}**${marks.length ? ` ${marks.join(' ')}` : ''}${topic.explain ? ` — ${md(topic.explain)}` : ''}`);
     }
     out.push('');

@@ -3,8 +3,8 @@ name: cv-review
 description: >
   Review the owner's data.yml (and its pt-BR and es-419 translations) against
   the content rules of this resume-as-code repo: bullets without a measurable
-  result, generic or AI-fluff phrasing, invented-sounding claims, learning
-  items not marked, forbidden terms, topics without evidence, sizes and tags
+  result, generic or AI-fluff phrasing, invented-sounding claims, forbidden
+  terms, topics without evidence, sizes and tags
   coverage per job type, and the page budget of each size (it builds into a
   temporary folder and counts the pages). Outputs a ranked list and changes
   nothing. Use for "review my resume", "check my data.yml", "is my CV ready",
@@ -43,7 +43,7 @@ uv run cv leak
 ```
 
 `cv validate --strict` checks the schema, forbidden terms (translations
-included), topics without evidence, learning items not marked, todos and
+included), topics without evidence, todos and
 missing translations. `cv leak` checks every committed file and the public
 PDFs for private values.
 
@@ -83,15 +83,11 @@ the pitch, `linkedin.about` and the `content` descriptions:
    ("significantly", "massive", "world-class"), "led" with no team or scope,
    a round number that reads like an estimate. Do not judge if it is true
    (only the owner knows): ask.
-5. **Learning items:** a skill or topic the owner is still studying must have
-   `learning: true` in `skills` and `topics`, and must not appear in the
-   headline, the pitch, the summaries or `linkedin.about` as a skill. A
-   bullet may name it only as a fact of the work.
-6. **Keywords:** abbreviations or internal names a job post would not use
+5. **Keywords:** abbreviations or internal names a job post would not use
    ("DLT" where posts write "Delta Live Tables"; "k8s" for "Kubernetes").
-7. **Repeats:** two bullets that say the same thing in one item, or the same
+6. **Repeats:** two bullets that say the same thing in one item, or the same
    number claimed in two places with different values.
-8. **Translations:** a pt-BR or es-419 text whose numbers, names or dates
+7. **Translations:** a pt-BR or es-419 text whose numbers, names or dates
    differ from the English one, or a name that was translated (company,
    product, technology).
 
@@ -133,7 +129,7 @@ Then one ranked, numbered list, most serious first:
 
 1. **Blocks a release:** leak finding, forbidden term, `cv validate` error,
    todo, missing translation, size over its page budget.
-2. **Untrue or unproven:** topic without evidence, learning item not marked,
+2. **Untrue or unproven:** topic without evidence,
    claim that sounds inflated, translation that changed a fact.
 3. **Weak:** bullet without a measurable result, technology before product,
    generic phrasing, wrong keyword form.

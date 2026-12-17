@@ -118,7 +118,6 @@ class LanguageView(View):
 
 class SkillView(View):
     name: str
-    learning: bool
 
 
 class ContentView(View):
@@ -137,7 +136,6 @@ class InterestView(View):
 
 class TopicView(View):
     topic: str
-    learning: bool
     tier: Literal["primary", "secondary"] | None
     explain: str | None
 
@@ -348,8 +346,7 @@ def select(
             for lang_ in data.languages
         ],
         skills={
-            group: [SkillView(name=s.name, learning=s.learning) for s in skills]
-            for group, skills in data.skills.items()
+            group: [SkillView(name=s.name) for s in skills] for group, skills in data.skills.items()
         },
         content=[
             ContentView(
@@ -372,7 +369,6 @@ def select(
             group: [
                 TopicView(
                     topic=topic.topic,
-                    learning=topic.learning,
                     tier=topic.tier,
                     explain=(
                         t(("topics", topic.topic, "explain"), topic.explain)

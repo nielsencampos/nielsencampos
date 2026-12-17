@@ -163,7 +163,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
             path = release / public_pdf(lang, size)
             pdf.write(path, selected, Shown(), src.version)
             written.append(path)
-        # The words of the generator (section titles, "learning", ...), so the site uses the same.
+        # The words of the generator (section titles, "expired", ...), so the site uses the same.
         path = content / lang / "labels.json"
         path.write_text(
             json.dumps(asdict(labels(lang)), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

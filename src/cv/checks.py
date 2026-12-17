@@ -84,32 +84,6 @@ def check(data: CVData) -> list[Problem]:
                     )
                 )
 
-    # What is still being studied is marked as such everywhere it is claimed as a skill. Projects
-    # and the About may still name it as a fact of the work ("the same API in Python or Go"); the
-    # generated skill and topic lists keep it out (Phase 2).
-    learning = {t.topic for g in data.topics.values() for t in g if t.learning}
-    learning |= {s.name for g in data.skills.values() for s in g if s.learning}
-    for group, skills in data.skills.items():
-        for skill in skills:
-            if skill.name in learning and not skill.learning:
-                problems.append(
-                    Problem(
-                        "error",
-                        f"skills.{group}[{skill.name}]",
-                        "still learning it: add learning: true",
-                    )
-                )
-    for group, topics in data.topics.items():
-        for topic in topics:
-            if topic.topic in learning and not topic.learning:
-                problems.append(
-                    Problem(
-                        "error",
-                        f"topics.{group}[{topic.topic}]",
-                        "still learning it: add learning: true",
-                    )
-                )
-
     # The pitch opens the About at build: typed again, it would show twice.
     if data.linkedin.about.startswith(data.identity.pitch):
         problems.append(

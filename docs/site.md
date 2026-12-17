@@ -20,8 +20,8 @@ In each language:
 | `topics/` | the topics of `extended.json`, by group, with their tier and their explanation when there is one |
 | `template/` | `docs/template.md` in the language of the page (English when it has no translation), without its title and its line of languages; links to other files of the repository go to GitHub |
 
-Skills and topics still being studied carry a `learning` mark, expired certifications an `expired`
-one. Section titles and those marks are the words of the build (`content/<lang>/labels.json`, from
+Expired certifications carry an `expired` mark, and primary and secondary topics their tier.
+Section titles and those marks are the words of the build (`content/<lang>/labels.json`, from
 `src/cv/labels.py`); the few words only the site writes ("Download PDF", the size names) are in
 `site/words.mjs`.
 

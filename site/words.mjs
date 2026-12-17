@@ -1,6 +1,6 @@
 // The few words only the site writes, per language of content/. The rest is already in the language of each
 // content/<lang>/: the resume, and labels.json with the words of the build (src/cv/labels.py: section titles,
-// "learning", "expired"...). A language with no entry here gets the English words.
+// "expired"...). A language with no entry here gets the English words.
 
 const WORDS = {
   en: {

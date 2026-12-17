@@ -315,7 +315,7 @@ def test_readmes(built: Path) -> None:
     assert "Migrated 120 reports" in en
     assert "Cut pipeline failures" not in en  # medium only: the README is short
     assert "Client: Initech" in en
-    assert "- **Cloud Infra:** AWS, Docker, Kubernetes (learning)" in en
+    assert "- **Cloud Infra:** AWS, Docker, Kubernetes\n" in en
     assert "(valid through May 2027)" in en
     assert "---\n\n<sub>This resume is built as code. [Make yours from this" in en
     assert en.endswith(".md).</sub>\n\n<sub>Version 20261217.000000.BRT</sub>\n")
@@ -434,33 +434,28 @@ def test_linkedin_files(built: Path) -> None:
     assert "Expiration date: May 2027" in en["certification-01-cloud-cert.txt"]
 
 
-def test_linkedin_about_and_learning(built: Path, src: Source) -> None:
+def test_linkedin_about_and_skills(built: Path, src: Source) -> None:
     en = files(built, "en")
     assert en["about.txt"] == (
         f"{src.data.identity.pitch}\n\n{src.data.linkedin.about}\n\n"
         "Topics\n"
         "Data: Data Engineering | Data Quality | Data Migration | Snowflake | dbt\n"
-        "Delivery: AWS | Docker | Mentoring\n"
+        "Delivery: AWS | Docker | Kubernetes | Mentoring\n"
     )
-    # Kubernetes is still being studied: off the skills and the Topics block.
-    assert "Kubernetes" not in en["skills.txt"]
-    assert "Kubernetes" not in en["about.txt"]
     assert en["skills.txt"].splitlines() == [
         "Python", "SQL", "Snowflake", "dbt", "Airflow", "Spark", "PostgreSQL", "AWS", "Docker",
+        "Kubernetes",
     ]  # fmt: skip
     assert files(built, "pt-BR")["about.txt"].splitlines()[-3] == "Tópicos"
 
 
-def test_learning_may_be_named_in_bullets(tmp_path: Path) -> None:
+def test_empty_topic_group_is_left_out(tmp_path: Path) -> None:
     def edit(d: dict[str, Any]) -> None:
-        d["projects"][0]["bullets"][0]["text"] += " Runs on Kubernetes."
-        d["topics"]["delivery"] = [{"topic": "Kubernetes", "learning": True}]
+        d["topics"]["delivery"] = []
 
     s = source(tmp_path, edit)
     build_public(s, tmp_path)
-    en = files(tmp_path, "en")
-    assert "Runs on Kubernetes." in en["project-01-weather-pipeline.txt"]
-    assert "Delivery" not in en["about.txt"]  # a group with nothing to show is left out
+    assert "Delivery" not in files(tmp_path, "en")["about.txt"]
 
 
 def test_linkedin_mirrors_extended(src: Source, built: Path) -> None:
@@ -482,7 +477,7 @@ def test_linkedin_mirrors_extended(src: Source, built: Path) -> None:
             *(c.description for c in site.content),
             *(e.degree for e in site.education),
             *(c.name for c in site.certifications),
-            *(s.name for g in site.skills.values() for s in g if not s.learning),
+            *(s.name for g in site.skills.values() for s in g),
             *(f"{x.name} — {x.level}" for x in site.languages),
             *(i.name for i in site.interests),
         ]
@@ -519,7 +514,7 @@ def test_linkedin_limits_table() -> None:
             "en/skills.txt: 'xxx",
         ),
         (
-            lambda d: d["skills"].update(many=[f"skill {n}" for n in range(92)]),
+            lambda d: d["skills"].update(many=[f"skill {n}" for n in range(91)]),
             "en/skills.txt: 101 skills, LinkedIn allows 100",
         ),
     ],

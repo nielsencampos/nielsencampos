@@ -6,7 +6,7 @@ from collections.abc import Mapping
 
 from cv.labels import labels
 from cv.schema import SIZES, Size
-from cv.select import Resume, SkillView
+from cv.select import Resume
 
 LINK_NAMES = {"linkedin": "LinkedIn", "github": "GitHub", "website": "Website"}
 
@@ -14,10 +14,6 @@ LINK_NAMES = {"linkedin": "LinkedIn", "github": "GitHub", "website": "Website"}
 def group_name(key: str) -> str:
     """cloud_infra -> Cloud Infra. Group keys are not translated yet (see the report of Phase 2)."""
     return " ".join(word.capitalize() for word in key.split("_"))
-
-
-def skill_name(skill: SkillView, learning_word: str) -> str:
-    return f"{skill.name} ({learning_word})" if skill.learning else skill.name
 
 
 def render(
@@ -82,7 +78,7 @@ def render(
     if resume.skills:
         lines += [f"## {words.skills}", ""]
         for key, skills in resume.skills.items():
-            names = ", ".join(skill_name(s, words.learning) for s in skills)
+            names = ", ".join(s.name for s in skills)
             lines.append(f"- **{group_name(key)}:** {names}")
         lines.append("")
 

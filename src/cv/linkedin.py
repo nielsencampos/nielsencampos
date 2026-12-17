@@ -2,8 +2,7 @@
 ready to paste, within LinkedIn's character limits.
 
 The About is its own field: identity.pitch, a blank line, linkedin.about, a blank line and a
-Topics block generated from `topics`. What is still being studied (learning: true) stays out of
-the Topics block and of the skills; it may still be named as a fact inside a bullet.
+Topics block generated from `topics`.
 """
 
 from __future__ import annotations
@@ -87,9 +86,8 @@ def topics_block(resume: Resume) -> str:
     words = labels(resume.lang)
     lines = [words.topics]
     for key, topics in resume.topics.items():
-        shown = [t.topic for t in topics if not t.learning]
-        if shown:
-            lines.append(f"{group_name(key)}: {' | '.join(shown)}")
+        if topics:
+            lines.append(f"{group_name(key)}: {' | '.join(t.topic for t in topics)}")
     return "\n".join(lines)
 
 
@@ -156,7 +154,7 @@ def sections(resume: Resume) -> list[Section]:
         if cert.valid_through:
             fields.append(Field("Expiration date", cert.valid_through))
         out.append(Section(f"certification-{n:02d}-{cert.id}.txt", tuple(fields)))
-    skills = [s.name for group in resume.skills.values() for s in group if not s.learning]
+    skills = [s.name for group in resume.skills.values() for s in group]
     out.append(Section("skills.txt", (Field("Skills", "\n".join(skills)),)))
     out.append(
         Section(
@@ -179,7 +177,7 @@ def problems(resume: Resume, found: list[Section]) -> list[str]:
         for f in s.fields
         if f.limit and length(f.text) > LIMITS[f.limit].max
     ]
-    skills = [s.name for group in resume.skills.values() for s in group if not s.learning]
+    skills = [s.name for group in resume.skills.values() for s in group]
     out += [
         f"{resume.lang}/skills.txt: {name!r} has {length(name)} characters, "
         f"LinkedIn allows {LIMITS['skill'].max}"

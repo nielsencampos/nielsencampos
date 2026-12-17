@@ -76,7 +76,7 @@
 <h2>{{ w.skills }}</h2>
 <div class="skills">
   {%- for key, skills in r.skills.items() %}
-  <div><span class="k">{{ group_name(key) }}:</span> {% for skill in skills %}{{ skill_name(skill, w.learning) }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
+  <div><span class="k">{{ group_name(key) }}:</span> {% for skill in skills %}{{ skill.name }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
   {%- endfor %}
 </div>
 </section>

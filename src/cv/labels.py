@@ -28,7 +28,6 @@ class Labels:
     topics: str
     client: str
     stack: str
-    learning: str
     valid_through: str
     expired: str
     read_in: str
@@ -64,7 +63,6 @@ LABELS: dict[str, Labels] = {
         topics="Topics",
         client="Client",
         stack="Stack",
-        learning="learning",
         valid_through="valid through",
         expired="expired",
         read_in="Read in",
@@ -95,7 +93,6 @@ LABELS: dict[str, Labels] = {
         topics="Tópicos",
         client="Cliente",
         stack="Stack",
-        learning="em estudo",
         valid_through="válida até",
         expired="expirada",
         read_in="Leia em",
@@ -128,7 +125,6 @@ LABELS: dict[str, Labels] = {
         topics="Temas",
         client="Cliente",
         stack="Stack",
-        learning="en estudio",
         valid_through="válida hasta",
         expired="vencida",
         read_in="Leer en",

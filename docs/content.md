@@ -46,7 +46,7 @@ JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
 | `projects` | only those with a bullet of this size and tags |
 | `education` | without dates or grade (those are PDF `--show` options) |
 | `certifications` | with `expired`, computed on `build_date` |
-| `languages`, `skills`, `content`, `interests`, `topics` | `skills` and `topics` keep `learning`, so a page can mark them |
+| `languages`, `skills`, `content`, `interests`, `topics` | `topics` keep their `tier` and `explain` |
 | `linkedin_about` | the About as written, without pitch or Topics |
 
 Nothing else from `identity` can reach these files: `PublicIdentity` has no field for it.

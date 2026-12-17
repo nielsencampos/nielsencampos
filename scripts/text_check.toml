@@ -66,7 +66,7 @@ es-419 = [
 en-US = [
     # The compound as the schema writes it (birth_date): two words, as in "date of birth".
     { text = "birth date", rule = "EN_COMPOUNDS_BIRTH_DATE" },
-    # "a `mailto:` link", "a `learning` mark": the code reads as a word LanguageTool cannot see.
+    # "a `mailto:` link", "an `expired` mark": the code reads as a word LanguageTool cannot see.
     { text = "a", rule = "EN_A_VS_AN" },
     # The Typst characters to escape include a backtick and a bracket, in code.
     { text = "(", rule = "EN_UNPAIRED_BRACKETS" },
