@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -17,13 +17,15 @@ from zoneinfo import ZoneInfo
 from cv import i18n, linkedin, pdf, readme, version
 from cv.config import Config
 from cv.errors import BuildError
+from cv.labels import labels
 from cv.load import read_yaml, validate
 from cv.private import Show, Shown, shown
 from cv.schema import SIZES, CVData, Size, Tag
 from cv.select import Channel, Resume, Translations, select
 
 # Bumped when the shape of the JSON in content/ changes, so the site can tell.
-CONTENT_FORMAT = 1
+# 2: "version", the tag of the build (the site shows it in its footer).
+CONTENT_FORMAT = 2
 
 
 @dataclass(frozen=True)
@@ -88,8 +90,9 @@ def resume(
     )
 
 
-def write_json(path: Path, resume_: Resume) -> None:
-    payload = {"format": CONTENT_FORMAT, **resume_.model_dump(mode="json")}
+def write_json(path: Path, resume_: Resume, version_: str) -> None:
+    """The selection, plus its shape ("format") and the version tag of the build."""
+    payload = {"format": CONTENT_FORMAT, "version": version_, **resume_.model_dump(mode="json")}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -109,8 +112,8 @@ def public_pdf(lang: str, size: Size) -> str:
 
 
 def build_public(src: Source, out: Path) -> list[Path]:
-    """content/<lang>/<size>.json, content/<lang>/linkedin/*.txt, README[.<lang>].md and
-    build/release/cv-<size>.<lang>.pdf (no tags, no --show).
+    """content/<lang>/<size>.json, content/<lang>/labels.json, content/<lang>/linkedin/*.txt,
+    README[.<lang>].md and build/release/cv-<size>.<lang>.pdf (no tags, no --show).
 
     content/ and build/release/ are generated: they are emptied first, so nothing stale (a removed
     item) stays."""
@@ -124,11 +127,17 @@ def build_public(src: Source, out: Path) -> list[Path]:
         for size in SIZES:
             path = content / lang / f"{size}.json"
             selected = resume(src, size=size, lang=lang)
-            write_json(path, selected)
+            write_json(path, selected, src.version)
             written.append(path)
             path = release / public_pdf(lang, size)
             pdf.write(path, selected, Shown(), src.version)
             written.append(path)
+        # The words of the generator (section titles, "learning", ...), so the site uses the same.
+        path = content / lang / "labels.json"
+        path.write_text(
+            json.dumps(asdict(labels(lang)), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        written.append(path)
         mirror = resume(src, size="extended", lang=lang, channel="linkedin")
         written += linkedin.write(mirror, content / lang / "linkedin")
         short = resume(src, size="short", lang=lang)
@@ -157,7 +166,7 @@ def build_private(
         # Not Path.with_suffix: the language (pt-BR) would be taken for a suffix.
         json_path = out / "build" / f"cv-{size}{suffix}.{lang}.json"
         pdf_path = out / "build" / f"cv-{size}{suffix}.{lang}.pdf"
-        write_json(json_path, selected)
+        write_json(json_path, selected, src.version)
         fields = shown(src.data, show, lang=lang, build_date=src.build_date, base=src.base)
         pdf.write(pdf_path, selected, fields, src.version)
         written += [json_path, pdf_path]

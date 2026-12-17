@@ -1,0 +1,218 @@
+// Makes the pages of the site from the public content/ that `cv build` writes, so the site has no resume text of its
+// own: the home page, the resume in each size and the topics, in every language. Everything written here is ignored
+// by git. It never reads data.yml.
+
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join } from 'node:path';
+import { CONTENT, ROOT, SIZES, base, locales, pdfUrl, resume } from './settings.mjs';
+import { words } from './words.mjs';
+
+const PAGES = join(import.meta.dirname, 'src/content/docs');
+const PUBLIC = join(import.meta.dirname, 'public');
+const GENERATED = join(import.meta.dirname, 'src/generated.json');
+// The photo of a resume made from the example, when identity.photo is not in the repository.
+const EXAMPLE_PHOTO = 'assets/example-photo.png';
+
+/** Text of content/ inside Markdown: every character that Markdown or HTML would read is escaped. */
+const md = (text) =>
+  String(text)
+    .replace(/[\\`*_{}[\]<>#|~!&]/g, (char) => `\\${char}`)
+    .replace(/^(\s*)([-+]|\d+[.)])(\s)/gm, (_, space, mark, after) => `${space}${mark.replace(/([-+.)])$/, '\\$1')}${after}`);
+
+/** Text of content/ inside HTML. */
+const html = (text) =>
+  String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+/** A link of content/: only web and mail addresses, never javascript: and the like. */
+const href = (url) => (/^(https?:|mailto:)/i.test(url) ? url.replaceAll(' ', '%20').replaceAll(')', '%29') : '#');
+
+/** cloud_infra → Cloud Infra, as the PDF and the README write a group (cv.readme.group_name). */
+const groupName = (key) => key.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+
+const LINK_NAMES = { linkedin: 'LinkedIn', github: 'GitHub', website: 'Website' };
+const linkName = (key) => LINK_NAMES[key] ?? groupName(key);
+
+const badge = (text, kind) => `<span class="cv-badge cv-badge-${kind}">${html(text)}</span>`;
+
+const pageUrl = (locale, slug) => `${[base, locales[locale].path, slug].filter(Boolean).join('/')}/`;
+const sizeSlug = (size) => (size === 'extended' ? 'resume' : `resume/${size}`);
+
+function sizeLine(locale, size, w) {
+  const lang = locales[locale].content;
+  const links = SIZES.map((other) => (other === size ? `**${w.sizes[other]}**` : `[${w.sizes[other]}](${pageUrl(locale, sizeSlug(other))})`));
+
+  return `${w.size}: ${links.join(' · ')} — [${w.download} (${w.sizes[size]})](${pdfUrl(size, lang)})`;
+}
+
+function resumePage(locale, size) {
+  const lang = locales[locale].content;
+  const cv = resume(lang, size);
+  const label = labels(lang);
+  const w = words(lang);
+  const learning = (item) => (item.learning ? ` ${badge(label.learning, 'learning')}` : '');
+  const out = [sizeLine(locale, size, w), ''];
+  const section = (title, items, render) => {
+    if (!items.length) return;
+    out.push(`## ${md(title)}`, '');
+    items.forEach((item) => out.push(...render(item)));
+  };
+
+  out.push(`## ${md(label.summary)}`, '', md(cv.summary), '');
+
+  section(label.experience, cv.experience, (exp) => [
+    `### ${md(exp.title)} · ${md(exp.company)}`,
+    '',
+    [md(exp.dates), md(exp.location), exp.client && `${md(label.client)}: ${md(exp.client)}`].filter(Boolean).join(' · '),
+    '',
+    ...exp.bullets.map((bullet) => `- ${md(bullet.text)}`),
+    ...(exp.stack.length ? ['', `*${md(label.stack)}:* ${exp.stack.map(md).join(', ')}`] : []),
+    '',
+  ]);
+
+  section(label.projects, cv.projects, (project) => [
+    `### [${md(project.name)}](${href(project.url)})${project.version ? ` ${md(project.version)}` : ''}`,
+    '',
+    md(project.dates),
+    '',
+    ...project.bullets.map((bullet) => `- ${md(bullet.text)}`),
+    ...(project.stack.length ? ['', `*${md(label.stack)}:* ${project.stack.map(md).join(', ')}`] : []),
+    '',
+  ]);
+
+  section(label.education, cv.education, (degree) => [
+    `- **${md(degree.degree)}** — ${degree.school_url ? `[${md(degree.school)}](${href(degree.school_url)})` : md(degree.school)}` +
+      `${degree.campus ? `, ${md(degree.campus)}` : ''} · ${md(degree.location)}`,
+  ]);
+  if (cv.education.length) out.push('');
+
+  section(label.certifications, cv.certifications, (cert) => [
+    `- **${md(cert.name)}** — ${md(cert.issuer)} · ${md(cert.issued)}` +
+      `${cert.valid_through ? ` · ${md(label.valid_through)} ${md(cert.valid_through)}` : ''}` +
+      `${cert.expired ? ` ${badge(label.expired, 'expired')}` : ''}`,
+  ]);
+  if (cv.certifications.length) out.push('');
+
+  section(label.languages, cv.languages, (language) => [`- **${md(language.name)}** — ${md(language.level)}`]);
+  if (cv.languages.length) out.push('');
+
+  section(label.skills, Object.entries(cv.skills), ([group, skills]) => [
+    `- **${md(groupName(group))}:** ${skills.map((skill) => `${md(skill.name)}${learning(skill)}`).join(', ')}`,
+  ]);
+  if (Object.keys(cv.skills).length) out.push('');
+
+  section(label.content, cv.content, (item) => [
+    `### ${md(item.name)}`,
+    '',
+    `*${md(item.role)}* — ${md(item.description)}`,
+    '',
+    ...(item.stack.length ? [`*${md(label.stack)}:* ${item.stack.map(md).join(', ')}`, ''] : []),
+    Object.entries(item.links).map(([key, url]) => `[${md(linkName(key))}](${href(url)})`).join(' · '),
+    '',
+  ]);
+
+  section(label.interests, cv.interests.length ? [cv.interests] : [], (interests) => [interests.map((i) => md(i.name)).join(' · '), '']);
+
+  return {
+    title: size === 'extended' ? label.resume : `${label.resume} (${w.sizes[size]})`,
+    description: cv.identity.headline,
+    body: out.join('\n'),
+  };
+}
+
+function topicsPage(locale) {
+  const lang = locales[locale].content;
+  const cv = resume(lang, 'extended');
+  const label = labels(lang);
+  const w = words(lang);
+  const out = [w.topicsIntro, ''];
+
+  for (const [group, topics] of Object.entries(cv.topics)) {
+    out.push(`## ${md(groupName(group))}`, '');
+    for (const topic of topics) {
+      const marks = [topic.tier && badge(w.tiers[topic.tier], topic.tier), topic.learning && badge(label.learning, 'learning')].filter(Boolean);
+      out.push(`- **${md(topic.topic)}**${marks.length ? ` ${marks.join(' ')}` : ''}${topic.explain ? ` — ${md(topic.explain)}` : ''}`);
+    }
+    out.push('');
+  }
+
+  return { title: label.topics, description: cv.identity.headline, body: out.join('\n') };
+}
+
+function homePage(locale, photo) {
+  const lang = locales[locale].content;
+  const cv = resume(lang, 'extended');
+  const short = resume(lang, 'short');
+  const w = words(lang);
+  const { identity } = cv;
+  const links = Object.entries(identity.links).map(([key, url]) => ({ text: linkName(key), link: href(url), variant: 'minimal', icon: 'external' }));
+
+  return {
+    title: identity.name,
+    description: identity.headline,
+    template: 'splash',
+    hero: {
+      title: identity.name,
+      tagline: identity.tagline,
+      image: { html: `<img class="cv-photo" src="${photo}" alt="${html(identity.name)}">` },
+      actions: [
+        { text: w.download, link: pdfUrl('extended', lang), variant: 'primary', icon: 'download' },
+        { text: w.read, link: pageUrl(locale, 'resume'), variant: 'secondary', icon: 'right-arrow' },
+        ...links,
+      ],
+    },
+    body: [
+      `<p class="cv-headline">${html(identity.headline)}</p>`,
+      `<p class="cv-location">${html(identity.location)}</p>`,
+      '',
+      md(identity.pitch),
+      '',
+      md(short.summary),
+      '',
+    ].join('\n'),
+  };
+}
+
+function labels(lang) {
+  return JSON.parse(readFileSync(join(CONTENT, lang, 'labels.json'), 'utf8'));
+}
+
+function write(locale, slug, { body, ...fields }) {
+  const page = join(PAGES, locales[locale].path, `${slug || 'index'}.md`);
+
+  mkdirSync(dirname(page), { recursive: true });
+  writeFileSync(page, `---\n${JSON.stringify(fields)}\n---\n${body}`);
+}
+
+rmSync(PAGES, { recursive: true, force: true });
+rmSync(PUBLIC, { recursive: true, force: true });
+mkdirSync(PUBLIC, { recursive: true });
+
+// The photo of identity.photo (relative to the root, where data.yml lives), or the example one.
+const main = resume(locales.root.content, 'extended');
+const photoSource = existsSync(join(ROOT, main.identity.photo)) ? main.identity.photo : EXAMPLE_PHOTO;
+const photoFile = `photo${extname(photoSource)}`;
+copyFileSync(join(ROOT, photoSource), join(PUBLIC, photoFile));
+
+for (const locale of Object.keys(locales)) {
+  write(locale, '', homePage(locale, `${base}/${photoFile}`));
+  for (const size of SIZES) write(locale, sizeSlug(size), resumePage(locale, size));
+  write(locale, 'topics', topicsPage(locale));
+}
+
+// What the layout needs: the name, the photo and the version tag of the build, for the footer.
+writeFileSync(
+  GENERATED,
+  JSON.stringify(
+    {
+      name: main.identity.name,
+      photo: photoFile,
+      version: main.version ?? null,
+      links: main.identity.links,
+      footer: Object.fromEntries(Object.values(locales).map(({ lang, content }) => [lang, words(content).version])),
+    },
+    null,
+    2,
+  ),
+);
+
+console.log(`${Object.keys(locales).length} languages from ${CONTENT}, version ${main.version}, for ${base || '/'}.`);

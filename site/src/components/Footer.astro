@@ -1,0 +1,11 @@
+---
+// Starlight's own footer, plus the version tag of the build (content/<lang>/<size>.json "version", from cv.version.tag()).
+import Default from '@astrojs/starlight/components/Footer.astro';
+import generated from '../generated.json';
+
+const { lang } = Astro.locals.starlightRoute;
+const word = generated.footer[lang] ?? generated.footer.en ?? 'Version';
+---
+
+<Default><slot /></Default>
+{generated.version && <p class="cv-version">{word} <code>{generated.version}</code></p>}
