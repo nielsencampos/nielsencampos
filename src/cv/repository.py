@@ -37,6 +37,19 @@ def latest_download(repository: str, asset: str) -> str:
     return f"https://github.com/{repository}/releases/latest/download/{asset}"
 
 
+def home(repository: str) -> str:
+    """The repository on GitHub."""
+    return f"https://github.com/{repository}"
+
+
+def pages(repository: str) -> str:
+    """Its GitHub Pages site, as site/settings.mjs builds it: a project site at
+    owner.github.io/repository/, or the user site when the repository is owner.github.io."""
+    owner, name = repository.split("/", 1)
+    host = f"{owner.lower()}.github.io"
+    return f"https://{host}/" if name.lower() == host else f"https://{host}/{name}/"
+
+
 def blob(repository: str, path: str) -> str:
     """A file of the repository on GitHub, on its default branch (HEAD), whatever it is named."""
     return f"https://github.com/{repository}/blob/HEAD/{path}"

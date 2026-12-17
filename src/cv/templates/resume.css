@@ -54,3 +54,8 @@ li::marker { color: #0b5cad; }
 /* Skills in two columns: each line stands alone (Group: a, b), so the reading order holds. */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 18pt; font-size: 9pt; }
 .line { margin: 1.5pt 0; }
+
+/* The closing line: where the resume comes from. Small, after everything, never alone at the top
+   of a page. */
+.colophon { margin-top: 10pt; font-size: 8pt; color: #5b6573; break-before: avoid; }
+.colophon a { color: #0b5cad; }

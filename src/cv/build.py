@@ -121,6 +121,12 @@ def write_json(path: Path, resume_: Resume, version_: str) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def about_of(src: Source) -> pdf.About:
+    """The repository and the site the PDF names in its closing line."""
+    where = repository.slug(src.base)
+    return pdf.About(repo=repository.home(where), site=repository.pages(where))
+
+
 def template_doc(lang: str) -> str:
     """The guide to making a resume from this repository, in this language when it has one."""
     translated = f"docs/template.{lang}.md"
@@ -154,6 +160,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
     written: list[Path] = []
     # The README links the PDFs through the latest release of this repository.
     where = repository.slug(src.base)
+    about = about_of(src)
     for lang in src.config.languages:
         for size in SIZES:
             path = content / lang / f"{size}.json"
@@ -161,7 +168,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
             write_json(path, selected, src.version)
             written.append(path)
             path = release / public_pdf(lang, size)
-            pdf.write(path, selected, Shown(), src.version)
+            pdf.write(path, selected, Shown(), src.version, about)
             written.append(path)
         # The words of the generator (section titles, "expired", ...), so the site uses the same.
         path = content / lang / "labels.json"
@@ -203,6 +210,6 @@ def build_private(
         pdf_path = out / "build" / f"cv-{size}{suffix}.{lang}.pdf"
         write_json(json_path, selected, src.version)
         fields = shown(src.data, show, lang=lang, build_date=src.build_date, base=src.base)
-        pdf.write(pdf_path, selected, fields, src.version)
+        pdf.write(pdf_path, selected, fields, src.version, about_of(src))
         written += [json_path, pdf_path]
     return written

@@ -140,5 +140,9 @@
 <p>{{ r.interests | map(attribute="name") | join(" · ") }}</p>
 </section>
 {%- endif %}
+
+{%- if colophon %}
+<p class="colophon">{{ colophon }}</p>
+{%- endif %}
 </body>
 </html>

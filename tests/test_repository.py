@@ -89,3 +89,17 @@ def test_readme_links_the_template_guide(monkeypatch: pytest.MonkeyPatch, tmp_pa
     assert f"[Haz el tuyo a partir de este repositorio]({url}/template.es-419.md)" in es
     # A language with no translation of the guide links the English one.
     assert build.template_doc("fr") == "docs/template.md"
+
+
+@pytest.mark.parametrize(
+    ("slug", "site"),
+    [
+        ("someone/resume", "https://someone.github.io/resume/"),
+        ("SomeOne/resume", "https://someone.github.io/resume/"),
+        ("someone/someone.github.io", "https://someone.github.io/"),
+        (repository.PLACEHOLDER, "https://owner.github.io/repository/"),
+    ],
+)
+def test_pages_and_home(slug: str, site: str) -> None:
+    assert repository.pages(slug) == site
+    assert repository.home(slug) == f"https://github.com/{slug}"

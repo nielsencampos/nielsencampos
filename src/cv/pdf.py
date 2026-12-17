@@ -14,6 +14,7 @@ from typing import Any, Protocol, cast
 from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 from weasyprint import CSS, HTML  # pyright: ignore[reportMissingTypeStubs]
 from weasyprint.text.fonts import (  # pyright: ignore[reportMissingTypeStubs]
     FontConfiguration,
@@ -107,7 +108,28 @@ def details(shown: Shown, lang: str) -> list[str]:
     return out
 
 
-def html(resume: Resume, shown: Shown, version: str) -> str:
+@dataclass(frozen=True)
+class About:
+    """Where the resume comes from: the repository that builds it and its site."""
+
+    repo: str
+    site: str
+
+
+def colophon(about: About | None, lang: str) -> Markup | None:
+    """The closing line of the PDF, with both addresses as links."""
+    if about is None:
+        return None
+
+    def anchor(url: str) -> Markup:
+        return Markup('<a href="{}">{}</a>').format(url, link_text(url))
+
+    return Markup(escape(labels(lang).made_as_code)).format(
+        repo=anchor(about.repo), site=anchor(about.site)
+    )
+
+
+def html(resume: Resume, shown: Shown, version: str, about: About | None = None) -> str:
     template = _env.get_template("resume.html.j2")
     context: dict[str, Any] = {
         "r": resume,
@@ -116,6 +138,7 @@ def html(resume: Resume, shown: Shown, version: str) -> str:
         "version": version,
         "contact": contact(resume, shown),
         "details": details(shown, resume.lang),
+        "colophon": colophon(about, resume.lang),
         "link_text": link_text,
         "group_name": group_name,
     }
@@ -141,14 +164,14 @@ class Rendered:
     pages: int
 
 
-def render(resume: Resume, shown: Shown, version: str) -> Rendered:
+def render(resume: Resume, shown: Shown, version: str, about: About | None = None) -> Rendered:
     fonts = FontConfiguration()
     stylesheets = [
         CSS(string=font_faces(), font_config=fonts),
         CSS(filename=str(TEMPLATES / "resume.css"), font_config=fonts),
         CSS(string=footer(version), font_config=fonts),
     ]
-    page = cast(_Html, HTML(string=html(resume, shown, version), base_url=str(TEMPLATES)))
+    page = cast(_Html, HTML(string=html(resume, shown, version, about), base_url=str(TEMPLATES)))
     document = page.render(stylesheets=stylesheets, font_config=fonts)
     # PDF/UA: a tagged PDF, with the structure (titles, lists, links) that screen readers and
     # parsers read.
@@ -167,9 +190,11 @@ def check_budget(resume: Resume, pages: int) -> None:
         )
 
 
-def write(path: Path, resume: Resume, shown: Shown, version: str) -> int:
+def write(
+    path: Path, resume: Resume, shown: Shown, version: str, about: About | None = None
+) -> int:
     """Render, check the page budget, write. Returns the page count."""
-    rendered = render(resume, shown, version)
+    rendered = render(resume, shown, version, about)
     check_budget(resume, rendered.pages)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(rendered.pdf)

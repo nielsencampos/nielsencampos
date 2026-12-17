@@ -37,6 +37,8 @@ class Labels:
     size_names: tuple[str, str, str]  # in the order of cv.schema.SIZES
     # The README's line about the template: "{url}" is replaced by docs/template.md on GitHub.
     template: str
+    # The PDF's closing line: "{repo}" and "{site}" become links to the repository and its site.
+    made_as_code: str
     # The PDF: the summary title, the document title, and the --show fields.
     summary: str
     resume: str
@@ -70,6 +72,9 @@ LABELS: dict[str, Labels] = {
         download="Download PDF",
         size_names=("Short", "Medium", "Extended"),
         template="This resume is built as code. [Make yours from this repository]({url}).",
+        made_as_code=(
+            "This resume is generated as code by the repository {repo}. Learn more at {site}."
+        ),
         summary="Summary",
         resume="Resume",
         age="{years} years old",
@@ -101,6 +106,9 @@ LABELS: dict[str, Labels] = {
         size_names=("Curto", "Médio", "Completo"),
         template=(
             "Este currículo é feito como código. [Faça o seu a partir deste repositório]({url})."
+        ),
+        made_as_code=(
+            "Este currículo é gerado como código pelo repositório {repo}. Saiba mais em {site}."
         ),
         summary="Resumo",
         resume="Currículo",
@@ -134,6 +142,9 @@ LABELS: dict[str, Labels] = {
         template=(
             "Este currículum está hecho como código. "
             "[Haz el tuyo a partir de este repositorio]({url})."
+        ),
+        made_as_code=(
+            "Este currículum se genera como código con el repositorio {repo}. Conoce más en {site}."
         ),
         summary="Resumen",
         resume="Currículum",

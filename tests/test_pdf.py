@@ -401,3 +401,22 @@ def test_cli_without_terminal_needs_size(
     monkeypatch.setattr("sys.stdin.isatty", lambda: False)
     assert cli("--data", str(EXAMPLE), "--out", str(tmp_path)) == 2
     assert "pass --size, or run it in a terminal" in capsys.readouterr().err
+
+
+def test_closing_line(src: Source, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The last line of every PDF names the repository that builds it and its site, as links, in
+    the language of the resume; public and private PDFs alike."""
+    monkeypatch.setenv("GITHUB_REPOSITORY", "someone/resume")
+    build_public(src, tmp_path)
+    en = leak.pdf_text(tmp_path / RELEASE / "cv-short.en.pdf")
+    assert "generated as code by the repository github.com/someone/resume" in en.replace("\n", " ")
+    assert "https://github.com/someone/resume" in en  # the link targets
+    assert "https://someone.github.io/resume/" in en
+    pt = leak.pdf_text(tmp_path / RELEASE / "cv-medium.pt-BR.pdf").replace("\n", " ")
+    assert "gerado como código pelo repositório" in pt and "Saiba mais em" in pt
+    es = leak.pdf_text(tmp_path / RELEASE / "cv-extended.es-419.pdf").replace("\n", " ")
+    assert "se genera como código con el repositorio" in es and "Conoce más en" in es
+    private = build_private(src, tmp_path, size="short", langs=["en"])[1]
+    assert "https://someone.github.io/resume/" in leak.pdf_text(private)
+    # Without an address there is no line at all.
+    assert pdf.colophon(None, "en") is None
