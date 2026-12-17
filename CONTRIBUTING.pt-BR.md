@@ -31,6 +31,15 @@ nunca devem ir para um commit, ser colados numa issue ou num pull request, nem s
 assistente de IA. Testes, exemplos e relatos de bug usam o `example_data.yml`. Só a saída pública
 do build vai para o repositório: o `content/` e os READMEs do perfil.
 
+As skills do Claude Code em `.claude/skills/` são a única exceção, e só quando você escolhe usá-las:
+`/cv-write` (bullets como habilidade + resultado mensurável), `/cv-review` (uma lista ordenada do
+que corrigir, sem mudar nada), `/cv-tailor` (a variante para uma vaga, sem palavras-chave falsas),
+`/cv-translate` (pt-BR e es-419) e `/cv-release` (todas as verificações, e o release só depois do
+seu sim) leem o seu `data.yml` na sua própria sessão, então o assistente vê o que elas leem. Elas
+nunca mostram os campos privados de `identity`, nunca inventam um número (o que falta vira um
+`todo:`, que bloqueia o build) e nunca copiam os seus dados para um commit, uma issue ou um pull
+request.
+
 ## Fazendo mudanças
 
 - Crie uma branch a partir da `main` para a sua mudança; mantenha cada commit focado em uma

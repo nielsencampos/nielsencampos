@@ -30,6 +30,14 @@ never be committed, pasted into an issue or a pull request, or shown to an AI as
 examples and bug reports use `example_data.yml`. Only the public output of the build is committed:
 `content/` and the profile READMEs.
 
+The Claude Code skills in `.claude/skills/` are the one exception, and only when you choose it:
+`/cv-write` (bullets as skill + measurable result), `/cv-review` (a ranked list of what to fix,
+changes nothing), `/cv-tailor` (the variant for a job post, without untrue keywords),
+`/cv-translate` (pt-BR and es-419) and `/cv-release` (every check, then the release only after your
+yes) read your `data.yml` in your own session, so the assistant sees what they read. They never
+print the private `identity` fields, never invent a number (a missing one becomes a `todo:`, which
+blocks the build) and never copy your data into a commit, an issue or a pull request.
+
 ## Making Changes
 
 - Branch off `main` for your change; keep commits focused on one logical change each.

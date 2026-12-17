@@ -1,0 +1,130 @@
+---
+name: cv-translate
+description: >
+  Create or update the translations of data.yml (data.pt-BR.yml and
+  data.es-419.yml, or the languages of cv.toml) from the English texts that
+  `i18n.source_texts` lists: only the keys that are missing, left over or
+  changed, in natural Brazilian Portuguese and Latin American Spanish, in the
+  owner's voice, with names untranslated and numbers and facts unchanged; then
+  runs `cv validate --strict`. Use for "translate my resume", "update the
+  translations", "cv validate says not translated", "I changed a bullet",
+  /cv-translate.
+---
+
+Translate like the owner would write it in each language: a Brazilian
+engineer writing their own resume in Portuguese, and the same person writing
+for a recruiter in Mexico City or Buenos Aires. Not a machine translation,
+not a word-for-word copy of the English, and never a different fact.
+
+## Privacy first
+
+- Read `data.yml`, `data.pt-BR.yml` and `data.es-419.yml` only because the
+  owner runs this skill in their own session. Never read backups or other
+  copies (`data.old.yml`, `*.bak`).
+- The translated `identity` fields are only `headline`, `tagline`, `pitch` and
+  `work_mode`. Read from the line `summary:` on, plus those four. Never print,
+  quote or translate the other `identity` fields.
+- Never write a `settings.forbidden_terms` entry in a translation
+  (`cv validate` checks the translations too), and never print the list.
+- Never copy the data into a commit, an issue or a pull request: the
+  translation files are gitignored, like `data.yml`.
+
+## 1. Find what to translate
+
+The keys are those of `cv.i18n.source_texts` (`src/cv/i18n.py`): headline,
+tagline, pitch, work mode, summaries, titles, locations, bullets, degrees,
+languages, content roles and descriptions, interests, topic explanations and
+`linkedin.about`, by item id. The other languages are those of `cv.toml`
+after the first one. List the keys to work on, by name only (no text is
+printed):
+
+```bash
+uv run python - <<'EOF'
+import re
+from pathlib import Path
+from cv import i18n
+from cv.config import load_config
+from cv.load import load_data, read_yaml
+main = Path("data.yml")
+data = load_data(main)
+source = i18n.source_texts(data)
+digits = lambda s: sorted(re.sub(r"\D", "", n) for n in re.findall(r"\d[\d.,]*", s))
+for lang in load_config(Path("cv.toml")).translations:
+    path = i18n.translation_file(main, lang)
+    done = i18n.flatten(read_yaml(path)) if path.exists() else {}
+    for key, text in source.items():
+        if key not in done:
+            print(f"{lang} MISSING  {i18n.dotted(key)}")
+        elif digits(text) != digits(done[key]):
+            print(f"{lang} NUMBERS  {i18n.dotted(key)}")
+    for key in sorted(done.keys() - source.keys()):
+        print(f"{lang} LEFTOVER {i18n.dotted(key)}")
+EOF
+```
+
+- `MISSING`: translate it.
+- `NUMBERS`: the numbers differ from the English (the English changed, or the
+  translation is wrong): translate it again from the English.
+- `LEFTOVER`: the item was renamed or removed in `data.yml`. Ask before
+  removing it; if the id was renamed, move the translation to the new id.
+- **Changed text with the same numbers** cannot be found by a script (the
+  data has no history: it is not committed). Ask the user which items they
+  changed since the last translation, or, if they do not remember, compare
+  each English text with its translations and list the ones that no longer
+  say the same thing. Translate only those.
+
+Leave every other key as it is, even if you would word it differently: the
+owner may have chosen that wording.
+
+## 2. Translate
+
+- **Same facts.** Every number, unit, date, name, team size and duration as
+  in the English. Number format of the language: `1.400+` and `7,32` in pt-BR
+  and es-419, where the English has `1,400+` and `7.32`.
+- **Names stay as they are:** companies, clients, schools, products,
+  projects, technologies, certifications, and the stack (`Snowflake`, `dbt`,
+  `Apache Airflow`, `Delta Live Tables`). Keywords that job posts in that
+  language keep in English stay in English ("pipeline", "data quality" only
+  if posts there use it; "CI/CD", "pull request").
+- **Brazilian Portuguese:** the way a Brazilian engineer writes, verbs in the
+  third person of the past (`Migrou`, `Reduziu`) to match the existing
+  translations, no Portugal forms ("equipa", "ficheiro", "utilizador").
+- **Latin American Spanish:** neutral, no `vosotros`, no Spain forms
+  ("ordenador", "fichero"); "computadora", "archivo", "equipo".
+- **The owner's voice:** read the existing translations first and match
+  their tone, verbs and terms; same length as the English or shorter (the
+  `short` PDF has one page in every language).
+- **No machine-literal phrasing:** rebuild the sentence in the language
+  instead of following the English word order; no false friends
+  ("realizar" for "realize", "aplicar" for "apply to a job"), no "fez uso de".
+- Translated, not kept: `work_mode` (`Remoto`), language names (`Inglês`,
+  `Inglés`) and levels (`Nativo`).
+
+Write the keys in the nesting of `src/cv/i18n.py` (item ids, then field), in
+the order of `data.yml`, keeping the comments and the YAML style of the file:
+
+```yaml
+experience:
+  acme-senior:
+    title: Engenheiro de Dados Sênior
+    bullets:
+      migration: Migrou 120 relatórios para o Snowflake em 3 meses, com testes dbt em todos os modelos.
+```
+
+## 3. Check
+
+```bash
+uv run cv validate --strict
+```
+
+It must end with `valid`. A `not translated` or `not in the main file` line
+means a key was missed or misspelled; a forbidden term means a name slipped
+in. Fix and run it again.
+
+## Output
+
+Very simple English (or the user's language): per language, the keys
+translated, the keys re-translated (and why: numbers, changed text), the
+leftovers removed or moved (after a yes), and the `cv validate --strict`
+result. Show the new texts only for the keys that changed, never the whole
+file.

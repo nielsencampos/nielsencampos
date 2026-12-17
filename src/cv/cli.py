@@ -192,7 +192,8 @@ def _leak(args: argparse.Namespace) -> int:
     return 0
 
 
-def main(argv: list[str] | None = None) -> int:
+def parser() -> argparse.ArgumentParser:
+    """Every command and option (also read by tests/test_skills.py)."""
     parser = argparse.ArgumentParser(prog="cv", description="Resume as code.")
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -261,8 +262,11 @@ def main(argv: list[str] | None = None) -> int:
         help="every file under --root, not the committed ones (a build folder, such as --out's)",
     )
     scan.set_defaults(run=_leak)
+    return parser
 
-    args = parser.parse_args(argv)
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
     return args.run(args)
 
 
