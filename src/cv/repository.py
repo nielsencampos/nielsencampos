@@ -35,3 +35,8 @@ def slug(where: Path) -> str:
 def latest_download(repository: str, asset: str) -> str:
     """An asset of the latest release: GitHub redirects this to the newest version of it."""
     return f"https://github.com/{repository}/releases/latest/download/{asset}"
+
+
+def blob(repository: str, path: str) -> str:
+    """A file of the repository on GitHub, on its default branch (HEAD), whatever it is named."""
+    return f"https://github.com/{repository}/blob/HEAD/{path}"

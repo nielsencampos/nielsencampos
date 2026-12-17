@@ -4,15 +4,15 @@ Check Docs
 Checks what holds the docs together in their three languages, with no network and no server:
 
 - every relative link, image and anchor in a Markdown doc points to something that exists;
-- every English doc at the root has its translations (`CONTRIBUTING.pt-BR.md`,
-  `CONTRIBUTING.es-419.md`), and each translation has the same headings, code blocks and tables as
-  the English doc, in the same order;
+- every English doc, at the root and in `docs/` (ADRs included), has its translations
+  (`CONTRIBUTING.pt-BR.md`, `CONTRIBUTING.es-419.md`), and each translation has the same headings,
+  code blocks and tables as the English doc, in the same order;
 - every doc links to its other languages, and otherwise only to docs in its own language;
 - the name of a page in `docs/` is lowercase, with hyphens.
 
-The pages of `docs/` are in English for now: a translation of one is checked like any other, but a
-missing one is not an error yet. The profile READMEs are not docs: `cv build` writes them from
-content/, in every language at once, and they link to each other only after a build.
+The profile READMEs at the root are not docs: `cv build` writes them from content/, in every
+language at once, and they link to each other only after a build. A README in `docs/` is a doc.
+`CLAUDE.md` is for AI assistants, in English only.
 Grammar and spelling are the job of `scripts/check_text.py`.
 
     uv run python scripts/check_docs.py
@@ -29,11 +29,13 @@ from urllib.parse import unquote
 
 ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 TRANSLATIONS: Final[tuple[str, ...]] = ("pt-BR", "es-419")
-# Written by `cv build`, not by hand.
+# Written by `cv build`, not by hand: the READMEs at the root only.
 GENERATED: Final[re.Pattern[str]] = re.compile(r"README(?:\.[\w-]+)?\.md")
-# Uppercase is for the files at the root.
-PAGE_NAME: Final[re.Pattern[str]] = re.compile(r"[a-z0-9.]+(?:-[a-z0-9.]+)*")
-OPTIONAL_TRANSLATIONS: Final[Path] = ROOT / "docs"
+# For AI assistants, in English only: only its links are checked.
+ENGLISH_ONLY: Final[frozenset[Path]] = frozenset({ROOT / "CLAUDE.md"})
+# Uppercase is for the files at the root. GitHub shows a README when somebody opens its folder, and
+# the session prompt is a tool more than a page.
+PAGE_NAME: Final[re.Pattern[str]] = re.compile(r"[a-z0-9.]+(?:-[a-z0-9.]+)*|README|SESSION_PROMPT")
 
 FENCE: Final[re.Pattern[str]] = re.compile(r"^[ \t]*```[ \t]*(\w*)[ \t]*$")
 HEADING: Final[re.Pattern[str]] = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$")
@@ -278,7 +280,7 @@ def main() -> int:
     docs: list[Path] = sorted(
         path
         for path in {*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")}
-        if not GENERATED.fullmatch(path.name)
+        if not (path.parent == ROOT and GENERATED.fullmatch(path.name))
     )
     errors: list[str] = []
 
@@ -294,7 +296,7 @@ def main() -> int:
                 errors += check_structure(english, path)
             else:
                 errors.append(f"{path.relative_to(ROOT)}:1: no English version, {english.name}")
-        elif OPTIONAL_TRANSLATIONS not in path.parents:
+        elif path not in ENGLISH_ONLY:
             errors += [
                 f"{path.relative_to(ROOT)}:1: no {wanted} version"
                 for wanted in TRANSLATIONS

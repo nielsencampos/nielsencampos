@@ -1,5 +1,7 @@
 # content/: the public output of the build
 
+**English** · [Português (Brasil)](content.pt-BR.md) · [Español (Latinoamérica)](content.es-419.md)
+
 `cv build` writes everything public into `content/` (plus the profile READMEs at the root). It is
 the only generated data that is committed, the input of the site (see [site.md](site.md)), and what the leak test
 scans. It is emptied and rewritten on every build, so never edit it by hand: change `data.yml`.

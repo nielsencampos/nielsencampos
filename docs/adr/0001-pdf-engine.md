@@ -1,5 +1,7 @@
 # ADR 0001: the PDF engine is WeasyPrint
 
+**English** · [Português (Brasil)](0001-pdf-engine.pt-BR.md) · [Español (Latinoamérica)](0001-pdf-engine.es-419.md)
+
 - Status: accepted
 - Date: 2026-12-17
 - Phase: 3 (the PDF)

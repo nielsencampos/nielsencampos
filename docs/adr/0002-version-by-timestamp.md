@@ -1,5 +1,7 @@
 # ADR 0002: the version is the moment of the build
 
+**English** · [Português (Brasil)](0002-version-by-timestamp.pt-BR.md) · [Español (Latinoamérica)](0002-version-by-timestamp.es-419.md)
+
 - Status: accepted
 - Date: 2026-12-17
 - Phase: 5 (versions and releases)

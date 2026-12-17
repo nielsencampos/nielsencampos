@@ -1,5 +1,7 @@
 # The leak test
 
+**English** · [Português (Brasil)](leak.pt-BR.md) · [Español (Latinoamérica)](leak.es-419.md)
+
 `cv leak` checks that nothing private is in what the repository makes public. It runs as a
 pre-commit hook, as a CI step and, in its first form, inside `cv release` (see
 [release.md](release.md)). The code is `src/cv/leak.py`.

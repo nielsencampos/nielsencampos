@@ -1,9 +1,12 @@
 # The site
 
+**English** · [Português (Brasil)](site.pt-BR.md) · [Español (Latinoamérica)](site.es-419.md)
+
 `site/` is an [Astro Starlight](https://starlight.astro.build/) site, set up like the one of the Dummy
 User Manager: trilingual (the main language at the root, `pt-br/` and `es-419/`), with search,
 light and dark themes, in blue. It has no resume text of its own: every page is made from the public
-`content/` that `cv build` writes (see [content.md](content.md)). It never reads `data.yml`.
+`content/` that `cv build` writes (see [content.md](content.md)), except one: how the resume is
+built, from [template.md](template.md). It never reads `data.yml`.
 
 ## Pages
 
@@ -15,6 +18,7 @@ In each language:
 | `resume/` | `extended.json`: summary, experience, projects, education, certifications, languages, skills, content, interests; with a line to switch to the other sizes and to download the PDF of this size |
 | `resume/medium/`, `resume/short/` | `medium.json`, `short.json`, the same way |
 | `topics/` | the topics of `extended.json`, by group, with their tier and their explanation when there is one |
+| `template/` | `docs/template.md` in the language of the page (English when it has no translation), without its title and its line of languages; links to other files of the repository go to GitHub |
 
 Skills and topics still being studied carry a `learning` mark, expired certifications an `expired`
 one. Section titles and those marks are the words of the build (`content/<lang>/labels.json`, from
@@ -35,6 +39,7 @@ npm run example --prefix site      # without content/: builds it from example_da
 `site/src/content/docs/` (gitignored) and copies the photo to `site/public/`. It reads `content/`,
 or the folder named by the environment variable `CV_CONTENT`.
 
+- **Logo**: `assets/logo.svg`, in the header and as the favicon.
 - **Photo**: `identity.photo` (in a real build `assets/photo.png`); when that file is not in the
   repository, `assets/example-photo.png`.
 - **PDF buttons**: the public PDFs are not in the repository. They are the assets of each release,

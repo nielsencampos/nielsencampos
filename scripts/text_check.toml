@@ -12,6 +12,7 @@ all = [
     # Tools and libraries.
     "uv", "pytest", "dbt", "WeasyPrint", "Pango", "HarfBuzz", "fontconfig", "autoescape", "tzdata",
     "zoneinfo", "semver", "Semver", "OFL", "SemiBold", "Snowflake", "Spark", "LanguageTool",
+    "Pydantic", "pyright", "codespell", "argparse", "dataclasses", "npm", "grep", "favicon",
     # The words of the project: the timezone data, the window of experience and git's ignore.
     "metazone", "lookback", "gitignored", "READMEs", "PDFs", "tagline", "pitch", "headline",
     "schema", "medallion",
@@ -31,9 +32,34 @@ pt-BR = [
     # "Mentorou", past tense of "mentorar", in the example's translation.
     "Mentorou",
     # Brazilian dev jargon built on an English verb.
-    "commitados",
+    "commitados", "commitado", "commitada", "commitou",
+    # Git and GitHub, as Brazilian developers write them.
+    "git", "Commit", "Commits", "main", "repo", "releases", "remote", "remotes", "Actions",
+    "action", "secret", "runners", "deploy", "skill", "Pages",
+    # GitHub's settings pages, named as its interface names them.
+    "Settings", "Source", "Environments", "permissions", "About",
+    # Dev jargon kept in English: a resume's bullets, its ids, release assets, a timestamp, parsers,
+    # locales and a Python wheel.
+    "bullet", "bullets", "ids", "assets", "Assets", "timestamp", "parsers", "locales", "wheel",
+    # Tools, formats and standards named in the docs and the ADRs.
+    "ADR", "Pydantic", "pyright", "ruff", "format", "codespell", "Starlight", "YAML", "Schema",
+    "Rust", "RFC", "IANA", "CLDR", "BRT",
+    # Font weights of Inter, as its files name them.
+    "Medium", "Italic",
 ]
-es-419 = []
+es-419 = [
+    # Git and GitHub, as Latin American developers write them.
+    "git", "tag", "tags", "releases", "builds", "Commits", "main", "Actions", "action", "deploy",
+    "runners", "skill",
+    # GitHub's settings pages, named as its interface names them.
+    "Settings", "Source", "Environments", "Workflow", "permissions", "repository", "contents",
+    "About",
+    # Tools, formats and standards named in the docs and the ADRs.
+    "ADR", "Jinja2", "Pydantic", "pyright", "codespell", "Node", "Starlight", "YAML", "Schema",
+    "Paged", "wheel", "IANA", "UTC", "ICU", "BRT",
+    # Font weights of Inter, as its files name them.
+    "Medium", "Italic", "Bold",
+]
 
 [ignore]
 # Single findings LanguageTool gets wrong: the flagged text and, optionally, its rule.
@@ -56,6 +82,14 @@ pt-BR = [
     { text = "no build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
     # "template": what this repository is, the word Brazilian developers use for it.
     { text = "template", rule = "PT_BARBARISMS_REPLACE_TEMPLATE" },
+    { text = "um build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "num build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "dos builds", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "Dois builds", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "dois builds", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    # The line every profile README ends with, quoted in ADR 0006: "Este currículo", not a
+    # cardinal point.
+    { text = "Este", rule = "AO90_CARDINAL_POINTS_CASING" },
 ]
 es-419 = []
 
@@ -66,9 +100,17 @@ en-US = [
     # List items and table cells start in lowercase after a bold or code label ("**git**: the
     # working tree is clean").
     "UPPERCASE_SENTENCE_START",
+    # "id" is the field every item of data.yml has, and the docs write it as the field is named.
+    "ID_CASING",
 ]
 pt-BR = [
     # "script" is what Brazilian developers call it; "roteiro" would read wrong here.
     "PT_BARBARISMS_REPLACE_SCRIPT",
+    # "template" is the GitHub template repository, as the button names it; "modelo" would mix it
+    # up with the other models of the docs (the privacy model, the Pydantic models).
+    "PT_BARBARISMS_REPLACE_TEMPLATE",
+    # List items and table cells start in lowercase after a colon or a bold or code label, as in
+    # English ("**build**: o build público completo").
+    "UPPERCASE_SENTENCE_START",
 ]
 es-419 = []

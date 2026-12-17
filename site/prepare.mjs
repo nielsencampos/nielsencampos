@@ -1,10 +1,11 @@
 // Makes the pages of the site from the public content/ that `cv build` writes, so the site has no resume text of its
-// own: the home page, the resume in each size and the topics, in every language. Everything written here is ignored
-// by git. It never reads data.yml.
+// own: the home page, the resume in each size and the topics, in every language. One more page, how the resume is
+// built, comes from docs/template.md and its translations. Everything written here is ignored by git. It never reads
+// data.yml.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join } from 'node:path';
-import { CONTENT, ROOT, SIZES, base, locales, pdfUrl, resume } from './settings.mjs';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { CONTENT, ROOT, SIZES, base, locales, pdfUrl, repositoryUrl, resume } from './settings.mjs';
 import { words } from './words.mjs';
 
 const PAGES = join(import.meta.dirname, 'src/content/docs');
@@ -12,6 +13,10 @@ const PUBLIC = join(import.meta.dirname, 'public');
 const GENERATED = join(import.meta.dirname, 'src/generated.json');
 // The photo of a resume made from the example, when identity.photo is not in the repository.
 const EXAMPLE_PHOTO = 'assets/example-photo.png';
+// The logo of the project: the favicon and the header (astro.config.mjs) and the images of docs/template.md.
+const LOGO = 'assets/logo.svg';
+const TEMPLATE = 'docs/template.md';
+const IMAGE = /\.(svg|png|jpe?g|gif|webp)$/i;
 
 /** Text of content/ inside Markdown: every character that Markdown or HTML would read is escaped. */
 const md = (text) =>
@@ -172,6 +177,43 @@ function homePage(locale, photo) {
   };
 }
 
+/**
+ * The guide to making a resume from this repository, docs/template.md in the language of the locale (English when
+ * it has no translation). The page is the doc as GitHub shows it, less what the site already has: the title (the
+ * page's own) and the line of languages (the site's menu). A link to another file of the repository goes to it on
+ * GitHub, and an image is copied next to the site's pages.
+ */
+function templatePage(locale) {
+  const lang = locales[locale].content;
+  const translated = TEMPLATE.replace(/\.md$/, `.${lang}.md`);
+  const file = existsSync(join(ROOT, translated)) ? translated : TEMPLATE;
+  const lines = readFileSync(join(ROOT, file), 'utf8').split('\n');
+  const title = lines.shift().replace(/^#\s+/, '');
+  // The line of languages: each one a link, or in bold for the language of the doc, separated by ` · `.
+  const language = /^(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))( · (\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)))+\s*$/;
+  const body = lines.filter((line) => !language.test(line)).join('\n');
+  const folder = dirname(join(ROOT, file));
+  const target = (link) => {
+    if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(link)) return link;
+    const [path, anchor] = link.split('#');
+    const absolute = resolve(folder, path);
+    if (IMAGE.test(path)) {
+      copyFileSync(absolute, join(PUBLIC, basename(absolute)));
+      return `${base}/${basename(absolute)}`;
+    }
+    return `${repositoryUrl}/blob/HEAD/${relative(ROOT, absolute)}${anchor ? `#${anchor}` : ''}`;
+  };
+  const description = body.split('\n\n').map((part) => part.trim()).find((part) => part && !/^[<#|`-]/.test(part)) ?? title;
+
+  return {
+    title,
+    description: description.replace(/\s+/g, ' ').replace(/[`*[\]]|\([^)]*\)/g, ''),
+    body: body
+      .replace(/\]\(([^)\s]+)\)/g, (_, link) => `](${target(link)})`)
+      .replace(/\b(src|href)="([^"]+)"/g, (_, attribute, link) => `${attribute}="${target(link)}"`),
+  };
+}
+
 function labels(lang) {
   return JSON.parse(readFileSync(join(CONTENT, lang, 'labels.json'), 'utf8'));
 }
@@ -192,11 +234,13 @@ const main = resume(locales.root.content, 'extended');
 const photoSource = existsSync(join(ROOT, main.identity.photo)) ? main.identity.photo : EXAMPLE_PHOTO;
 const photoFile = `photo${extname(photoSource)}`;
 copyFileSync(join(ROOT, photoSource), join(PUBLIC, photoFile));
+copyFileSync(join(ROOT, LOGO), join(PUBLIC, basename(LOGO)));
 
 for (const locale of Object.keys(locales)) {
   write(locale, '', homePage(locale, `${base}/${photoFile}`));
   for (const size of SIZES) write(locale, sizeSlug(size), resumePage(locale, size));
   write(locale, 'topics', topicsPage(locale));
+  write(locale, 'template', templatePage(locale));
 }
 
 // What the layout needs: the name, the photo and the version tag of the build, for the footer.

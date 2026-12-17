@@ -67,3 +67,25 @@ def test_readme_links_the_pdfs(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) 
     assert f"**Baixar PDF:** [Curto]({url}/cv-short.pt-BR.pdf) · [Médio](" in pt
     es = (tmp_path / "README.es-419.md").read_text("utf-8")
     assert f"[Completo]({url}/cv-extended.es-419.pdf)" in es
+
+
+def test_readme_links_the_template_guide(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("GITHUB_REPOSITORY", "someone/resume")
+
+    def write(*_: object) -> None:
+        pass
+
+    monkeypatch.setattr(build.pdf, "write", write)
+    build_public(prepare(EXAMPLE, CONFIG), tmp_path)
+    url = "https://github.com/someone/resume/blob/HEAD/docs"
+    en = (tmp_path / "README.md").read_text("utf-8")
+    assert (
+        "---\n\n<sub>This resume is built as code. "
+        f"[Make yours from this repository]({url}/template.md).</sub>\n\n<sub>Version " in en
+    )
+    pt = (tmp_path / "README.pt-BR.md").read_text("utf-8")
+    assert f"[Faça o seu a partir deste repositório]({url}/template.pt-BR.md)" in pt
+    es = (tmp_path / "README.es-419.md").read_text("utf-8")
+    assert f"[Haz el tuyo a partir de este repositorio]({url}/template.es-419.md)" in es
+    # A language with no translation of the guide links the English one.
+    assert build.template_doc("fr") == "docs/template.md"

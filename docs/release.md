@@ -1,5 +1,7 @@
 # Releasing
 
+**English** · [Português (Brasil)](release.pt-BR.md) · [Español (Latinoamérica)](release.es-419.md)
+
 A release is one version of the resume: a git tag named after the build
 (`20261217.081100.BRT`, see [ADR 0002](adr/0002-version-by-timestamp.md)) and a GitHub release
 with the public PDFs (`cv-<size>.<lang>.pdf`). The site and the README link the PDFs of the latest

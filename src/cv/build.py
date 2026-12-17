@@ -27,6 +27,8 @@ from cv.select import Channel, Resume, Translations, select
 # Bumped when the shape of the JSON in content/ changes, so the site can tell.
 # 2: "version", the tag of the build (the site shows it in its footer).
 CONTENT_FORMAT = 2
+# The checkout this package runs from: where docs/ is.
+REPOSITORY = Path(__file__).resolve().parents[2]
 
 
 @dataclass(frozen=True)
@@ -119,6 +121,12 @@ def write_json(path: Path, resume_: Resume, version_: str) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def template_doc(lang: str) -> str:
+    """The guide to making a resume from this repository, in this language when it has one."""
+    translated = f"docs/template.{lang}.md"
+    return translated if (REPOSITORY / translated).exists() else "docs/template.md"
+
+
 def readme_name(lang: str, config: Config) -> str:
     return "README.md" if lang == config.main_language else f"README.{lang}.md"
 
@@ -169,7 +177,8 @@ def build_public(src: Source, out: Path) -> list[Path]:
         pdfs: dict[Size, str] = {
             size: repository.latest_download(where, public_pdf(lang, size)) for size in SIZES
         }
-        path.write_text(readme.render(short, links, src.version, pdfs), encoding="utf-8")
+        guide = repository.blob(where, template_doc(lang))
+        path.write_text(readme.render(short, links, src.version, pdfs, guide), encoding="utf-8")
         written.append(path)
     return written
 

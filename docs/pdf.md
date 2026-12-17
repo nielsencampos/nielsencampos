@@ -1,5 +1,7 @@
 # The PDF
 
+**English** · [Português (Brasil)](pdf.pt-BR.md) · [Español (Latinoamérica)](pdf.es-419.md)
+
 `cv build` writes two kinds of PDF, both from the selection of `src/cv/select.py` and the template
 `src/cv/templates/` (Jinja2 + WeasyPrint, see [ADR 0001](adr/0001-pdf-engine.md)):
 

@@ -317,7 +317,8 @@ def test_readmes(built: Path) -> None:
     assert "Client: Initech" in en
     assert "- **Cloud Infra:** AWS, Docker, Kubernetes (learning)" in en
     assert "(valid through May 2027)" in en
-    assert en.endswith("---\n\n<sub>Version 20261217.000000.BRT</sub>\n")
+    assert "---\n\n<sub>This resume is built as code. [Make yours from this" in en
+    assert en.endswith(".md).</sub>\n\n<sub>Version 20261217.000000.BRT</sub>\n")
     pt = (built / "README.pt-BR.md").read_text("utf-8")
     assert "Leia em: [English](README.md) · [Español (Latinoamérica)](README.es-419.md)" in pt
     assert "## Experiência" in pt

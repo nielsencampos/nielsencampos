@@ -317,7 +317,7 @@ def main() -> int:
         path
         for pattern in ("*.md", "docs/**/*.md")
         for path in ROOT.glob(pattern)
-        if not GENERATED.fullmatch(path.name)
+        if not (path.parent == ROOT and GENERATED.fullmatch(path.name))
     )
     files: list[tuple[Path, str]] = [(path.resolve(), language_of(path)) for path in docs]
 

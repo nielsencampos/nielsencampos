@@ -21,10 +21,16 @@ def skill_name(skill: SkillView, learning_word: str) -> str:
 
 
 def render(
-    resume: Resume, readmes: dict[str, str], version: str, pdfs: Mapping[Size, str] | None = None
+    resume: Resume,
+    readmes: dict[str, str],
+    version: str,
+    pdfs: Mapping[Size, str] | None = None,
+    template: str | None = None,
 ) -> str:
     """readmes: language -> file name of every README, this one included. version: the tag of
-    the build, on the last line. pdfs: size -> URL of the public PDF in this language."""
+    the build, on the last line. pdfs: size -> URL of the public PDF in this language. template:
+    URL of the guide to making a resume from this repository (docs/template.md), in a line above
+    the version."""
     words = labels(resume.lang)
     who = resume.identity
     links = " · ".join(f"[{LINK_NAMES.get(name, name)}]({url})" for name, url in who.links.items())
@@ -100,5 +106,8 @@ def render(
         lines.append(" · ".join(f"{lang.name} ({lang.level})" for lang in resume.languages))
         lines.append("")
 
-    lines += ["---", "", f"<sub>{words.version} {version}</sub>", ""]
+    lines += ["---", ""]
+    if template:
+        lines += [f"<sub>{words.template.format(url=template)}</sub>", ""]
+    lines += [f"<sub>{words.version} {version}</sub>", ""]
     return "\n".join(lines).rstrip("\n") + "\n"

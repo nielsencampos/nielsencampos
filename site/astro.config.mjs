@@ -27,7 +27,9 @@ export default defineConfig({
   integrations: [
     starlight({
       title: identity.name,
-      favicon: '/photo.png',
+      // The logo of the project; prepare.mjs copies it to public/ for the favicon.
+      logo: { src: '../assets/logo.svg', alt: '' },
+      favicon: '/logo.svg',
       locales: Object.fromEntries(Object.entries(locales).map(([key, { label, lang }]) => [key, { label, lang }])),
       social,
       customCss: ['./src/site.css'],
@@ -36,6 +38,8 @@ export default defineConfig({
         // The resume and the topics take the title of their page, in the language of content/.
         { slug: 'resume' },
         { slug: 'topics' },
+        // How this resume is built, and how to make yours: docs/template.md, in the language of the page.
+        { slug: 'template' },
         {
           ...translated((w) => w.otherSizes),
           items: [
