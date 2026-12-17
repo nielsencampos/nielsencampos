@@ -1,0 +1,68 @@
+/* Blue in place of Starlight's own accent, in the dark and the light theme. */
+:root {
+  --sl-color-accent-low: #0b2551;
+  --sl-color-accent: #2f6fe0;
+  --sl-color-accent-high: #b9d2ff;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6e4ff;
+  --sl-color-accent: #1d5bc9;
+  --sl-color-accent-high: #0c2b66;
+}
+
+/* The photo of the home page, round. */
+.cv-photo {
+  width: min(70%, 16rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-inline: auto;
+  border: 4px solid var(--sl-color-accent);
+}
+
+.cv-headline {
+  font-size: var(--sl-text-xl);
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.cv-location {
+  color: var(--sl-color-gray-3);
+}
+
+/* learning, expired, primary, secondary: small marks after an item. */
+.cv-badge {
+  display: inline-block;
+  padding: 0 0.45em;
+  border-radius: 0.3em;
+  font-size: var(--sl-text-xs);
+  line-height: 1.6;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+}
+
+.cv-badge-learning {
+  color: var(--sl-color-orange);
+}
+
+.cv-badge-expired {
+  color: var(--sl-color-red);
+}
+
+.cv-badge-primary {
+  color: var(--sl-color-accent-high);
+  background: var(--sl-color-accent-low);
+  border-color: var(--sl-color-accent);
+}
+
+.cv-badge-secondary {
+  color: var(--sl-color-gray-3);
+}
+
+.cv-version {
+  margin-top: 1rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}

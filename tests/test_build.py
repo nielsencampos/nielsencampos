@@ -6,6 +6,7 @@ first leak test, all on example_data.yml and edited copies."""
 from __future__ import annotations
 
 import json
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -14,7 +15,16 @@ import pytest
 from test_data import CONFIG, EXAMPLE, ROOT, Edit, bullet, write
 
 from cv import leak, linkedin
-from cv.build import Source, build_public, prepare, readme_name, resume, today, todos
+from cv.build import (
+    CONTENT_FORMAT,
+    Source,
+    build_public,
+    prepare,
+    readme_name,
+    resume,
+    today,
+    todos,
+)
 from cv.cli import main
 from cv.errors import BuildError
 from cv.labels import LABELS, labels
@@ -229,11 +239,16 @@ def built(src: Source, tmp_path_factory: pytest.TempPathFactory) -> Path:
     return out
 
 
-def test_content_files(built: Path) -> None:
+def test_content_files(src: Source, built: Path) -> None:
     for lang in CONFIG.languages:
+        # The words of the generator, for the site.
+        words = json.loads((built / "content" / lang / "labels.json").read_text("utf-8"))
+        assert words == json.loads(json.dumps(asdict(LABELS[lang])))
         for size in SIZES:
             payload = json.loads((built / "content" / lang / f"{size}.json").read_text("utf-8"))
-            assert payload["format"] == 1
+            assert payload["format"] == CONTENT_FORMAT
+            # The version tag of the build, for the footer of the site.
+            assert payload["version"] == src.version
             assert (payload["lang"], payload["size"], payload["channel"]) == (lang, size, "site")
             assert payload["build_date"] == "2026-12-17"
             # Exactly the public fields, and the location derived from the address.

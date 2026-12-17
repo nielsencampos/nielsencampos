@@ -1,7 +1,7 @@
 # content/: the public output of the build
 
 `cv build` writes everything public into `content/` (plus the profile READMEs at the root). It is
-the only generated data that is committed, the input of the site (Phase 4), and what the leak test
+the only generated data that is committed, the input of the site (see [site.md](site.md)), and what the leak test
 scans. It is emptied and rewritten on every build, so never edit it by hand: change `data.yml`.
 
 ```
@@ -10,6 +10,7 @@ content/
     short.json             the resume in each size, channel "site", no tags
     medium.json
     extended.json
+    labels.json            the words of the generator in this language (src/cv/labels.py), for the site
     linkedin/              the LinkedIn texts, an exact mirror of extended
       headline.txt
       about.txt            pitch + linkedin.about + generated Topics block
@@ -34,7 +35,8 @@ JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
 
 | Key | What |
 |---|---|
-| `format` | shape version (1) |
+| `format` | shape version (2) |
+| `version` | the version tag of the build (`cv.version.tag()`), shown in the footer of the site |
 | `lang`, `size`, `tags`, `channel`, `build_date` | how it was selected |
 | `identity` | exactly the public fields: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links`, and `location` ("City, State, Country · Remote", derived from the address) |
 | `summary` | the summary of this size |

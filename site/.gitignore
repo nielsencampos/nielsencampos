@@ -1,0 +1,7 @@
+# Made by prepare.mjs and astro from content/: never edited by hand.
+node_modules/
+dist/
+.astro/
+public/
+src/content/docs/
+src/generated.json
