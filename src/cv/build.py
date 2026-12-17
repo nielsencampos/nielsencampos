@@ -1,6 +1,7 @@
 """Everything a build needs before it writes anything: the data, checked strictly, its translations
-and the build date. Then build_public() writes the public outputs: content/, the profile READMEs
-and the LinkedIn texts (inside content/, so the leak test covers them).
+and the build date. Then build_public() writes the public outputs: content/ (the JSON, the LinkedIn
+texts and the public PDFs, so the leak test covers them all) and the profile READMEs; and
+build_private() writes the resume asked for, with its --show fields, in the gitignored build/.
 """
 
 from __future__ import annotations
@@ -12,10 +13,11 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from cv import i18n, linkedin, readme
+from cv import i18n, linkedin, pdf, readme, version
 from cv.config import Config
 from cv.errors import BuildError
 from cv.load import read_yaml, validate
+from cv.private import Show, Shown, shown
 from cv.schema import SIZES, CVData, Size, Tag
 from cv.select import Channel, Resume, Translations, select
 
@@ -29,6 +31,12 @@ class Source:
     config: Config
     translations: Translations
     build_date: date
+    # The folder of data.yml: identity.photo is relative to it.
+    base: Path = Path()
+
+    @property
+    def version(self) -> str:
+        return version.tag(self.build_date, self.data.settings.timezone, self.config)
 
 
 def todos(data: CVData) -> list[str]:
@@ -57,7 +65,7 @@ def prepare(data_path: Path, config: Config, build_date: date | None = None) -> 
     for lang in config.translations:
         # Checked strictly above: every key is there and none is unknown.
         translations[lang] = i18n.flatten(read_yaml(i18n.translation_file(data_path, lang)))
-    return Source(data, config, translations, build_date or today(data))
+    return Source(data, config, translations, build_date or today(data), data_path.parent)
 
 
 def resume(
@@ -89,8 +97,14 @@ def readme_name(lang: str, config: Config) -> str:
     return "README.md" if lang == config.main_language else f"README.{lang}.md"
 
 
+def public_pdf(lang: str, size: Size) -> str:
+    """Where the site finds the public PDF to download, relative to content/."""
+    return f"{lang}/cv-{size}.pdf"
+
+
 def build_public(src: Source, out: Path) -> list[Path]:
-    """content/<lang>/<size>.json, content/<lang>/linkedin/*.txt and README[.<lang>].md.
+    """content/<lang>/<size>.json, content/<lang>/cv-<size>.pdf (no tags, no --show),
+    content/<lang>/linkedin/*.txt and README[.<lang>].md.
 
     content/ is generated: it is emptied first, so nothing stale (a removed item) stays."""
     content = out / "content"
@@ -100,7 +114,11 @@ def build_public(src: Source, out: Path) -> list[Path]:
     for lang in src.config.languages:
         for size in SIZES:
             path = content / lang / f"{size}.json"
-            write_json(path, resume(src, size=size, lang=lang))
+            selected = resume(src, size=size, lang=lang)
+            write_json(path, selected)
+            written.append(path)
+            path = content / public_pdf(lang, size)
+            pdf.write(path, selected, Shown(), src.version)
             written.append(path)
         mirror = resume(src, size="extended", lang=lang, channel="linkedin")
         written += linkedin.write(mirror, content / lang / "linkedin")
@@ -109,4 +127,29 @@ def build_public(src: Source, out: Path) -> list[Path]:
         path = out / readme_name(lang, src.config)
         path.write_text(readme.render(short, links), encoding="utf-8")
         written.append(path)
+    return written
+
+
+def build_private(
+    src: Source,
+    out: Path,
+    *,
+    size: Size,
+    langs: list[str],
+    tags: list[Tag] | None = None,
+    show: frozenset[Show] = frozenset(),
+) -> list[Path]:
+    """The resume asked for, in build/ (gitignored): build/cv-<size>[-<tags>].<lang>.json (the
+    selection) and .pdf (the selection plus the --show fields). Never in content/."""
+    suffix = "-" + "-".join(sorted(tags)) if tags else ""
+    written: list[Path] = []
+    for lang in langs:
+        selected = resume(src, size=size, lang=lang, tags=tags)
+        # Not Path.with_suffix: the language (pt-BR) would be taken for a suffix.
+        json_path = out / "build" / f"cv-{size}{suffix}.{lang}.json"
+        pdf_path = out / "build" / f"cv-{size}{suffix}.{lang}.pdf"
+        write_json(json_path, selected)
+        fields = shown(src.data, show, lang=lang, build_date=src.build_date, base=src.base)
+        pdf.write(pdf_path, selected, fields, src.version)
+        written += [json_path, pdf_path]
     return written

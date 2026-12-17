@@ -5,8 +5,12 @@ description = "Resume as code: one private YAML file builds the PDF, the site, t
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "jinja2>=3.1.6",
+    "phonenumbers>=9.0.45",
     "pydantic>=2.10.0",
+    "pypdf>=7.4.1",
     "pyyaml>=6.0.2",
+    "weasyprint>=70.0",
 ]
 
 [project.scripts]
@@ -59,6 +63,6 @@ fail_under = 97
 show_missing = true
 
 [tool.codespell]
-skip = "./.git,./.venv,*.lock,*.pt-BR.*,*.es-419.*"
+skip = "./.git,./.venv,./build,*.lock,*.pt-BR.*,*.es-419.*,*.pdf,*.otf,*.png"
 # Portuguese and Spanish words of cv/labels.py and the tests, not misspelled English.
 ignore-words-list = "atual,autor,cliente"

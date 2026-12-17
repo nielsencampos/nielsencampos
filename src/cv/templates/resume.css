@@ -1,0 +1,56 @@
+/* The resume PDF. Margins and font sizes are fixed: a size over its page budget is fixed in the
+   content (see docs/adr/0001-pdf-engine.md), never by shrinking these. The @font-face rules and
+   the footer text (version tag) are added by cv/pdf.py. */
+
+@page {
+  size: A4;
+  margin: 15mm 16mm 14mm;
+  @bottom-right {
+    font: 7.5pt "Inter", sans-serif;
+    color: #7a8594;
+  }
+}
+
+html { font: 9.6pt/1.42 "Inter", sans-serif; color: #1d2430; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+
+/* Header */
+header { display: flex; align-items: flex-start; gap: 12pt; }
+header .who { flex: 1; }
+header img { width: 22mm; height: 22mm; border-radius: 3mm; object-fit: cover; }
+h1 { font-size: 21pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.3pt; margin: 0; }
+.headline { font-size: 10.5pt; color: #0b5cad; font-weight: 500; margin: 3pt 0 4pt; }
+.contact { font-size: 8.6pt; color: #4f5a68; }
+.contact a { color: #0b5cad; }
+.contact .item { white-space: nowrap; }  /* lines break between items, never inside a phone */
+
+/* Sections: standard titles, one column. */
+h2 {
+  font-size: 9pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2pt;
+  color: #0b5cad; border-bottom: 0.7pt solid #cfd8e3;
+  padding-bottom: 2pt; margin: 10pt 0 5pt;
+  break-after: avoid;
+}
+
+/* Entries may break across pages, but never inside a bullet, nor between the title row of an
+   entry and its first bullet (the lesson of the prototype). */
+.entry { margin-bottom: 5pt; }
+.entry .row { display: flex; justify-content: space-between; gap: 8pt; break-after: avoid; }
+.entry .title { font-weight: 600; }
+.entry .org { color: #333c48; }
+.entry .when { color: #5b6573; font-size: 8.8pt; white-space: nowrap; }
+.entry .where { color: #5b6573; font-size: 8.8pt; }
+.entry .text { margin-top: 1pt; }
+ul { margin: 2pt 0 0; padding-left: 13pt; }
+li { margin: 1.5pt 0; break-inside: avoid; }
+li:first-child { break-before: avoid; }
+li::marker { color: #0b5cad; }
+.stack { font-size: 8.2pt; color: #5b6573; margin-top: 2pt; }
+.k { font-weight: 600; }
+.muted { color: #5b6573; }
+
+/* Skills in two columns: each line stands alone (Group: a, b), so the reading order holds. */
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 18pt; font-size: 9pt; }
+.line { margin: 1.5pt 0; }

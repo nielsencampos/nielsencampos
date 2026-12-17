@@ -10,6 +10,9 @@ content/
     short.json             the resume in each size, channel "site", no tags
     medium.json
     extended.json
+    cv-short.pdf           the public PDF of each size: no tags, no --show field, no photo;
+    cv-medium.pdf          what the site offers for download (Phase 4)
+    cv-extended.pdf
     linkedin/              the LinkedIn texts, an exact mirror of extended
       headline.txt
       about.txt            pitch + linkedin.about + generated Topics block
@@ -49,6 +52,7 @@ Nothing else from `identity` can reach these files: `PublicIdentity` has no fiel
 
 ## What is not here
 
-- `build/cv-<size>[-<tags>].<lang>.json`: the selection asked for with `--size`, `--tags` and
-  `--lang`, the input of the PDF (Phase 3). `build/` is gitignored.
-- Private fields (`--show`): only in the local PDF, never in `content/`.
+- `build/cv-<size>[-<tags>].<lang>.json` and `.pdf`: the resume asked for with `--size`, `--tags`,
+  `--lang` and `--show`. The JSON is the selection; the PDF adds the `--show` fields. `build/` is
+  gitignored.
+- Private fields (`--show`): only in the PDFs of `build/`, never in `content/`. See `docs/pdf.md`.

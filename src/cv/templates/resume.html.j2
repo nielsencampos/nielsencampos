@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="{{ r.lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ r.identity.name }} – {{ w.resume }}</title>
+<meta name="author" content="{{ r.identity.name }}">
+<meta name="description" content="{{ r.identity.headline }}">
+<meta name="generator" content="cv {{ version }}">
+<meta name="dcterms.created" content="{{ r.build_date.isoformat() }}">
+<meta name="dcterms.modified" content="{{ r.build_date.isoformat() }}">
+</head>
+<body>
+<header>
+  <div class="who">
+    <h1>{{ r.identity.name }}</h1>
+    <div class="headline">{{ r.identity.headline }}</div>
+    <div class="contact">
+      {%- for text, href in contact -%}
+      {% if not loop.first %} · {% endif %}<span class="item">{% if href %}<a href="{{ href }}">{{ text }}</a>{% else %}{{ text }}{% endif %}</span>
+      {%- endfor -%}
+    </div>
+    {%- if details %}
+    <div class="contact">{% for text in details %}{% if not loop.first %} · {% endif %}<span class="item">{{ text }}</span>{% endfor %}</div>
+    {%- endif %}
+  </div>
+  {%- if s.photo %}
+  <img src="{{ s.photo.as_uri() }}" alt="{{ r.identity.name }}">
+  {%- endif %}
+</header>
+
+<section>
+<h2>{{ w.summary }}</h2>
+<p>{{ r.identity.pitch }} {{ r.summary }}</p>
+</section>
+
+{%- if r.experience %}
+<section>
+<h2>{{ w.experience }}</h2>
+{%- for e in r.experience %}
+<div class="entry">
+  <div class="row">
+    <div><span class="title">{{ e.title }}</span> · <span class="org">{{ e.company }}{% if e.client %} ({{ w.client }}: {{ e.client }}){% endif %}</span> · <span class="where">{{ e.location }}</span></div>
+    <div class="when">{{ e.dates }}</div>
+  </div>
+  {%- if e.bullets %}
+  <ul>{% for b in e.bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
+  {%- endif %}
+  {%- if e.stack %}
+  <div class="stack">{{ w.stack }}: {{ e.stack | join(", ") }}</div>
+  {%- endif %}
+</div>
+{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if r.projects %}
+<section>
+<h2>{{ w.projects }}</h2>
+{%- for p in r.projects %}
+<div class="entry">
+  <div class="row">
+    <div><span class="title">{{ p.name }}</span>{% if p.version %} · <span class="org">{{ p.version }}</span>{% endif %} · <a href="{{ p.url }}">{{ link_text(p.url) }}</a></div>
+    <div class="when">{{ p.dates }}</div>
+  </div>
+  <ul>{% for b in p.bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
+  {%- if p.stack %}
+  <div class="stack">{{ w.stack }}: {{ p.stack | join(", ") }}</div>
+  {%- endif %}
+</div>
+{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if r.skills %}
+<section>
+<h2>{{ w.skills }}</h2>
+<div class="skills">
+  {%- for key, skills in r.skills.items() %}
+  <div><span class="k">{{ group_name(key) }}:</span> {% for skill in skills %}{{ skill_name(skill, w.learning) }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
+  {%- endfor %}
+</div>
+</section>
+{%- endif %}
+
+{%- if r.education %}
+<section>
+<h2>{{ w.education }}</h2>
+{%- for e in r.education %}
+<div class="entry">
+  <div class="row">
+    <div><span class="title">{{ e.degree }}</span> · <span class="org">{% if e.school_url %}<a href="{{ e.school_url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}{% if e.campus %} ({{ e.campus }}){% endif %}</span> · <span class="where">{{ e.location }}</span>{% if s.grade.get(e.id) %} · {{ w.grade }}: {{ s.grade[e.id] }}{% endif %}</div>
+    {%- if s.education_dates.get(e.id) %}
+    <div class="when">{{ s.education_dates[e.id] }}</div>
+    {%- endif %}
+  </div>
+</div>
+{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if r.certifications %}
+<section>
+<h2>{{ w.certifications }}</h2>
+{%- for c in r.certifications %}
+<div class="entry">
+  <div class="row">
+    <div><span class="title">{{ c.name }}</span> · <span class="org">{{ c.issuer }}</span></div>
+    <div class="when">{{ c.issued }}{% if c.valid_through %} ({% if c.expired %}{{ w.expired }}{% else %}{{ w.valid_through }}{% endif %} {{ c.valid_through }}){% endif %}</div>
+  </div>
+</div>
+{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if r.languages %}
+<section>
+<h2>{{ w.languages }}</h2>
+<p>{% for l in r.languages %}{{ l.name }} ({{ l.level }}){% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+{%- endif %}
+
+{%- if r.content %}
+<section>
+<h2>{{ w.content }}</h2>
+{%- for c in r.content %}
+<div class="entry">
+  <div><span class="title">{{ c.name }}</span> · <span class="org">{{ c.role }}</span>{% for name, url in c.links.items() %} · <a href="{{ url }}">{{ link_text(url) }}</a>{% endfor %}</div>
+  <p class="text">{{ c.description }}</p>
+  {%- if c.stack %}
+  <div class="stack">{{ w.stack }}: {{ c.stack | join(", ") }}</div>
+  {%- endif %}
+</div>
+{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if r.interests %}
+<section>
+<h2>{{ w.interests }}</h2>
+<p>{{ r.interests | map(attribute="name") | join(" · ") }}</p>
+</section>
+{%- endif %}
+</body>
+</html>

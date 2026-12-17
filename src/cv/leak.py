@@ -1,6 +1,7 @@
 """The leak test, first version: the non-public values of identity, used as patterns against the
-public files. Phase 6 runs it on every committed file, in CI (with generic patterns, since CI has
-no data.yml) and as a pre-commit hook.
+public files, the public PDFs included (their text, metadata and link targets). Phase 6 runs it on
+every committed file, in CI (with generic patterns, since CI has no data.yml) and as a pre-commit
+hook.
 """
 
 from __future__ import annotations
@@ -8,6 +9,10 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from pathlib import Path
+from typing import Any, cast
+
+from pypdf import PdfReader
+from pypdf.generic import DictionaryObject
 
 from cv.schema import Identity
 
@@ -53,6 +58,26 @@ def scan(texts: Iterable[tuple[str, str]], identity: Identity) -> list[str]:
     ]
 
 
+def pdf_text(path: Path) -> str:
+    """Everything a reader of the PDF can get at: the text of every page, the metadata and the
+    targets of the links (a mailto: would not show in the text)."""
+    reader = PdfReader(path)
+    parts = [page.extract_text() for page in reader.pages]
+    metadata = cast(dict[str, Any], reader.metadata or {})
+    parts += [str(value) for value in metadata.values()]
+    for page in reader.pages:
+        for ref in cast(list[Any], page.annotations or []):
+            annotation = cast(DictionaryObject, ref.get_object())
+            action = cast(DictionaryObject | None, annotation.get("/A"))
+            if action is not None and "/URI" in action:
+                parts.append(str(action["/URI"]))
+    return "\n".join(parts)
+
+
+def read(path: Path) -> str:
+    return pdf_text(path) if path.suffix == ".pdf" else path.read_text(encoding="utf-8")
+
+
 def scan_files(root: Path, identity: Identity) -> list[str]:
     files = sorted(p for p in root.rglob("*") if p.is_file())
-    return scan(((str(p), p.read_text(encoding="utf-8")) for p in files), identity)
+    return scan(((str(p), read(p)) for p in files), identity)

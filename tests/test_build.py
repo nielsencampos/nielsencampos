@@ -253,7 +253,7 @@ def test_content_does_not_leak(built: Path, src: Source) -> None:
     READMEs."""
     assert leak.scan_files(built, src.data.identity) == []
     identity = src.data.identity
-    text = "\n".join(p.read_text("utf-8") for p in built.rglob("*") if p.is_file())
+    text = "\n".join(leak.read(p) for p in built.rglob("*") if p.is_file())
     for private in ("alex@example.com", "Example Street", "62701", "1990-01-15", "Downtown"):
         assert private not in text
     assert identity.email not in text
@@ -559,7 +559,8 @@ def test_cli_build(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
 
     assert cli("--data", str(EXAMPLE), "--size", "medium", "--out", str(out)) == 0
     assert sorted(p.name for p in (out / "build").glob("cv-medium.*")) == [
-        "cv-medium.en.json", "cv-medium.es-419.json", "cv-medium.pt-BR.json",
+        "cv-medium.en.json", "cv-medium.en.pdf", "cv-medium.es-419.json", "cv-medium.es-419.pdf",
+        "cv-medium.pt-BR.json", "cv-medium.pt-BR.pdf",
     ]  # fmt: skip
 
 

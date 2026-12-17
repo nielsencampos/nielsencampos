@@ -4,17 +4,19 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Callable, Sequence
 from datetime import date
 from pathlib import Path
 from typing import cast, get_args
 
 from pydantic import ValidationError
 
-from cv.build import build_public, prepare, resume, write_json
-from cv.config import load_config
+from cv.build import build_private, build_public, prepare
+from cv.config import Config, load_config
 from cv.errors import BuildError
 from cv.load import DataError, validate
-from cv.schema import SIZES, Tag
+from cv.private import SHOW_OPTIONS, Show
+from cv.schema import SIZES, Size, Tag
 
 
 def _validate(args: argparse.Namespace) -> int:
@@ -46,10 +48,59 @@ def _tags(value: str) -> list[Tag]:
     return cast(list[Tag], tags)
 
 
+def _show(value: str) -> list[Show]:
+    options = [o.strip() for o in value.split(",") if o.strip()]
+    unknown = [o for o in options if o not in SHOW_OPTIONS]
+    if unknown:
+        raise argparse.ArgumentTypeError(
+            f"unknown --show option(s) {', '.join(unknown)}; choose from {', '.join(SHOW_OPTIONS)}"
+        )
+    return cast(list[Show], options)
+
+
+def _ask[T](question: str, parse: Callable[[str], T], default: str) -> T:
+    """Ask until the answer parses. An empty answer takes the default."""
+    while True:
+        answer = input(f"{question} [{default}]: ").strip() or default
+        try:
+            return parse(answer)
+        except (argparse.ArgumentTypeError, ValueError) as error:
+            print(error, file=sys.stderr)
+
+
+def _choice(options: Sequence[str]) -> Callable[[str], str]:
+    def parse(answer: str) -> str:
+        if answer not in options:
+            raise ValueError(f"choose one of {', '.join(options)}")
+        return answer
+
+    return parse
+
+
+def _none[T](parse: Callable[[str], list[T]]) -> Callable[[str], list[T]]:
+    """In the questions, "none" is the empty list."""
+    return lambda value: [] if value.strip().lower() == "none" else parse(value)
+
+
+def _interactive(args: argparse.Namespace, config: Config) -> None:
+    """cv build with no --size: ask for size, language, tags and what to show."""
+    args.size = cast(Size, _ask(f"Size ({', '.join(SIZES)})", _choice(SIZES), "short"))
+    if args.lang is None:
+        lang = _ask(
+            f"Language ({', '.join(config.languages)}, or all)",
+            _choice([*config.languages, "all"]),
+            "all",
+        )
+        args.lang = None if lang == "all" else lang
+    if args.tags is None:
+        tags = ", ".join(get_args(Tag))
+        args.tags = _ask(f"Tags ({tags}, comma separated)", _none(_tags), "none")
+    if args.show is None:
+        options = ", ".join(SHOW_OPTIONS)
+        args.show = _ask(f"Show ({options}, comma separated)", _none(_show), "none")
+
+
 def _build(args: argparse.Namespace) -> int:
-    if args.size is None:
-        print("cv build: pass --size (the interactive mode comes later)", file=sys.stderr)
-        return 2
     out: Path | None = args.out
     if out is None:
         if args.data.name.startswith("example"):
@@ -61,16 +112,24 @@ def _build(args: argparse.Namespace) -> int:
         out = Path()
     try:
         config = load_config(args.config)
+        if args.size is None:
+            if not sys.stdin.isatty():
+                print("cv build: pass --size, or run it in a terminal to be asked", file=sys.stderr)
+                return 2
+            _interactive(args, config)
         if args.lang is not None and args.lang not in config.languages:
             raise BuildError(f"--lang {args.lang}: not in cv.toml ({', '.join(config.languages)})")
         src = prepare(args.data, config, args.date)
         written = build_public(src, out)
-        # The selection asked for: what the PDF of Phase 3 renders. build/ is not committed.
-        suffix = "-" + "-".join(sorted(args.tags)) if args.tags else ""
-        for lang in [args.lang] if args.lang else config.languages:
-            path = out / "build" / f"cv-{args.size}{suffix}.{lang}.json"
-            write_json(path, resume(src, size=args.size, lang=lang, tags=args.tags))
-            written.append(path)
+        # The resume asked for: JSON and PDF, with the --show fields, in build/ (not committed).
+        written += build_private(
+            src,
+            out,
+            size=cast(Size, args.size),
+            langs=[args.lang] if args.lang else config.languages,
+            tags=args.tags or None,
+            show=frozenset(args.show or []),
+        )
     except (DataError, BuildError, ValidationError, OSError) as error:
         print(error, file=sys.stderr)
         return 1
@@ -91,11 +150,18 @@ def main(argv: list[str] | None = None) -> int:
     check.set_defaults(run=_validate)
 
     build = commands.add_parser(
-        "build", help="build content/, the profile READMEs and the LinkedIn texts"
+        "build",
+        help="build content/, the profile READMEs, the LinkedIn texts and the PDF "
+        "(with no --size, asks)",
     )
     build.add_argument("--size", choices=SIZES, help="short, medium or extended")
     build.add_argument("--tags", type=_tags, help="job types, comma separated: fde,backend")
     build.add_argument("--lang", help="one language of cv.toml (default: all)")
+    build.add_argument(
+        "--show",
+        type=_show,
+        help=f"private fields for the local PDF, comma separated: {','.join(SHOW_OPTIONS)}",
+    )
     build.add_argument("--data", type=Path, default=Path("data.yml"), help="default: data.yml")
     build.add_argument("--config", type=Path, default=Path("cv.toml"), help="default: cv.toml")
     build.add_argument(

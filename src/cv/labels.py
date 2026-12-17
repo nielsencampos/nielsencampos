@@ -32,6 +32,12 @@ class Labels:
     valid_through: str
     expired: str
     read_in: str
+    # The PDF: the summary title, the document title, and the --show fields.
+    summary: str
+    resume: str
+    age: str  # "{years}" is replaced by the age
+    nationality: str
+    grade: str
 
 
 LABELS: dict[str, Labels] = {
@@ -56,6 +62,11 @@ LABELS: dict[str, Labels] = {
         valid_through="valid through",
         expired="expired",
         read_in="Read in",
+        summary="Summary",
+        resume="Resume",
+        age="{years} years old",
+        nationality="Nationality",
+        grade="Grade",
     ),
     "pt-BR": Labels(
         self_name="Português (Brasil)",
@@ -78,6 +89,11 @@ LABELS: dict[str, Labels] = {
         valid_through="válida até",
         expired="expirada",
         read_in="Leia em",
+        summary="Resumo",
+        resume="Currículo",
+        age="{years} anos",
+        nationality="Nacionalidade",
+        grade="Nota",
     ),
     "es-419": Labels(
         self_name="Español (Latinoamérica)",
@@ -100,6 +116,11 @@ LABELS: dict[str, Labels] = {
         valid_through="válida hasta",
         expired="vencida",
         read_in="Leer en",
+        summary="Resumen",
+        resume="Currículum",
+        age="{years} años",
+        nationality="Nacionalidad",
+        grade="Calificación",
     ),
 }
 
