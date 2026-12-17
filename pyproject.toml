@@ -65,7 +65,7 @@ fail_under = 97
 show_missing = true
 
 [tool.codespell]
-skip = "./.git,./.venv,./build,./src/cv/tz_table.json,./site/node_modules,./site/dist,./site/.astro,./site/public,./site/src/content/docs,*.lock,package-lock.json,*.pt-BR.*,*.es-419.*,*.pdf,*.otf,*.png"
+skip = "./.git,./.venv,./.cache,./build,./src/cv/tz_table.json,./site/node_modules,./site/dist,./site/.astro,./site/public,./site/src/content/docs,*.lock,package-lock.json,*.pt-BR.*,*.es-419.*,*.pdf,*.otf,*.png"
 # tz_table.json is generated: its timezone abbreviations are not words.
 # Portuguese and Spanish words of cv/labels.py, site/words.mjs and the tests, and IST (a timezone),
 # not misspelled English.

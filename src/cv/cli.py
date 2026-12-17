@@ -12,6 +12,7 @@ from typing import cast, get_args
 
 from pydantic import ValidationError
 
+from cv import leak
 from cv.build import build_private, build_public, prepare
 from cv.config import Config, load_config
 from cv.errors import BuildError
@@ -163,6 +164,34 @@ def _release(args: argparse.Namespace) -> int:
     return 0
 
 
+def _leak(args: argparse.Namespace) -> int:
+    root: Path = args.root
+    data: Path | None = args.data if args.data.is_file() else None
+    try:
+        paths = [p.resolve().relative_to(root.resolve()) for p in args.paths] or (
+            leak.tree(root) if args.tree else leak.files(root)
+        )
+        found = leak.check(root, paths, data)
+    except (leak.LeakError, DataError, OSError, ValueError) as error:
+        print(f"cv leak: {error}", file=sys.stderr)
+        return 2
+    rules = (
+        f"the values of {args.data} and generic shapes"
+        if data
+        else f"generic shapes, no {args.data}"
+    )
+    for finding in found:
+        print(finding, file=sys.stderr)
+    if found:
+        print(
+            f"cv leak: {len(found)} finding(s) in {len(paths)} file(s) ({rules})",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"cv leak: {len(paths)} file(s), no finding ({rules})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cv", description="Resume as code.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -213,6 +242,25 @@ def main(argv: list[str] | None = None) -> int:
         "--out", type=Path, help="the repository (default: here; required with example data)"
     )
     publish.set_defaults(run=_release)
+
+    scan = commands.add_parser(
+        "leak",
+        help="scan every committed file and the public PDFs for private values "
+        "(those of data.yml when it exists, and generic e-mail, phone and postal code shapes)",
+    )
+    scan.add_argument(
+        "paths", nargs="*", type=Path, help="only these files (default: git ls-files + PDFs)"
+    )
+    scan.add_argument(
+        "--data", type=Path, default=Path("data.yml"), help="default: data.yml, when it exists"
+    )
+    scan.add_argument("--root", type=Path, default=Path(), help="the repository (default: here)")
+    scan.add_argument(
+        "--tree",
+        action="store_true",
+        help="every file under --root, not the committed ones (a build folder, such as --out's)",
+    )
+    scan.set_defaults(run=_leak)
 
     args = parser.parse_args(argv)
     return args.run(args)

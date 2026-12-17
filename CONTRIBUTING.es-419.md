@@ -12,9 +12,11 @@
    git clone https://github.com/<tu-usuario>/nielsencampos.git
    cd nielsencampos
    ```
-3. Instala [uv](https://docs.astral.sh/uv/) y sincroniza las dependencias:
+3. Instala [uv](https://docs.astral.sh/uv/), sincroniza las dependencias e instala los hooks de
+   Git (una sola vez):
    ```bash
    uv sync
+   uv run pre-commit install
    ```
 4. Trabaja con los datos ficticios, nunca con datos reales:
    ```bash
@@ -35,12 +37,28 @@ del build va al repositorio: `content/` y los README del perfil.
   lógico.
 - Antes de abrir un pull request, ejecuta las verificaciones que corre el CI:
   ```bash
-  uv run pytest --cov        # pruebas, con cobertura de ramas (falla por debajo del 97%)
-  uv run ruff check .        # lint
-  uv run ruff format --check .
-  uv run pyright             # tipos
-  uv run codespell           # ortografía en inglés
+  uv run pre-commit run --all-files    # higiene de los archivos, ruff, ruff format, pyright, codespell, prueba de filtraciones
+  uv run pytest --cov                  # pruebas, con cobertura de ramas (falla por debajo del 97%)
+  uv run python scripts/check_docs.py  # enlaces, anclas y la misma estructura en todos los idiomas
   ```
+- **La prueba de filtraciones** (`uv run cv leak`, también un hook de pre-commit y un paso del CI)
+  revisa todos los archivos del repositorio y los PDF públicos en `build/release/`. Donde existe un
+  `data.yml`, busca sus valores privados (correo, teléfono en cualquier formato, calle, código
+  postal, fecha de nacimiento) y sus `settings.forbidden_terms`; en todas partes, también en el CI,
+  busca cualquier cosa con forma de correo, de teléfono o de código postal brasileño o
+  estadounidense. Algunos valores ficticios están permitidos, solo en archivos de ejemplo, pruebas,
+  código y documentación: mira `ALLOWED` en `src/cv/leak.py`. En una prueba que necesite un valor
+  que parezca real, ármalo al ejecutarla (como hace `tests/test_leak.py`) en lugar de ampliar la
+  lista.
+- **La gramática y la ortografía** de la documentación en los tres idiomas, y de `content/`, las
+  revisa [LanguageTool](https://languagetool.org/) en el CI. Para ejecutarlo localmente necesitas
+  Java 17 o más reciente; el script descarga LanguageTool (unos 400 MB) en `.cache/` una sola vez:
+  ```bash
+  scripts/languagetool.sh --background
+  uv run python scripts/check_text.py
+  ```
+  Agrega una palabra a `scripts/text_check.toml` solo cuando LanguageTool se equivoca, nunca para
+  ocultar un error real.
 - Si cambias el schema, actualiza `example_data.yml` y sus dos archivos de traducción en el mismo
   pull request, para que el ejemplo siga pasando `cv validate --strict`.
 - La documentación existe en tres idiomas: inglés (el principal), portugués de Brasil

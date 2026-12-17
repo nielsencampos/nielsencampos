@@ -33,6 +33,9 @@ class Labels:
     expired: str
     read_in: str
     version: str  # the README's last line: "Version 20261217.081100.BRT"
+    # The README's links to the public PDFs: "Download PDF: Short · Medium · Extended".
+    download: str
+    size_names: tuple[str, str, str]  # in the order of cv.schema.SIZES
     # The PDF: the summary title, the document title, and the --show fields.
     summary: str
     resume: str
@@ -64,6 +67,8 @@ LABELS: dict[str, Labels] = {
         expired="expired",
         read_in="Read in",
         version="Version",
+        download="Download PDF",
+        size_names=("Short", "Medium", "Extended"),
         summary="Summary",
         resume="Resume",
         age="{years} years old",
@@ -92,6 +97,8 @@ LABELS: dict[str, Labels] = {
         expired="expirada",
         read_in="Leia em",
         version="Versão",
+        download="Baixar PDF",
+        size_names=("Curto", "Médio", "Completo"),
         summary="Resumo",
         resume="Currículo",
         age="{years} anos",
@@ -120,6 +127,8 @@ LABELS: dict[str, Labels] = {
         expired="vencida",
         read_in="Leer en",
         version="Versión",
+        download="Descargar PDF",
+        size_names=("Corto", "Medio", "Completo"),
         summary="Resumen",
         resume="Currículum",
         age="{years} años",

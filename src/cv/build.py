@@ -14,10 +14,11 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from cv import i18n, linkedin, pdf, readme, version
+from cv import i18n, linkedin, pdf, readme, repository, version
 from cv.config import Config
 from cv.errors import BuildError
 from cv.labels import labels
+from cv.leak import RELEASE
 from cv.load import read_yaml, validate
 from cv.private import Show, Shown, shown
 from cv.schema import SIZES, CVData, Size, Tag
@@ -122,9 +123,8 @@ def readme_name(lang: str, config: Config) -> str:
     return "README.md" if lang == config.main_language else f"README.{lang}.md"
 
 
-# The public PDFs: gitignored, attached to the release of each version, linked from the site and
-# the README through the latest release.
-RELEASE = Path("build") / "release"
+# The public PDFs (build/release/): gitignored, attached to the release of each version, linked
+# from the site and the README through the latest release. Defined in cv.leak, which scans them.
 
 
 def public_pdf(lang: str, size: Size) -> str:
@@ -144,6 +144,8 @@ def build_public(src: Source, out: Path) -> list[Path]:
         if folder.exists():
             shutil.rmtree(folder)
     written: list[Path] = []
+    # The README links the PDFs through the latest release of this repository.
+    where = repository.slug(src.base)
     for lang in src.config.languages:
         for size in SIZES:
             path = content / lang / f"{size}.json"
@@ -164,7 +166,10 @@ def build_public(src: Source, out: Path) -> list[Path]:
         short = resume(src, size="short", lang=lang)
         links = {other: readme_name(other, src.config) for other in src.config.languages}
         path = out / readme_name(lang, src.config)
-        path.write_text(readme.render(short, links, src.version), encoding="utf-8")
+        pdfs: dict[Size, str] = {
+            size: repository.latest_download(where, public_pdf(lang, size)) for size in SIZES
+        }
+        path.write_text(readme.render(short, links, src.version, pdfs), encoding="utf-8")
         written.append(path)
     return written
 

@@ -1,0 +1,67 @@
+# What scripts/check_text.py allows in the docs and in the public resume (content/). Add here only
+# what LanguageTool gets wrong, never a real error. Each table has an `all` list for every language,
+# then one per language, named as in the docs' file names (es-419 is checked as LanguageTool's
+# plain `es`).
+
+[allow]
+# Never misspellings: the project, its tools, file names and technical terms that stay in
+# English in every language.
+all = [
+    # The maintainer's GitHub account, named as the contact in the code of conduct.
+    "nielsencampos",
+    # Tools and libraries.
+    "uv", "pytest", "dbt", "WeasyPrint", "Pango", "HarfBuzz", "fontconfig", "autoescape", "tzdata",
+    "zoneinfo", "semver", "Semver", "OFL", "SemiBold", "Snowflake", "Spark", "LanguageTool",
+    # The words of the project: the timezone data, the window of experience and git's ignore.
+    "metazone", "lookback", "gitignored", "READMEs", "PDFs", "tagline", "pitch", "headline",
+    "schema", "medallion",
+    # File names in prose and the language links at the top of every doc.
+    "README", "CONTRIBUTING", "SECURITY", "English", "Português", "Brasil", "Español",
+    "Latinoamérica",
+    # Git and GitHub, as Brazilian and Latin American developers write them.
+    "commit", "commits", "branch", "merge", "push", "fork", "issue", "issues", "release",
+    "requests", "pull", "PR", "PRs", "build", "job", "Git", "hook", "hooks",
+]
+en-US = []
+pt-BR = [
+    # "Mentorou", past tense of "mentorar", in the example's translation.
+    "Mentorou",
+    # Brazilian dev jargon built on an English verb.
+    "commitados",
+]
+es-419 = []
+
+[ignore]
+# Single findings LanguageTool gets wrong: the flagged text and, optionally, its rule.
+en-US = [
+    # The compound as the schema writes it (birth_date): two words, as in "date of birth".
+    { text = "birth date", rule = "EN_COMPOUNDS_BIRTH_DATE" },
+    # "a `mailto:` link", "a `learning` mark": the code reads as a word LanguageTool cannot see.
+    { text = "a", rule = "EN_A_VS_AN" },
+    # The Typst characters to escape include a backtick and a bracket, in code.
+    { text = "(", rule = "EN_UNPAIRED_BRACKETS" },
+    # "the deploy job", "the deploy step": the name of the job in pages.yml.
+    { text = "deploy", rule = "PREPOSITION_VERB" },
+]
+pt-BR = [
+    # The language link at the top of every doc names the language as a proper noun.
+    { text = "Português", rule = "GENTILICOS_LINGUAS" },
+    # "o build" is masculine in the jargon.
+    { text = "o build", rule = "ERRO_DE_CONCORDNCIA_DO_GÉNERO_MASCULINO_O" },
+    { text = "do build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+]
+es-419 = []
+
+[disabled]
+# Rules that do not fit this project's docs.
+all = []
+en-US = [
+    # List items and table cells start in lowercase after a bold or code label ("**git**: the
+    # working tree is clean").
+    "UPPERCASE_SENTENCE_START",
+]
+pt-BR = [
+    # "script" is what Brazilian developers call it; "roteiro" would read wrong here.
+    "PT_BARBARISMS_REPLACE_SCRIPT",
+]
+es-419 = []

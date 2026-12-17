@@ -10,3 +10,6 @@ __pycache__/
 .coverage
 htmlcov/
 /build/
+
+# LanguageTool, downloaded by scripts/languagetool.sh.
+.cache/

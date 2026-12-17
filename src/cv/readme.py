@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from cv.labels import labels
+from cv.schema import SIZES, Size
 from cv.select import Resume, SkillView
 
 LINK_NAMES = {"linkedin": "LinkedIn", "github": "GitHub", "website": "Website"}
@@ -17,9 +20,11 @@ def skill_name(skill: SkillView, learning_word: str) -> str:
     return f"{skill.name} ({learning_word})" if skill.learning else skill.name
 
 
-def render(resume: Resume, readmes: dict[str, str], version: str) -> str:
+def render(
+    resume: Resume, readmes: dict[str, str], version: str, pdfs: Mapping[Size, str] | None = None
+) -> str:
     """readmes: language -> file name of every README, this one included. version: the tag of
-    the build, on the last line."""
+    the build, on the last line. pdfs: size -> URL of the public PDF in this language."""
     words = labels(resume.lang)
     who = resume.identity
     links = " · ".join(f"[{LINK_NAMES.get(name, name)}]({url})" for name, url in who.links.items())
@@ -36,6 +41,13 @@ def render(resume: Resume, readmes: dict[str, str], version: str) -> str:
         f"{who.location} · {links}",
         "",
     ]
+    if pdfs:
+        sizes = " · ".join(
+            f"[{name}]({pdfs[size]})"
+            for size, name in zip(SIZES, words.size_names, strict=True)
+            if size in pdfs
+        )
+        lines += [f"**{words.download}:** {sizes}", ""]
     if others:
         lines += [f"{words.read_in}: {others}", ""]
     lines += [who.pitch, "", resume.summary, ""]

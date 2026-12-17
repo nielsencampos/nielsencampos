@@ -22,7 +22,7 @@ content/
       skills.txt           one per line, without the ones still being studied
       languages.txt
       interests.txt
-README.md                  short, main language, links to the others
+README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
 
@@ -53,7 +53,9 @@ Nothing else from `identity` can reach these files: `PublicIdentity` has no fiel
 
 - The public PDFs: `build/release/cv-<size>.<lang>.pdf`, one per size and language, with no tags, no
   `--show` field and no photo. They are gitignored and attached to the release of each version, so
-  the repository keeps no binaries; the site and the README link them through the latest release.
+  the repository keeps no binaries; the site and the README link them through the latest release
+  (`https://github.com/<owner>/<repository>/releases/latest/download/cv-<size>.<lang>.pdf`, with
+  owner and repository from `GITHUB_REPOSITORY` or the `origin` remote, never written in the code).
   See `docs/pdf.md`.
 
 - `build/cv-<size>[-<tags>].<lang>.json` and `.pdf`: the resume asked for with `--size`, `--tags`,

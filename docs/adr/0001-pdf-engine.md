@@ -43,7 +43,7 @@ built the `medium` version in 2 A4 pages.
 - Fast, one binary (or a wheel with the compiler inside), excellent typography, no system
   libraries.
 - Its own markup and scripting language: a second template language next to the site's HTML.
-- Free text must be escaped for Typst markup (`#`, `*`, `_`, `$`, `@`, `<`, `` ` ``, `\`) or passed
+- Free text must be escaped for Typst markup (`#`, `*`, `_`, `$`, `@`, `<`, the backtick, `\`) or passed
   as data and read with `json()`; a missed case breaks the layout or runs code. Jinja2 has no
   Typst escaping out of the box.
 - The page count comes from the PDF (or from `query`), after the fact.

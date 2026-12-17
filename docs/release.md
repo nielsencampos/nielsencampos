@@ -16,10 +16,12 @@ Both read `data.yml` and `cv.toml` here (`--data`, `--config` to change; the exa
 1. **git**: the working tree is clean and the tag of this build does not exist yet.
 2. **build**: the full public build (`content/`, the READMEs, `build/release/*.pdf`), with the
    version tag of this moment in the PDF footer, the README and the JSON. `--dry-run` builds into a
-   temporary folder, removed afterwards.
+   temporary folder, removed afterward.
 3. **leak test**: the non-public values of `identity` (e-mail, phone in any format, street, postal
-   code, birth date) against every one of those files, PDF text, metadata and links included. Any
-   finding stops here, with the file and what was found.
+   code, birth date) and `settings.forbidden_terms` against every one of those files, PDF text,
+   metadata and links included. Any finding stops here, with the file and what was found (never
+   the value itself). `cv leak` runs the same test, and more, on every commit: see
+   [leak.md](leak.md).
 4. **publish**, after `Release <tag>? [y/N]` (anything but `y`/`yes` stops; `--dry-run` only prints
    these):
 

@@ -1,0 +1,55 @@
+# Checks run on each commit: `uv run pre-commit install` once. CI runs the same hooks with
+# `uv run pre-commit run --all-files`. The project's own tools run at the versions in uv.lock, so a
+# hook never disagrees with CI.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        # Fonts and their license as distributed; the generated timezone table.
+        exclude: ^(assets/fonts/|src/cv/tz_table\.json$)
+      - id: end-of-file-fixer
+        exclude: ^(assets/fonts/|src/cv/tz_table\.json$)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        entry: uv run ruff check --force-exclude
+        language: system
+        types_or: [python, pyi]
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+
+      - id: codespell
+        name: codespell (English text, code and comments)
+        entry: uv run codespell
+        language: system
+        pass_filenames: false  # the skip list in pyproject.toml applies to the whole tree
+        types: [text]
+
+      - id: pyright
+        name: pyright (strict)
+        entry: uv run pyright
+        language: system
+        pass_filenames: false  # pyproject.toml says what to check
+        types: [python]
+
+      # Every committed file and build/release/*.pdf: the values of data.yml when it is here, and
+      # generic e-mail, phone and postal code shapes everywhere (src/cv/leak.py, docs/leak.md).
+      - id: leak
+        name: leak test (cv leak)
+        entry: uv run cv leak
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -58,13 +58,14 @@ def never(question: str) -> str:
     raise AssertionError(f"asked {question!r}")
 
 
-def leaky(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The build writes the e-mail into the README."""
+def leaky(monkeypatch: pytest.MonkeyPatch, what: str = "email") -> None:
+    """The build writes the e-mail (or the first forbidden term) into the README."""
 
     def build_public(src: Source, out: Path) -> list[Path]:
         written = build.build_public(src, out)
+        value = src.data.identity.email if what == "email" else src.data.settings.forbidden_terms[0]
         with (out / "README.md").open("a", encoding="utf-8") as readme:
-            readme.write(f"\n{src.data.identity.email}\n")
+            readme.write(f"\n{value}\n")
         return written
 
     monkeypatch.setattr(release, "build_public", build_public)
@@ -109,6 +110,15 @@ def test_release_stops_on_a_leak_before_asking(
 ) -> None:
     leaky(monkeypatch)
     with pytest.raises(ReleaseError, match=r"README\.md: email"):
+        release.release(EXAMPLE, CONFIG, tmp_path, dry_run=False, ask=never)
+    assert git.writes == []
+
+
+def test_release_stops_on_a_forbidden_term(
+    git: Git, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    leaky(monkeypatch, "term")
+    with pytest.raises(ReleaseError, match=r"README\.md: forbidden term #1"):
         release.release(EXAMPLE, CONFIG, tmp_path, dry_run=False, ask=never)
     assert git.writes == []
 

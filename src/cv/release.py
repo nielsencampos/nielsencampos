@@ -2,7 +2,7 @@
 
 1. git: the working tree is clean and the tag of this build does not exist yet.
 2. The full public build (content/, the READMEs, build/release/*.pdf) from the real data.yml.
-3. The leak test over all of it: any finding stops the release.
+3. The leak test over all of it (identity and forbidden terms): any finding stops the release.
 4. After a yes: commit what the build changed in content/ and the READMEs, tag the version, push
    the branch and the tag, and create the GitHub release with the PDFs and generated notes.
 
@@ -62,7 +62,8 @@ def check_leaks(src: Source, out: Path) -> list[Path]:
     files = public_files(src, out)
     if not pdfs(out):
         raise ReleaseError(f"no PDF in {out / RELEASE}")
-    findings = leak.scan(((str(p), leak.read(p)) for p in files), src.data.identity)
+    identity, terms = src.data.identity, src.data.settings.forbidden_terms
+    findings = leak.scan(((str(p), leak.read(p)) for p in files), identity, terms)
     if findings:
         found = "\n  ".join(findings)
         raise ReleaseError(f"leak test: private values found, nothing released\n  {found}")

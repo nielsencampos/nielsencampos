@@ -46,7 +46,7 @@ Options weighed:
 
 1. **Keep tzdata's numbers** (`20261217.081100.-03`): official, but not what the plan asks, and
    `-03` reads as a broken offset.
-2. **A hand-written list** (`America/Sao_Paulo: BRT`): exactly what the plan forbids, and it rots.
+2. **A handwritten list** (`America/Sao_Paulo: BRT`): exactly what the plan forbids, and it rots.
 3. **CLDR short names** (Unicode's locale data, used by ICU, browsers and phones), through `babel`,
    a maintained library that ships CLDR. CLDR gives a short name for a metazone (`Brasilia`) only in
    the locales where it is in common use: `BRT` in `pt_BR`, nothing in `en`.
