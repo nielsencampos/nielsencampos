@@ -46,8 +46,9 @@ campo (`src/cv/private.py`):
 - Inter, incluida en `assets/fonts/` (OFL, `assets/fonts/OFL.txt`); si no, una Inter instalada.
 - Pie de página: el tag de versión y `page/pages`. El tag viene de `cv.version.tag()`:
   `YYYYMMDD.HHMMSS.TZ`, el momento del build (consulta `docs/release.md`).
-- Una página puede cortarse dentro de una entrada, nunca dentro de una viñeta, ni entre la fila del
-  título de una entrada y su primera viñeta.
+- Una entrada solo se divide entre páginas con al menos 3 viñetas de cada lado: una con menos de 6
+  viñetas pasa entera a la página siguiente. Nunca dentro de una viñeta, nunca entre la fila del
+  título y las primeras viñetas, y la línea de tecnologías siempre queda junto a la última viñeta.
 
 ## Límite de páginas
 

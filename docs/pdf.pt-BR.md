@@ -45,8 +45,9 @@ campo (`src/cv/private.py`):
 - Inter, incluída em `assets/fonts/` (OFL, `assets/fonts/OFL.txt`); senão, uma Inter instalada.
 - Rodapé: a tag de versão e `page/pages`. A tag vem do `cv.version.tag()`: `YYYYMMDD.HHMMSS.TZ`,
   o momento do build (veja o `docs/release.md`).
-- Uma página pode quebrar no meio de uma entrada, nunca no meio de um bullet, nem entre a linha de
-  título de uma entrada e o primeiro bullet dela.
+- Uma entrada só se divide entre páginas com pelo menos 3 bullets de cada lado: uma com menos de 6
+  bullets vai inteira para a página seguinte. Nunca no meio de um bullet, nunca entre a linha de
+  título e os primeiros bullets, e a linha de tecnologias fica sempre junto do último bullet.
 
 ## Limite de páginas
 
