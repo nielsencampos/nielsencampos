@@ -41,8 +41,8 @@ field (`src/cv/private.py`):
   selectable text, clickable links, tagged PDF (PDF/UA-1). Skills in two columns, each line a whole
   `Group: a, b`.
 - Inter, bundled in `assets/fonts/` (OFL, `assets/fonts/OFL.txt`); an installed Inter otherwise.
-- Footer: the version tag and `page/pages`. The tag comes from `cv.version.tag()`; until Phase 5 it
-  is `YYYYMMDD.000000.DEV`.
+- Footer: the version tag and `page/pages`. The tag comes from `cv.version.tag()`:
+  `YYYYMMDD.HHMMSS.TZ`, the moment of the build (see `docs/release.md`).
 - A page may break inside an entry, never inside a bullet, nor between an entry's title row and its
   first bullet.
 

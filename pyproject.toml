@@ -10,6 +10,7 @@ dependencies = [
     "pydantic>=2.10.0",
     "pypdf>=7.4.1",
     "pyyaml>=6.0.2",
+    "tzdata>=2026.6",
     "weasyprint>=70.0",
 ]
 
@@ -25,6 +26,7 @@ dev = [
     "pre-commit>=4.5.1",
     "codespell>=2.4.3",
     "types-pyyaml>=6.0.12",
+    "babel>=2.19.0",
 ]
 
 [build-system]
@@ -46,7 +48,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 "tests/*" = ["RUF001"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "scripts"]
 typeCheckingMode = "strict"
 pythonVersion = "3.13"
 
@@ -63,6 +65,8 @@ fail_under = 97
 show_missing = true
 
 [tool.codespell]
-skip = "./.git,./.venv,./build,./site/node_modules,./site/dist,./site/.astro,./site/public,./site/src/content/docs,*.lock,package-lock.json,*.pt-BR.*,*.es-419.*,*.pdf,*.otf,*.png"
-# Portuguese and Spanish words of cv/labels.py, site/words.mjs and the tests, not misspelled English.
-ignore-words-list = "atual,autor,cliente,mis"
+skip = "./.git,./.venv,./build,./src/cv/tz_table.json,./site/node_modules,./site/dist,./site/.astro,./site/public,./site/src/content/docs,*.lock,package-lock.json,*.pt-BR.*,*.es-419.*,*.pdf,*.otf,*.png"
+# tz_table.json is generated: its timezone abbreviations are not words.
+# Portuguese and Spanish words of cv/labels.py, site/words.mjs and the tests, and IST (a timezone),
+# not misspelled English.
+ignore-words-list = "atual,autor,cliente,mis,ist"

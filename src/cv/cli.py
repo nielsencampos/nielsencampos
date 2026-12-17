@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 from collections.abc import Callable, Sequence
 from datetime import date
@@ -16,6 +17,7 @@ from cv.config import Config, load_config
 from cv.errors import BuildError
 from cv.load import DataError, validate
 from cv.private import SHOW_OPTIONS, Show
+from cv.release import ReleaseError, release
 from cv.schema import SIZES, Size, Tag
 
 
@@ -137,6 +139,30 @@ def _build(args: argparse.Namespace) -> int:
     return 0
 
 
+def _release(args: argparse.Namespace) -> int:
+    repo: Path | None = args.out
+    if repo is None:
+        if args.data.name.startswith("example"):
+            print(
+                "cv release: the example data needs --out, so it never replaces your README.md",
+                file=sys.stderr,
+            )
+            return 2
+        repo = Path()
+    try:
+        release(args.data, load_config(args.config), repo, dry_run=args.dry_run)
+    except EOFError:
+        print("\ncv release: no answer, nothing tagged or published", file=sys.stderr)
+        return 1
+    except (DataError, BuildError, ReleaseError, ValidationError, OSError) as error:
+        print(error, file=sys.stderr)
+        return 1
+    except subprocess.CalledProcessError as error:
+        print(f"cv release: {' '.join(error.cmd)} failed\n{error.stderr or ''}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cv", description="Resume as code.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -171,6 +197,22 @@ def main(argv: list[str] | None = None) -> int:
         "--date", type=date.fromisoformat, help="build as of YYYY-MM-DD (default: today)"
     )
     build.set_defaults(run=_build)
+
+    publish = commands.add_parser(
+        "release",
+        help="build, run the leak test, then tag the version and create the GitHub release",
+    )
+    publish.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="build into a temporary folder, check, and print the git and gh commands only",
+    )
+    publish.add_argument("--data", type=Path, default=Path("data.yml"), help="default: data.yml")
+    publish.add_argument("--config", type=Path, default=Path("cv.toml"), help="default: cv.toml")
+    publish.add_argument(
+        "--out", type=Path, help="the repository (default: here; required with example data)"
+    )
+    publish.set_defaults(run=_release)
 
     args = parser.parse_args(argv)
     return args.run(args)

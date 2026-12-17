@@ -7,9 +7,10 @@ from __future__ import annotations
 
 import builtins
 import io
-from datetime import date
+from datetime import date, datetime, time
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import pytest
 from pypdf import PdfReader
@@ -34,7 +35,7 @@ from cv.schema import SIZES, Address
 from cv.select import BulletView
 
 BUILD = date(2026, 12, 17)
-VERSION = "20261217.000000.DEV"
+VERSION = "20261217.000000.BRT"  # only the date given: midnight in America/Sao_Paulo
 
 
 @pytest.fixture(scope="module")
@@ -276,7 +277,8 @@ def test_nationality_adds_other_citizenships(tmp_path: Path) -> None:
 
 
 def test_version_tag_is_one_function(src: Source) -> None:
-    assert version.tag(BUILD, "America/Sao_Paulo", CONFIG) == VERSION
+    midnight = datetime.combine(BUILD, time(), ZoneInfo("America/Sao_Paulo"))
+    assert version.tag(midnight, "America/Sao_Paulo", CONFIG) == VERSION
     assert src.version == VERSION
 
 

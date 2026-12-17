@@ -17,8 +17,9 @@ def skill_name(skill: SkillView, learning_word: str) -> str:
     return f"{skill.name} ({learning_word})" if skill.learning else skill.name
 
 
-def render(resume: Resume, readmes: dict[str, str]) -> str:
-    """readmes: language -> file name of every README, this one included."""
+def render(resume: Resume, readmes: dict[str, str], version: str) -> str:
+    """readmes: language -> file name of every README, this one included. version: the tag of
+    the build, on the last line."""
     words = labels(resume.lang)
     who = resume.identity
     links = " · ".join(f"[{LINK_NAMES.get(name, name)}]({url})" for name, url in who.links.items())
@@ -53,8 +54,8 @@ def render(resume: Resume, readmes: dict[str, str]) -> str:
     if resume.projects:
         lines += [f"## {words.projects}", ""]
         for project in resume.projects:
-            version = f" · {project.version}" if project.version else ""
-            lines += [f"### [{project.name}]({project.url}){version}", "", project.dates, ""]
+            release = f" · {project.version}" if project.version else ""
+            lines += [f"### [{project.name}]({project.url}){release}", "", project.dates, ""]
             lines += [f"- {b.text}" for b in project.bullets]
             lines.append("")
             if project.stack:
@@ -87,4 +88,5 @@ def render(resume: Resume, readmes: dict[str, str]) -> str:
         lines.append(" · ".join(f"{lang.name} ({lang.level})" for lang in resume.languages))
         lines.append("")
 
+    lines += ["---", "", f"<sub>{words.version} {version}</sub>", ""]
     return "\n".join(lines).rstrip("\n") + "\n"
