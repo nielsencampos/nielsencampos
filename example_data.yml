@@ -1,0 +1,181 @@
+# example_data.yml — fictitious data, to show the shape of data.yml and to run CI on.
+# Copy it to data.yml (never committed) and replace everything with your own.
+# Translations live next to it: example_data.pt-BR.yml and example_data.es-419.yml.
+#
+# Item fields:
+#   id:       kebab-case, stable: the translation files and the LinkedIn texts use it
+#   sizes:    versions the item is in; an item in short is also in medium and extended
+#   tags:     job types it serves (architect, fde, backend, analytics)
+#   linkedin: false keeps it off LinkedIn (default: true)
+#   todo:     an open question, such as a missing number; blocks the build
+
+settings:
+  timezone: America/Sao_Paulo   # IANA name, for the version tag
+  forbidden_terms: [Umbrella Corp]   # never written anywhere, translations included
+
+identity:
+  # Public: name, headline, tagline, pitch, work_mode, photo, links, and city/state/country of the
+  # address. Everything else only appears in a local PDF, when chosen with --show.
+  name: Alex Example
+  headline: "Data Engineer · Reliable pipelines, clear documentation"
+  tagline: "Data pipelines people can trust"
+  pitch: "I build data pipelines that other people can run."
+  work_mode: Remote
+  photo: assets/example-photo.png
+  links:
+    linkedin: https://www.linkedin.com/in/alex-example/
+    github: https://github.com/alex-example
+  email: alex@example.com
+  phone: "+15555550123"            # E.164
+  birth_date: 1990-01-15
+  birthplace:
+    city: Springfield
+    state: IL
+    country: United States
+  other_citizenships: []
+  address:
+    street: Example Street
+    number: "100"
+    complement: null
+    neighborhood: Downtown
+    city: Springfield
+    state: Illinois
+    state_code: IL
+    postal_code: "62701"
+    country: United States
+
+summary:
+  short: >-
+    Data Engineer with 8 years building pipelines in Python and SQL on AWS
+    and Snowflake.
+  medium: >-
+    Data Engineer with 8 years building pipelines in Python and SQL on AWS
+    and Snowflake, from ingestion to tested dbt models.
+  extended: >-
+    Data Engineer with 8 years building pipelines in Python and SQL on AWS
+    and Snowflake, from ingestion to tested dbt models, with documentation
+    that lets someone else run them.
+
+experience:
+  - id: acme-senior
+    company: Acme Data
+    title: Senior Data Engineer
+    start: 2023-03
+    end: present
+    location: Remote
+    stack: [Python, Snowflake, dbt, Airflow]
+    bullets:
+      - id: migration
+        text: >-
+          Migrated 120 reports to Snowflake in 3 months, with dbt tests on
+          every model.
+        sizes: [short, medium, extended]
+        tags: [analytics, architect]
+      - id: on-call
+        text: >-
+          Cut pipeline failures by 40% in 6 months with data quality checks
+          at ingestion.
+        sizes: [medium, extended]
+        tags: [backend, analytics]
+
+  - id: globex
+    company: Globex
+    title: Data Engineer
+    client: Initech
+    start: 2018-05
+    end: 2023-02
+    location: Springfield, United States
+    stack: [Python, AWS, Spark]
+    bullets:
+      - id: spark
+        text: >-
+          Rewrote a nightly Spark job on AWS, from 4 hours to 25 minutes.
+        sizes: [short, medium, extended]
+        tags: [backend]
+      - id: mentoring
+        text: >-
+          Mentored 3 junior engineers through code review and pairing.
+        sizes: [extended]
+        tags: [architect, fde]
+
+projects:
+  - id: weather-pipeline
+    name: Weather Pipeline
+    start: 2024-06
+    end: present
+    url: https://alex-example.github.io/weather-pipeline/
+    version: v1.2.0
+    stack: [Python, dbt, PostgreSQL, Docker]
+    bullets:
+      - id: medallion
+        text: >-
+          Medallion pipeline over 10 years of daily weather data, with 80 dbt
+          tests and CI on every pull request.
+        sizes: [short, medium, extended]
+        tags: [analytics, backend]
+
+education:
+  - id: bsc
+    degree: Bachelor's Degree in Computer Science
+    degree_short: B.Sc. in Computer Science
+    school: Springfield University
+    school_short: SU
+    school_url: https://example.edu/
+    location: Springfield, United States
+    start: 2008-02
+    end: 2011-12          # dates shown only with --show education-dates
+    degree_conferred: 2012-01
+    graduation: 2012-03
+    grade: "8.1/10"       # shown only with --show grade
+
+certifications:
+  - id: cloud-cert
+    name: Example Cloud Data Engineer
+    issuer: Example Cloud
+    issued: 2024-05
+    valid_through: 2027-05   # expired or not is computed at build
+
+languages:
+  - {name: English, level: Native}
+  - {name: Portuguese, level: B2}
+
+skills:
+  languages: [Python, SQL]
+  data: [Snowflake, dbt, Airflow, Spark, PostgreSQL]
+  cloud_infra: [AWS, Docker, {name: Kubernetes, learning: true}]
+
+content:
+  - id: blog
+    name: "Pipelines in Plain Words"
+    role: Author
+    description: "A blog about data engineering for beginners."
+    links:
+      blog: https://alex-example.github.io/blog/
+    sizes: [extended]
+
+interests:
+  - {id: hiking, name: Hiking, sizes: [medium, extended]}
+  - {id: piano, name: Piano, sizes: [extended]}
+
+topics:
+  # Keywords as job posts write them. Each needs evidence: a plain topic appears in a bullet,
+  # stack, skill or summary; an abstract one points to the phrase that proves it.
+  data:
+    - {topic: Data Engineering, evidence: "Data Engineer"}
+    - {topic: Data Quality, tier: primary, explain: "Checks that stop bad data before anyone uses it."}
+    - {topic: Data Migration, evidence: "Migrated 120"}
+    - Snowflake
+    - dbt
+  delivery:
+    - AWS
+    - Docker
+    - {topic: Kubernetes, learning: true}
+    - {topic: Mentoring, evidence: "Mentored"}
+
+linkedin:
+  # The build opens it with identity.pitch: do not type the pitch again here.
+  about: |-
+    Eight years of pipelines in Python and SQL, on AWS and Snowflake.
+
+    How I work
+    Tests are the acceptance criteria, and every pipeline ships with its documentation.

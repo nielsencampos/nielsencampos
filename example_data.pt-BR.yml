@@ -1,0 +1,57 @@
+# Traduções de example_data.yml para pt-BR, pelas mesmas chaves (ids dos itens).
+identity:
+  headline: "Engenheiro de Dados · Pipelines confiáveis, documentação clara"
+  tagline: "Pipelines de dados em que as pessoas confiam"
+  pitch: "Construo pipelines de dados que outras pessoas conseguem operar."
+  work_mode: Remoto
+summary:
+  short: Engenheiro de Dados com 8 anos construindo pipelines em Python e SQL na AWS e no Snowflake.
+  medium: >-
+    Engenheiro de Dados com 8 anos construindo pipelines em Python e SQL na AWS e no Snowflake,
+    da ingestão a modelos dbt testados.
+  extended: >-
+    Engenheiro de Dados com 8 anos construindo pipelines em Python e SQL na AWS e no Snowflake,
+    da ingestão a modelos dbt testados, com documentação que permite a outra pessoa operá-los.
+experience:
+  acme-senior:
+    title: Engenheiro de Dados Sênior
+    location: Remoto
+    bullets:
+      migration: Migrou 120 relatórios para o Snowflake em 3 meses, com testes dbt em todos os modelos.
+      on-call: Reduziu em 40% as falhas de pipeline em 6 meses com checagens de qualidade na ingestão.
+  globex:
+    title: Engenheiro de Dados
+    location: Springfield, Estados Unidos
+    bullets:
+      spark: Reescreveu um job noturno de Spark na AWS, de 4 horas para 25 minutos.
+      mentoring: Mentorou 3 engenheiros júnior com revisão de código e pareamento.
+projects:
+  weather-pipeline:
+    bullets:
+      medallion: >-
+        Pipeline medallion sobre 10 anos de dados diários do clima, com 80 testes dbt e CI em
+        todo pull request.
+education:
+  bsc:
+    degree: Bacharelado em Ciência da Computação
+    degree_short: Bacharel em Ciência da Computação
+    location: Springfield, Estados Unidos
+languages:
+  English: {name: Inglês, level: Nativo}
+  Portuguese: {name: Português, level: B2}
+content:
+  blog:
+    role: Autor
+    description: Um blog sobre engenharia de dados para iniciantes.
+interests:
+  hiking: {name: Trilhas}
+  piano: {name: Piano}
+topics:
+  Data Quality:
+    explain: Checagens que barram dados ruins antes que alguém os use.
+linkedin:
+  about: |-
+    Oito anos de pipelines em Python e SQL, na AWS e no Snowflake.
+
+    Como eu trabalho
+    Os testes são o critério de aceite, e todo pipeline sai com a sua documentação.

@@ -1,0 +1,58 @@
+# Traducciones de example_data.yml al español latinoamericano, con las mismas claves.
+identity:
+  headline: "Ingeniero de Datos · Pipelines confiables, documentación clara"
+  tagline: "Pipelines de datos en los que la gente confía"
+  pitch: "Construyo pipelines de datos que otras personas pueden operar."
+  work_mode: Remoto
+summary:
+  short: Ingeniero de Datos con 8 años construyendo pipelines en Python y SQL en AWS y Snowflake.
+  medium: >-
+    Ingeniero de Datos con 8 años construyendo pipelines en Python y SQL en AWS y Snowflake,
+    desde la ingesta hasta modelos dbt probados.
+  extended: >-
+    Ingeniero de Datos con 8 años construyendo pipelines en Python y SQL en AWS y Snowflake,
+    desde la ingesta hasta modelos dbt probados, con documentación que permite que otra persona
+    los opere.
+experience:
+  acme-senior:
+    title: Ingeniero de Datos Sénior
+    location: Remoto
+    bullets:
+      migration: Migró 120 reportes a Snowflake en 3 meses, con pruebas dbt en todos los modelos.
+      on-call: Redujo en un 40% las fallas de los pipelines en 6 meses con controles de calidad en la ingesta.
+  globex:
+    title: Ingeniero de Datos
+    location: Springfield, Estados Unidos
+    bullets:
+      spark: Reescribió un job nocturno de Spark en AWS, de 4 horas a 25 minutos.
+      mentoring: Fue mentor de 3 ingenieros junior mediante revisión de código y programación en pareja.
+projects:
+  weather-pipeline:
+    bullets:
+      medallion: >-
+        Pipeline medallion sobre 10 años de datos diarios del clima, con 80 pruebas dbt y CI en
+        cada pull request.
+education:
+  bsc:
+    degree: Licenciatura en Ciencias de la Computación
+    degree_short: Lic. en Ciencias de la Computación
+    location: Springfield, Estados Unidos
+languages:
+  English: {name: Inglés, level: Nativo}
+  Portuguese: {name: Portugués, level: B2}
+content:
+  blog:
+    role: Autor
+    description: Un blog sobre ingeniería de datos para principiantes.
+interests:
+  hiking: {name: Senderismo}
+  piano: {name: Piano}
+topics:
+  Data Quality:
+    explain: Controles que detienen los datos malos antes de que alguien los use.
+linkedin:
+  about: |-
+    Ocho años de pipelines en Python y SQL, en AWS y Snowflake.
+
+    Cómo trabajo
+    Las pruebas son el criterio de aceptación, y cada pipeline sale con su documentación.
