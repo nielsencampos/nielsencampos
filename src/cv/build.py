@@ -153,7 +153,19 @@ def build_public(src: Source, out: Path) -> list[Path]:
     build/release/cv-<size>.<lang>.pdf (no tags, no --show).
 
     content/ and build/release/ are generated: they are emptied first, so nothing stale (a removed
-    item) stays."""
+    item) stays. Every check that can stop the build (a PDF over its page budget, a LinkedIn text
+    over its limit) runs before that, so a failed build leaves the previous output as it was."""
+    about = about_of(src)
+    rendered: dict[tuple[str, Size], tuple[Resume, pdf.Rendered]] = {}
+    for lang in src.config.languages:
+        for size in SIZES:
+            selected = resume(src, size=size, lang=lang)
+            done = pdf.render(selected, Shown(), src.version, about)
+            pdf.check_budget(selected, done.pages)
+            rendered[lang, size] = (selected, done)
+        mirror = resume(src, size="extended", lang=lang, channel="linkedin")
+        if errors := linkedin.problems(mirror, linkedin.sections(mirror)):
+            raise BuildError("over LinkedIn's limits:\n  " + "\n  ".join(errors))
     content = out / "content"
     release = out / RELEASE
     for folder in (content, release):
@@ -162,15 +174,15 @@ def build_public(src: Source, out: Path) -> list[Path]:
     written: list[Path] = []
     # The README links the PDFs through the latest release of this repository.
     where = repository.slug(src.base)
-    about = about_of(src)
     for lang in src.config.languages:
         for size in SIZES:
+            selected, done = rendered[lang, size]
             path = content / lang / f"{size}.json"
-            selected = resume(src, size=size, lang=lang)
             write_json(path, selected, src.version)
             written.append(path)
             path = release / public_pdf(lang, size)
-            pdf.write(path, selected, Shown(), src.version, about)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(done.pdf)
             written.append(path)
         # The words of the generator (section titles, "expired", ...), so the site uses the same.
         path = content / lang / "labels.json"

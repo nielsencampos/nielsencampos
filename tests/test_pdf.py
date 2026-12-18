@@ -32,7 +32,7 @@ from cv.private import (
     shown,
 )
 from cv.schema import SIZES, Address
-from cv.select import BulletView
+from cv.select import BulletView, Resume
 
 BUILD = date(2026, 12, 17)
 VERSION = "20261217.000000.BRT"  # only the date given: midnight in America/Sao_Paulo
@@ -454,3 +454,32 @@ def test_group_names() -> None:
     assert group_name("ai") == "AI"
     assert group_name("cloud_infra") == "Cloud Infra"
     assert group_name("sql_and_bi") == "SQL And BI"
+
+
+def test_a_failed_build_leaves_the_previous_output(
+    src: Source, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A PDF over its page budget stops the build before anything is removed or written."""
+    build_public(src, tmp_path)
+    before = {p: p.read_bytes() for p in sorted(tmp_path.rglob("*")) if p.is_file()}
+
+    def over(resume_: Resume, pages: int) -> None:
+        raise BuildError(f"{resume_.size}: over")
+
+    monkeypatch.setattr(pdf, "check_budget", over)
+    with pytest.raises(BuildError, match="over"):
+        build_public(src, tmp_path)
+    after = {p: p.read_bytes() for p in sorted(tmp_path.rglob("*")) if p.is_file()}
+    assert after == before
+
+
+def test_a_linkedin_limit_stops_the_build_first(
+    src: Source, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from cv import linkedin
+
+    monkeypatch.setattr(linkedin, "problems", lambda resume_, found: ["en/about.txt: too long"])
+    with pytest.raises(BuildError, match="over LinkedIn's limits") as error:
+        build_public(src, tmp_path)
+    assert "en/about.txt: too long" in str(error.value)
+    assert list(tmp_path.iterdir()) == []  # nothing written
