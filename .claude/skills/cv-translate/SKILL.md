@@ -49,9 +49,11 @@ from cv.config import load_config
 from cv.load import load_data, read_yaml
 main = Path("data.yml")
 data = load_data(main)
-source = i18n.source_texts(data)
+config = load_config(Path("cv.toml"))
 digits = lambda s: sorted(re.sub(r"\D", "", n) for n in re.findall(r"\d[\d.,]*", s))
-for lang in load_config(Path("cv.toml")).translations:
+for lang in config.translations:
+    # linkedin.about only for the languages of linkedin_languages.
+    source = i18n.source_texts(data, lang in config.linkedin)
     path = i18n.translation_file(main, lang)
     done = i18n.flatten(read_yaml(path)) if path.exists() else {}
     for key, text in source.items():
@@ -59,7 +61,7 @@ for lang in load_config(Path("cv.toml")).translations:
             print(f"{lang} MISSING  {i18n.dotted(key)}")
         elif digits(text) != digits(done[key]):
             print(f"{lang} NUMBERS  {i18n.dotted(key)}")
-    for key in sorted(done.keys() - source.keys()):
+    for key in sorted(done.keys() - source.keys() - set(i18n.LINKEDIN_ONLY)):
         print(f"{lang} LEFTOVER {i18n.dotted(key)}")
 EOF
 ```
