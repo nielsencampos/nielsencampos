@@ -121,6 +121,7 @@ education:
     school: Springfield University
     school_short: SU
     school_url: https://example.edu/
+    campus: Riverside
     location: Springfield, United States
     start: 2008-02
     end: 2011-12          # dates shown only with --show education-dates

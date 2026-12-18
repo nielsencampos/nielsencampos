@@ -88,7 +88,8 @@ function resumePage(locale, size) {
 
   section(label.education, cv.education, (degree) => [
     `- **${md(degree.degree)}** — ${degree.school_url ? `[${md(degree.school)}](${href(degree.school_url)})` : md(degree.school)}` +
-      `${degree.campus ? `, ${md(degree.campus)}` : ''} · ${md(degree.location)}`,
+      `${degree.school_short ? ` (${md(degree.school_short)})` : ''}` +
+      `${degree.campus ? `, ${md(label.campus.replace('{name}', degree.campus))}` : ''} · ${md(degree.location)}`,
   ]);
   if (cv.education.length) out.push('');
 

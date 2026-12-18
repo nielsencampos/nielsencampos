@@ -316,12 +316,17 @@ def test_readmes(built: Path) -> None:
     assert "Client: Initech" in en
     assert "- **Cloud Infra:** AWS, Docker, Kubernetes\n" in en
     assert "(valid through May 2027)" in en
+    assert (
+        "- Bachelor's Degree in Computer Science · Springfield University (SU), Riverside campus\n"
+        in en
+    )
     assert "---\n\n<sub>This resume is built as code. [Make yours from this" in en
     assert en.endswith(".md).</sub>\n\n<sub>Version 20261217.000000.BRT</sub>\n")
     pt = (built / "README.pt-BR.md").read_text("utf-8")
     assert "Leia em: [English](README.md) · [Español (Latinoamérica)](README.es-419.md)" in pt
     assert "## Experiência" in pt
     assert "<sub>Versão 20261217.000000.BRT</sub>" in pt
+    assert "Springfield University (SU), campus Riverside\n" in pt
     es = (built / "README.es-419.md").read_text("utf-8")
     assert "Leer en: [English](README.md) · [Português (Brasil)](README.pt-BR.md)" in es
     assert "<sub>Versión 20261217.000000.BRT</sub>" in es
@@ -336,12 +341,15 @@ def test_readme_variants(tmp_path: Path) -> None:
         )
         d["projects"][0]["version"] = None
         d["projects"][0]["stack"] = []
+        d["education"][0].pop("school_short")
+        d["education"][0].pop("campus")
 
     s = source(tmp_path, edit)
     build_public(s, tmp_path)
     en = (tmp_path / "README.md").read_text("utf-8")
     assert "(expired Jan 2025)" in en
     assert "- Forever · X · Jan 2020\n" in en
+    assert "· Springfield University\n" in en  # no acronym, no campus
     assert "### [Weather Pipeline](https://alex-example.github.io/weather-pipeline/)\n" in en
 
     only_en = Source(s.data, CONFIG.model_copy(update={"languages": ["en"]}), {}, BUILD)
