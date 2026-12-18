@@ -165,7 +165,9 @@ def test_certification_expiry_at_build(src: Source) -> None:
 def test_translated_texts(src: Source) -> None:
     pt = resume(src, "extended", "pt-BR")
     assert pt.identity.headline.startswith("Engenheiro de Dados")
-    assert pt.identity.location == "Springfield, Illinois, United States · Remoto"
+    assert pt.identity.location == "Springfield, Illinois, Estados Unidos · Remoto"
+    es = resume(src, "extended", "es-419")
+    assert es.identity.location == "Springfield, Illinois, Estados Unidos · Remoto"
     assert pt.experience[0].title == "Engenheiro de Dados Sênior"
     assert pt.experience[0].company == "Acme Data"  # names are not translated
     assert pt.languages[0].name == "Inglês"
@@ -262,7 +264,7 @@ def test_content_files(src: Source, built: Path) -> None:
             # Exactly the public fields, and the location derived from the address.
             assert set(payload["identity"]) == PUBLIC_IDENTITY_FIELDS | {"location"}
             assert payload["identity"]["location"].startswith(
-                "Springfield, Illinois, United States"
+                "Springfield, Illinois, " + ("United States" if lang == "en" else "Estados Unidos")
             )
             # Education without dates or grade: those are --show options.
             assert set(payload["education"][0]) == {

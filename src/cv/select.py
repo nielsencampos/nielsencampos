@@ -226,7 +226,12 @@ def public_identity(data: CVData, t: Translator) -> PublicIdentity:
         work_mode=work_mode,
         photo=raw["photo"],
         links={k: str(v) for k, v in raw["links"].model_dump().items() if v is not None},
-        location=", ".join(getattr(address, part) for part in PUBLIC_ADDRESS_FIELDS)
+        location=", ".join(
+            t(("identity", "address", part), getattr(address, part))
+            if part == "country"
+            else getattr(address, part)
+            for part in PUBLIC_ADDRESS_FIELDS
+        )
         + f" · {work_mode}",
     )
 

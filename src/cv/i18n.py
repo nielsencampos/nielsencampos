@@ -25,6 +25,9 @@ def source_texts(data: CVData) -> dict[KeyPath, str]:
     identity = data.identity
     for field in ("headline", "tagline", "pitch", "work_mode"):
         texts[("identity", field)] = getattr(identity, field)
+    # The country of the public location (Brazil, Brasil). City and state are names: never
+    # translated, like the rest of the address, which is private.
+    texts[("identity", "address", "country")] = identity.address.country
     for size in ("short", "medium", "extended"):
         texts[("summary", size)] = getattr(data.summary, size)
     for exp in data.experience:
