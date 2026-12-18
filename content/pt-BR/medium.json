@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.075217.BRT",
   "lang": "pt-BR",
   "size": "medium",
   "tags": [],
@@ -17,7 +17,7 @@
       "linkedin": "https://www.linkedin.com/in/nielsenmendescampos/",
       "github": "https://github.com/nielsencampos"
     },
-    "location": "Osasco, São Paulo, Brazil · Remoto"
+    "location": "Osasco, São Paulo, Brasil · Remoto"
   },
   "summary": "Sou Data Platform Engineer com mais de 20 anos em tecnologia, dos quais uma década em telecom. Nos últimos dez anos, desenhei e construí plataformas de dados, principalmente em Python, na AWS, no Snowflake e no Databricks, liderei um time de 8–9 engenheiros como tech lead e entreguei uma migração de Db2 para Snowflake com agentes de IA que o cliente avaliou com nota 10/10.",
   "experience": [
@@ -59,15 +59,6 @@
             "analytics",
             "fde",
             "architect"
-          ]
-        },
-        {
-          "id": "azure-projects",
-          "text": "Entrou no meio de dois projetos Azure de 6 meses (Microsoft Fabric; Azure DevOps) para trazer boas práticas de Spark e de governança de dados, fazendo a ponte entre o cliente e o time de analytics.",
-          "tags": [
-            "fde",
-            "architect",
-            "analytics"
           ]
         }
       ]
@@ -143,15 +134,6 @@
           "tags": [
             "backend",
             "architect"
-          ]
-        },
-        {
-          "id": "sem-parar",
-          "text": "Operou a plataforma Databricks da Sem Parar na AWS: governança com Unity Catalog, novas fontes (APIs de vendas, dados geográficos, bancos de dados) via CDC com Debezium, AWS DMS e Delta Live Tables, e apoio à ciência de dados no ajuste de modelos.",
-          "tags": [
-            "architect",
-            "analytics",
-            "fde"
           ]
         }
       ]

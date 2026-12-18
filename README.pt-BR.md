@@ -2,7 +2,7 @@
 
 **Data Platform Engineer · Mentalidade de produto, perto do cliente, documentação em primeiro lugar**
 
-Osasco, São Paulo, Brazil · Remoto · [LinkedIn](https://www.linkedin.com/in/nielsenmendescampos/) · [GitHub](https://github.com/nielsencampos)
+Osasco, São Paulo, Brasil · Remoto · [LinkedIn](https://www.linkedin.com/in/nielsenmendescampos/) · [GitHub](https://github.com/nielsencampos)
 
 **Baixar PDF:** [Curto](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-short.pt-BR.pdf) · [Médio](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-medium.pt-BR.pdf) · [Completo](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-extended.pt-BR.pdf)
 
@@ -19,7 +19,6 @@ Como Data Platform Engineer com mais de 20 anos em tecnologia, dediquei os últi
 fev 2025 – nov 2026 · Remoto (clientes nos EUA)
 
 - Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses exatos, para um cliente dos EUA, num time de 3, com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) traduzindo para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.
-- Resolveu problemas antigos de dados em produção em 3 clientes partindo da necessidade do negócio, e travou cada correção com Great Expectations e testes dbt.
 
 ### Engenheiro de Dados · phData
 
@@ -60,13 +59,13 @@ mar 2015 – jun 2017 · São Paulo, Brasil
 
 ## Habilidades
 
-- **Languages:** Python, SQL
-- **Secondary Languages:** JavaScript (Node.js, React), Go
-- **Data:** Snowflake, dbt, Airflow, Databricks, Unity Catalog, Delta Live Tables, Spark, Kafka, Debezium, PostgreSQL, MySQL, Teradata
-- **Cloud Infra:** AWS, Azure, Microsoft Fabric, Azure DevOps, Docker, Kubernetes, Helm, Terraform, GitHub Actions
+- **Linguagens:** Python, SQL
+- **Linguagens secundárias:** JavaScript (Node.js, React), Go
+- **Dados:** Snowflake, dbt, Airflow, Databricks, Unity Catalog, Delta Live Tables, Spark, Kafka, Debezium, PostgreSQL, MySQL, Teradata
+- **Nuvem e infraestrutura:** AWS, Azure, Microsoft Fabric, Azure DevOps, Docker, Kubernetes, Helm, Terraform, GitHub Actions
 - **Backend:** FastAPI, Pydantic, REST, OpenAPI, Streamlit
-- **AI:** MCP, AI agents, Claude Code
-- **Quality:** pytest, Great Expectations, Playwright, Ruff, Pyright
+- **IA:** MCP, AI agents, Claude Code
+- **Qualidade:** pytest, Great Expectations, Playwright, Ruff, Pyright
 
 ## Formação
 
@@ -84,4 +83,4 @@ Português (Nativo) · Inglês (C1) · Espanhol (Básico) · Japonês (Elementar
 
 <sub>Este currículo é feito como código. [Faça o seu a partir deste repositório](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.pt-BR.md).</sub>
 
-<sub>Versão 20261218.065328.BRT</sub>
+<sub>Versão 20261218.075217.BRT</sub>

@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.075217.BRT",
   "lang": "pt-BR",
   "size": "short",
   "tags": [],
@@ -17,7 +17,7 @@
       "linkedin": "https://www.linkedin.com/in/nielsenmendescampos/",
       "github": "https://github.com/nielsencampos"
     },
-    "location": "Osasco, São Paulo, Brazil · Remoto"
+    "location": "Osasco, São Paulo, Brasil · Remoto"
   },
   "summary": "Como Data Platform Engineer com mais de 20 anos em tecnologia, dediquei os últimos dez a construir plataformas de dados em Python, na AWS, no Snowflake e no Databricks. Liderei arquitetura e um time de 8–9 engenheiros; entrego com agentes de IA, com testes como critério de aceite.",
   "experience": [
@@ -50,15 +50,6 @@
             "architect",
             "analytics",
             "fde"
-          ]
-        },
-        {
-          "id": "production-fixes",
-          "text": "Resolveu problemas antigos de dados em produção em 3 clientes partindo da necessidade do negócio, e travou cada correção com Great Expectations e testes dbt.",
-          "tags": [
-            "analytics",
-            "fde",
-            "architect"
           ]
         }
       ]

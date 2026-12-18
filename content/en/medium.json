@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.075217.BRT",
   "lang": "en",
   "size": "medium",
   "tags": [],
@@ -59,15 +59,6 @@
             "analytics",
             "fde",
             "architect"
-          ]
-        },
-        {
-          "id": "azure-projects",
-          "text": "Joined two 6-month Azure projects midway (Microsoft Fabric; Azure DevOps) to bring Spark and data governance practices, bridging client and analytics team.",
-          "tags": [
-            "fde",
-            "architect",
-            "analytics"
           ]
         }
       ]
@@ -143,15 +134,6 @@
           "tags": [
             "backend",
             "architect"
-          ]
-        },
-        {
-          "id": "sem-parar",
-          "text": "Ran Sem Parar's Databricks platform on AWS: Unity Catalog governance, new sources (sales APIs, geodata, databases) through CDC with Debezium, AWS DMS and Delta Live Tables, and support for data science model tuning.",
-          "tags": [
-            "architect",
-            "analytics",
-            "fde"
           ]
         }
       ]

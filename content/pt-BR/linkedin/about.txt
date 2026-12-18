@@ -21,10 +21,10 @@ Open source, construído como produto
 Fora do trabalho: astronomia, xadrez e power metal, em que canto, toco teclado e componho como Philosoverse. E sou cocriador do "Tu tens dados em casa?", um canal sobre dados com humor.
 
 Tópicos
-Data Platform: Data Platform Engineering | Data Architecture | Data Engineering | Medallion Architecture | Data Quality | Data Governance | Data Modeling | Change Data Capture | Data Migration
-Python Backend: Python | FastAPI | Pydantic | REST | OpenAPI | pytest | Streamlit | Go
-Data Stack: Snowflake | dbt | Airflow | Databricks | Unity Catalog | Delta Live Tables | Spark | Kafka | PostgreSQL | MySQL | Teradata
-Cloud Delivery: AWS | Azure | Microsoft Fabric | Docker | Kubernetes | Helm | Terraform | CI/CD | GitHub Actions
-AI: AI Agents | MCP | Claude Code | Snowflake Cortex Code | LLM Integration
-Product And Client: Product Thinking | Client-Facing Delivery | Technical Documentation
-Leadership: Technical Leadership | Mentoring | Solution Architecture | Forward Deployed Engineering
+Plataforma de dados: Data Platform Engineering | Data Architecture | Data Engineering | Medallion Architecture | Data Quality | Data Governance | Data Modeling | Change Data Capture | Data Migration
+Backend em Python: Python | FastAPI | Pydantic | REST | OpenAPI | pytest | Streamlit | Go
+Stack de dados: Snowflake | dbt | Airflow | Databricks | Unity Catalog | Delta Live Tables | Spark | Kafka | PostgreSQL | MySQL | Teradata
+Nuvem e entrega: AWS | Azure | Microsoft Fabric | Docker | Kubernetes | Helm | Terraform | CI/CD | GitHub Actions
+IA: AI Agents | MCP | Claude Code | Snowflake Cortex Code | LLM Integration
+Produto e cliente: Product Thinking | Client-Facing Delivery | Technical Documentation
+Liderança: Technical Leadership | Mentoring | Solution Architecture | Forward Deployed Engineering

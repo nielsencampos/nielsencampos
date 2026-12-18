@@ -19,7 +19,6 @@ As a Data Platform Engineer with 20+ years in technology, I have spent the last 
 Feb 2025 – Nov 2026 · Remote (US clients)
 
 - Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in exactly 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.
-- Fixed long-standing production data issues at 3 clients by starting from the business need, then locking each fix in with Great Expectations and dbt tests.
 
 ### Data Engineer · phData
 
@@ -84,4 +83,4 @@ Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
 
 <sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
 
-<sub>Version 20261218.065328.BRT</sub>
+<sub>Version 20261218.075217.BRT</sub>

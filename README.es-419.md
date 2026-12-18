@@ -2,7 +2,7 @@
 
 **Data Platform Engineer · Mentalidad de producto, cerca del cliente, documentación primero**
 
-Osasco, São Paulo, Brazil · Remoto · [LinkedIn](https://www.linkedin.com/in/nielsenmendescampos/) · [GitHub](https://github.com/nielsencampos)
+Osasco, São Paulo, Brasil · Remoto · [LinkedIn](https://www.linkedin.com/in/nielsenmendescampos/) · [GitHub](https://github.com/nielsencampos)
 
 **Descargar PDF:** [Corto](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-short.es-419.pdf) · [Medio](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-medium.es-419.pdf) · [Completo](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-extended.es-419.pdf)
 
@@ -18,8 +18,7 @@ Como Data Platform Engineer con más de 20 años en tecnología, he dedicado los
 
 feb 2025 – nov 2026 · Remoto (clientes en EE. UU.)
 
-- Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses exactos, para un cliente de EE. UU., en un equipo de 3, con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) hacia los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.
-- Resolvió problemas antiguos de datos en producción en 3 clientes partiendo de la necesidad del negocio, y aseguró cada corrección con Great Expectations y pruebas dbt.
+- Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.
 
 ### Ingeniero de Datos · phData
 
@@ -29,7 +28,7 @@ ene 2024 – ene 2025 · Remoto (clientes en EE. UU.)
 
 dic 2022 – ene 2024 · Remoto, Brasil
 
-- Mantuvo las cotizaciones en menos de 5 segundos en picos de millones de mensajes por minuto en la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.
+- Mantuvo las cotizaciones en hasta 5 segundos en picos de millones de mensajes por minuto en la hora pico de la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.
 
 ### Data Platform Engineer y Tech Lead · Ânima Educação
 
@@ -60,13 +59,13 @@ mar 2015 – jun 2017 · São Paulo, Brasil
 
 ## Habilidades
 
-- **Languages:** Python, SQL
-- **Secondary Languages:** JavaScript (Node.js, React), Go
-- **Data:** Snowflake, dbt, Airflow, Databricks, Unity Catalog, Delta Live Tables, Spark, Kafka, Debezium, PostgreSQL, MySQL, Teradata
-- **Cloud Infra:** AWS, Azure, Microsoft Fabric, Azure DevOps, Docker, Kubernetes, Helm, Terraform, GitHub Actions
+- **Lenguajes:** Python, SQL
+- **Lenguajes secundarios:** JavaScript (Node.js, React), Go
+- **Datos:** Snowflake, dbt, Airflow, Databricks, Unity Catalog, Delta Live Tables, Spark, Kafka, Debezium, PostgreSQL, MySQL, Teradata
+- **Nube e infraestructura:** AWS, Azure, Microsoft Fabric, Azure DevOps, Docker, Kubernetes, Helm, Terraform, GitHub Actions
 - **Backend:** FastAPI, Pydantic, REST, OpenAPI, Streamlit
-- **AI:** MCP, AI agents, Claude Code
-- **Quality:** pytest, Great Expectations, Playwright, Ruff, Pyright
+- **IA:** MCP, AI agents, Claude Code
+- **Calidad:** pytest, Great Expectations, Playwright, Ruff, Pyright
 
 ## Educación
 
@@ -84,4 +83,4 @@ Portugués (Nativo) · Inglés (C1) · Español (Básico) · Japonés (Elemental
 
 <sub>Este currículum está hecho como código. [Haz el tuyo a partir de este repositorio](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.es-419.md).</sub>
 
-<sub>Versión 20261218.065328.BRT</sub>
+<sub>Versión 20261218.075217.BRT</sub>

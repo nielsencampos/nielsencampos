@@ -26,5 +26,5 @@ Python Backend: Python | FastAPI | Pydantic | REST | OpenAPI | pytest | Streamli
 Data Stack: Snowflake | dbt | Airflow | Databricks | Unity Catalog | Delta Live Tables | Spark | Kafka | PostgreSQL | MySQL | Teradata
 Cloud Delivery: AWS | Azure | Microsoft Fabric | Docker | Kubernetes | Helm | Terraform | CI/CD | GitHub Actions
 AI: AI Agents | MCP | Claude Code | Snowflake Cortex Code | LLM Integration
-Product And Client: Product Thinking | Client-Facing Delivery | Technical Documentation
+Product and Client: Product Thinking | Client-Facing Delivery | Technical Documentation
 Leadership: Technical Leadership | Mentoring | Solution Architecture | Forward Deployed Engineering

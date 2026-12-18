@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.075217.BRT",
   "lang": "es-419",
   "size": "medium",
   "tags": [],
@@ -17,7 +17,7 @@
       "linkedin": "https://www.linkedin.com/in/nielsenmendescampos/",
       "github": "https://github.com/nielsencampos"
     },
-    "location": "Osasco, São Paulo, Brazil · Remoto"
+    "location": "Osasco, São Paulo, Brasil · Remoto"
   },
   "summary": "Soy Data Platform Engineer con más de 20 años en tecnología, incluida una década en telecom. En los últimos diez años diseñé y construí plataformas de datos, sobre todo en Python, en AWS, Snowflake y Databricks, lideré un equipo de 8–9 ingenieros como tech lead y entregué una migración de Db2 a Snowflake con agentes de IA que el cliente calificó con 10/10.",
   "experience": [
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses exactos, para un cliente de EE. UU., en un equipo de 3, con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) hacia los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.",
+          "text": "Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -59,15 +59,6 @@
             "analytics",
             "fde",
             "architect"
-          ]
-        },
-        {
-          "id": "azure-projects",
-          "text": "Se sumó a mitad de camino a dos proyectos Azure de 6 meses (Microsoft Fabric; Azure DevOps) para aportar buenas prácticas de Spark y de gobierno de datos, haciendo de puente entre el cliente y el equipo de analytics.",
-          "tags": [
-            "fde",
-            "architect",
-            "analytics"
           ]
         }
       ]
@@ -139,19 +130,10 @@
         },
         {
           "id": "b3-latency",
-          "text": "Mantuvo las cotizaciones en menos de 5 segundos en picos de millones de mensajes por minuto en la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.",
+          "text": "Mantuvo las cotizaciones en hasta 5 segundos en picos de millones de mensajes por minuto en la hora pico de la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.",
           "tags": [
             "backend",
             "architect"
-          ]
-        },
-        {
-          "id": "sem-parar",
-          "text": "Operó la plataforma Databricks de Sem Parar en AWS: gobierno con Unity Catalog, nuevas fuentes (API de ventas, datos geográficos, bases de datos) mediante CDC con Debezium, AWS DMS y Delta Live Tables, y apoyo a ciencia de datos en el ajuste de modelos.",
-          "tags": [
-            "architect",
-            "analytics",
-            "fde"
           ]
         }
       ]
@@ -888,5 +870,5 @@
       }
     ]
   },
-  "linkedin_about": "Lo que más importa son las personas: entender lo que realmente necesitan y entregar con excelencia, sin perder el objetivo. Y si la sala se ríe, el trabajo suele ir bien.\n\nMás de 20 años en tecnología, los últimos diez diseñando y liderando plataformas de datos en AWS, Snowflake y Databricks, sobre todo en Python. Aprendo el stack que el problema necesite. Me ocupo del ciclo completo: el problema del negocio, la arquitectura, las pruebas que lo demuestran y la documentación para que otro lo opere.\n\nCómo trabajo\nLas pruebas son el criterio de aceptación. Cada decisión queda escrita. Hoy lidero agentes de IA como lideraba ingenieros: alcance definido, estándares claros y cada cambio revisado.\n\nAlgunos resultados\n• Lideré la migración de ~250 objetos de Db2 a Snowflake con agentes de IA, para un cliente de EE. UU.: calificación 10/10.\n• Tech lead de un equipo de plataforma de datos de 8–9 ingenieros, integrando 80 fuentes.\n• Cotizaciones de B3 en tiempo real con Kafka/MSK: menos de 5 segundos en picos de millones de mensajes por minuto.\n• Una tabla de 1 mil millones de filas en Presto con cualquier agregación o filtro en menos de 10 segundos.\n\nOpen source, construido como producto\n• Dummy User Manager: la misma API en Python o Go, sobre PostgreSQL o MySQL, con paridad probada por más de 1.400 solicitudes grabadas.\n• Lotofácil: pipeline medallion en dbt, reporte estadístico en tres idiomas y servidor MCP de solo lectura.\n• Chess Trainer: del primer commit a la v1.0 en cinco semanas, en 27 idiomas.\n\nFuera del trabajo: astronomía, ajedrez y power metal, donde canto, toco teclados y compongo como Philosoverse. Y soy cocreador de \"Tu tens dados em casa?\", un canal sobre datos con humor."
+  "linkedin_about": "Lo que más importa son las personas: entender lo que realmente necesitan y entregar con excelencia, sin perder el objetivo. Y si la sala se ríe, el trabajo suele ir bien.\n\nMás de 20 años en tecnología, los últimos diez diseñando y liderando plataformas de datos en AWS, Snowflake y Databricks, sobre todo en Python. Aprendo el stack que el problema necesite. Cuido el ciclo completo: el problema del negocio, la arquitectura, las pruebas que lo demuestran y la documentación para que otro lo opere.\n\nCómo trabajo\nLas pruebas son el criterio de aceptación. Cada decisión queda escrita. Hoy lidero agentes de IA como lideraba ingenieros: alcance definido, estándares claros y cada cambio revisado.\n\nAlgunos resultados\n• Lideré la migración de ~250 objetos de Db2 a Snowflake con agentes de IA, para un cliente de EE. UU.: calificación 10/10.\n• Tech lead de un equipo de plataforma de datos de 8–9 ingenieros, integrando 80 fuentes.\n• Cotizaciones de B3 en tiempo real con Kafka/MSK: menos de 5 segundos en picos de millones de mensajes por minuto.\n• Una tabla de 1 mil millones de filas en Presto con cualquier agregación o filtro en menos de 10 segundos.\n\nOpen source, construido como producto\n• Dummy User Manager: la misma API en Python o Go, sobre PostgreSQL o MySQL, con paridad probada por más de 1.400 solicitudes grabadas.\n• Lotofácil: pipeline medallion en dbt, reporte estadístico en tres idiomas y servidor MCP de solo lectura.\n• Chess Trainer: del primer commit a la v1.0 en cinco semanas, en 27 idiomas.\n\nFuera del trabajo: astronomía, ajedrez y power metal, donde canto, toco teclados y compongo como Philosoverse. Y soy cocreador de \"Tu tens dados em casa?\", canal sobre datos con humor."
 }

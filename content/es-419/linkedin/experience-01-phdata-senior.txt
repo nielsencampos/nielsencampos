@@ -6,7 +6,7 @@ End: nov 2026
 Skills: Python, Snowflake, Cortex Code, Claude, IBM Db2, dbt, Great Expectations, AWS, Microsoft Fabric, Azure DevOps
 
 Description:
-• Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses exactos, para un cliente de EE. UU., en un equipo de 3, con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) hacia los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.
+• Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.
 • Llevó agentes y skills de IA (Claude, Snowflake Cortex Code) al día a día de las entregas a clientes, desde crear proyectos nuevos hasta mantener proyectos dbt.
 • Resolvió problemas antiguos de datos en producción en 3 clientes partiendo de la necesidad del negocio, y aseguró cada corrección con Great Expectations y pruebas dbt.
 • Fue mentor de ingenieros semisénior y associates en 2025–2026, con revisión de código y programación en pareja.
