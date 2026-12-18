@@ -101,8 +101,7 @@ experience:
 |---|---|
 | `languages` | the languages of every output; the first one is the main language and the root of the site. Each language needs its words in `src/cv/labels.py` |
 | `lookback_years` | dated experience only if it ends within this many years of the build |
-| `date_format` | how dates are written (`year-month`: Mar 2024 – Nov 2026) |
-| `version_format`, `tz_suffix` | the version tag, `YYYYMMDD.HHMMSS.TZ`, and how its timezone is written: `abbr` (BRT), `name` or `offset` |
+| `tz_suffix` | how the timezone of the version tag (`YYYYMMDD.HHMMSS.TZ`) is written: `abbr` (BRT), `name` or `offset` |
 
 To have only one language, write `languages = ["en"]`: no translation file is then needed.
 
@@ -134,6 +133,10 @@ two: a longer one is not written, and the fix is fewer words, never a smaller fo
 languages and interests), within LinkedIn's limits. They are an exact mirror of the `extended`
 resume: paste them as they are. An item with `linkedin: false` stays off. See
 [content.md](content.md).
+
+For the profile's look, `uv run python scripts/brand.py` makes, from the public fields only, the
+LinkedIn background (1584 × 396), a 1280 × 640 card for GitHub's social preview and other networks, and
+your photo on a dark blue background (`photo-blue.jpg`), in `build/brand/`. Upload them by hand.
 
 ## 6. The site
 

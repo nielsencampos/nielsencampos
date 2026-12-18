@@ -28,6 +28,7 @@ from cv.errors import BuildError
 from cv.i18n import KeyPath
 from cv.labels import Labels, labels
 from cv.schema import (
+    PUBLIC_ADDRESS_FIELDS,
     PUBLIC_IDENTITY_FIELDS,
     Bullet,
     CVData,
@@ -185,8 +186,7 @@ def month(value: YearMonth | Literal["present"], words: Labels) -> str:
 
 
 def span(start: YearMonth, end: YearMonth | Literal["present"], words: Labels) -> str:
-    """Mar 2024 - Nov 2026, or Mar 2024 - Present, joined by an en dash (date_format =
-    "year-month")."""
+    """Mar 2024 - Nov 2026, or Mar 2024 - Present, joined by an en dash."""
     return f"{month(start, words)} {EN_DASH} {month(end, words)}"
 
 
@@ -224,7 +224,8 @@ def public_identity(data: CVData, t: Translator) -> PublicIdentity:
         work_mode=work_mode,
         photo=raw["photo"],
         links={k: str(v) for k, v in raw["links"].model_dump().items() if v is not None},
-        location=f"{address.city}, {address.state}, {address.country} · {work_mode}",
+        location=", ".join(getattr(address, part) for part in PUBLIC_ADDRESS_FIELDS)
+        + f" · {work_mode}",
     )
 
 

@@ -105,8 +105,7 @@ O `cv.toml` vai para o commit: ele guarda as escolhas do projeto, não os seus d
 |---|---|
 | `languages` | as línguas de todas as saídas; a primeira é a língua principal e a raiz do site. Cada língua precisa das suas palavras no `src/cv/labels.py` |
 | `lookback_years` | experiência com data só se ela termina dentro desse número de anos antes do build |
-| `date_format` | como as datas são escritas (`year-month`: Mar 2024 – Nov 2026) |
-| `version_format`, `tz_suffix` | a tag de versão, `YYYYMMDD.HHMMSS.TZ`, e como o fuso horário dela é escrito: `abbr` (BRT), `name` ou `offset` |
+| `tz_suffix` | como é escrito o fuso horário da tag de versão (`YYYYMMDD.HHMMSS.TZ`): `abbr` (BRT), `name` ou `offset` |
 
 Para ter uma língua só, escreva `languages = ["en"]`: aí nenhum arquivo de tradução é necessário.
 
@@ -138,6 +137,11 @@ O `cv build` escreve os textos do LinkedIn em `content/<lang>/linkedin/`, um arq
 idiomas e interesses), dentro dos limites do LinkedIn. Eles são um espelho exato do currículo
 `extended`: cole-os como estão. Um item com `linkedin: false` fica de fora. Veja o
 [content.pt-BR.md](content.pt-BR.md).
+
+Para o visual do perfil, o `uv run python scripts/brand.py` cria, só com os campos públicos, a capa
+do LinkedIn (1584 × 396), uma imagem de 1280 × 640 para a prévia de compartilhamento do GitHub e de
+outras redes, e a sua foto com fundo azul-escuro (`photo-blue.jpg`), em `build/brand/`. Envie-as à
+mão.
 
 ## 6. O site
 

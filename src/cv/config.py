@@ -14,12 +14,10 @@ Lang = Annotated[str, StringConstraints(pattern=r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})
 class Config(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    version_format: Literal["YYYYMMDD.HHMMSS.TZ"] = "YYYYMMDD.HHMMSS.TZ"
     tz_suffix: Literal["abbr", "name", "offset"] = "abbr"
     # The first language is the main one, the one data.yml is written in.
     languages: Annotated[list[Lang], Field(min_length=1)] = ["en"]
     lookback_years: Annotated[int, Field(gt=0)] = 10
-    date_format: Literal["year-month"] = "year-month"
 
     @field_validator("languages")
     @classmethod

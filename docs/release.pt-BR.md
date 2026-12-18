@@ -25,10 +25,10 @@ exemplo precisam de `--out`, o checkout de onde publicar). Os passos:
 1. **git**: na branch padrão, com a árvore de trabalho limpa, igual à do `origin` (ele roda
    `git fetch`).
 2. **versão**: a que está no `content/<língua principal>/short.json` commitado, ainda sem tag, nem
-   aqui nem no `origin`.
+   aqui, nem no `origin`.
 3. **o mesmo build**: o `data.yml` construído de novo no momento daquela versão, numa pasta
    temporária. Ele precisa dar o `content/` e os READMEs commitados byte a byte; se não der, o
-   `data.yml` mudou depois daquele build: construa de novo, abra um pull request, faça o merge e
+   `data.yml` mudou depois desse build: construa de novo, abra um pull request, faça o merge e
    publique. Os PDFs dele são os anexos.
 4. **teste de vazamento**: os valores não públicos do `identity` (e-mail, telefone em qualquer
    formato, rua, CEP, data de nascimento) e os `settings.forbidden_terms` contra cada um desses

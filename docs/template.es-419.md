@@ -106,8 +106,7 @@ experience:
 |---|---|
 | `languages` | los idiomas de todas las salidas; el primero es el idioma principal y la raíz del sitio; cada idioma necesita sus palabras en `src/cv/labels.py` |
 | `lookback_years` | la experiencia con fechas entra solo si termina dentro de esta cantidad de años antes del build |
-| `date_format` | cómo se escriben las fechas (`year-month`: Mar 2024 – Nov 2026) |
-| `version_format`, `tz_suffix` | el tag de versión, `YYYYMMDD.HHMMSS.TZ`, y cómo se escribe su zona horaria: `abbr` (BRT), `name` u `offset` |
+| `tz_suffix` | cómo se escribe la zona horaria del tag de versión (`YYYYMMDD.HHMMSS.TZ`): `abbr` (BRT), `name` u `offset` |
 
 Para tener un solo idioma, escribe `languages = ["en"]`: así no hace falta ningún archivo de
 traducción.
@@ -140,6 +139,10 @@ nunca una fuente más pequeña. Consulta [pdf.es-419.md](pdf.es-419.md).
 aptitudes, idiomas e intereses), dentro de los límites de LinkedIn. Son un reflejo exacto del
 currículum `extended`: pégalos tal como están. Un elemento con `linkedin: false` queda fuera.
 Consulta [content.es-419.md](content.es-419.md).
+
+Para el aspecto del perfil, `uv run python scripts/brand.py` crea, solo con los campos públicos, la
+portada de LinkedIn (1584 × 396), una imagen de 1280 × 640 para la vista previa al compartir en GitHub y
+otras redes, y tu foto con fondo azul oscuro (`photo-blue.jpg`), en `build/brand/`. Súbelas a mano.
 
 ## 6. El sitio
 

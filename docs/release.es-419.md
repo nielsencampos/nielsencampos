@@ -25,13 +25,13 @@ ejemplo necesitan `--out`, el checkout desde donde publicar). Los pasos:
 
 1. **git**: en la rama por defecto, con el árbol de trabajo limpio, igual al de `origin` (corre
    `git fetch`).
-2. **versión**: la del `content/<idioma principal>/short.json` con commit, todavía sin tag, ni aquí
+2. **Versión**: la del `content/<idioma principal>/short.json` con commit, todavía sin tag, ni aquí
    ni en `origin`.
 3. **el mismo build**: `data.yml` construido otra vez en el momento de esa versión, en una carpeta
    temporal. Tiene que dar el `content/` y los README con commit byte a byte; si no, `data.yml`
-   cambió después de ese build: construye otra vez, abre un pull request, haz el merge y publica.
+   cambió después de ese build: construye otra vez, abre un pull request, haz el merge y crea la release.
    Sus PDF son los adjuntos.
-4. **prueba de filtración**: los valores no públicos de `identity` (correo, teléfono en cualquier
+4. **Prueba de filtración**: los valores no públicos de `identity` (correo, teléfono en cualquier
    formato, calle, código postal, fecha de nacimiento) y los `settings.forbidden_terms` contra cada
    uno de esos archivos, incluidos el texto, los metadatos y los enlaces de los PDF. Cualquier
    hallazgo se detiene aquí, con el archivo y lo que se encontró (nunca el valor en sí). `cv leak`

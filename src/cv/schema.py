@@ -37,7 +37,8 @@ Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 PUBLIC_IDENTITY_FIELDS = frozenset(
     {"name", "headline", "tagline", "pitch", "work_mode", "photo", "links"}
 )
-PUBLIC_ADDRESS_FIELDS = frozenset({"city", "state", "country"})
+# The public parts of the address, in the order the location writes them (city, state, country).
+PUBLIC_ADDRESS_FIELDS = ("city", "state", "country")
 
 
 @dataclass(frozen=True, order=True)

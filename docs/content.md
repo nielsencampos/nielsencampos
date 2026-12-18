@@ -21,7 +21,7 @@ content/
       featured-NN-<id>.txt the content channel items
       education-NN-<id>.txt
       certification-NN-<id>.txt
-      skills.txt           one per line, without the ones still being studied
+      skills.txt           one per line
       languages.txt
       interests.txt
     topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)

@@ -1,7 +1,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { locales, repositoryUrl, resume, site, base } from './settings.mjs';
-import { words } from './words.mjs';
+import { siteWords } from './words.mjs';
 
 // The name and the links come from the public content/ of the main language, like every page (prepare.mjs).
 const main = Object.values(locales)[0];
@@ -9,8 +9,8 @@ const { identity } = resume(main.content, 'extended');
 
 /** A label in every language of the site: Starlight wants them by its own `lang`. */
 const translated = (pick) => ({
-  label: pick(words(main.content)),
-  translations: Object.fromEntries(Object.values(locales).slice(1).map(({ lang, content }) => [lang, pick(words(content))])),
+  label: pick(siteWords(main.content)),
+  translations: Object.fromEntries(Object.values(locales).slice(1).map(({ lang, content }) => [lang, pick(siteWords(content))])),
 });
 
 // LinkedIn and GitHub get their icon in the header; the repository is always there.

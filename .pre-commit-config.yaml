@@ -53,3 +53,13 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+
+      # Links, anchors and the same structure in the three languages of the docs: offline and fast,
+      # so a broken link is found here, not after a push. (LanguageTool stays in CI: it needs Java
+      # and a server.)
+      - id: check-docs
+        name: docs links and structure (check_docs.py)
+        entry: uv run python scripts/check_docs.py
+        language: system
+        pass_filenames: false
+        types: [markdown]

@@ -222,7 +222,8 @@ def main() -> None:
     who = load_data(args.data).identity
     photo_path = Path(who.photo)
     if not photo_path.is_absolute():
-        photo_path = ROOT / photo_path
+        # Relative to the folder of data.yml, as the build reads it (cv.private).
+        photo_path = args.data.resolve().parent / photo_path
     original = Image.open(photo_path)
     tone = corner_tone(original)
     photo = blue_backdrop(original)

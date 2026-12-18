@@ -7,7 +7,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { CONTENT, ROOT, SIZES, base, locales, pdfUrl, repositoryUrl, resume } from './settings.mjs';
-import { words } from './words.mjs';
+import { labels, siteWords } from './words.mjs';
 
 const PAGES = join(import.meta.dirname, 'src/content/docs');
 const PUBLIC = join(import.meta.dirname, 'public');
@@ -32,14 +32,13 @@ const html = (text) =>
 /** A link of content/: only web and mail addresses, never javascript: and the like. */
 const href = (url) => (/^(https?:|mailto:)/i.test(url) ? url.replaceAll(' ', '%20').replaceAll(')', '%29') : '#');
 
-/** cloud_infra → Cloud Infra, as the PDF and the README write a group (cv.readme.group_name). */
-// The same rule as group_name() in src/cv/readme.py: ai -> AI, cloud_infra -> Cloud Infra.
-const ACRONYMS = new Set(['ai', 'api', 'bi', 'ci', 'cd', 'ml', 'sql', 'ui', 'ux']);
-const groupName = (key) =>
-  key.split('_').map((word) => (ACRONYMS.has(word) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1))).join(' ');
+/** A group of skills or topics as the PDF and the README write it (cloud_infra → Cloud Infra, ai → AI): the build
+ * writes the names into labels.json (cv.readme.group_name), so there is one rule. */
+const groupName = (label, key) => label.groups?.[key] ?? key;
 
 const LINK_NAMES = { linkedin: 'LinkedIn', github: 'GitHub', website: 'Website' };
-const linkName = (key) => LINK_NAMES[key] ?? groupName(key);
+const linkName = (key) => LINK_NAMES[key] ?? key;
+
 
 const badge = (text, kind) => `<span class="cv-badge cv-badge-${kind}">${html(text)}</span>`;
 
@@ -57,7 +56,7 @@ function resumePage(locale, size) {
   const lang = locales[locale].content;
   const cv = resume(lang, size);
   const label = labels(lang);
-  const w = words(lang);
+  const w = siteWords(lang, label);
   const out = [sizeLine(locale, size, w), ''];
   const section = (title, items, render) => {
     if (!items.length) return;
@@ -104,7 +103,7 @@ function resumePage(locale, size) {
   if (cv.languages.length) out.push('');
 
   section(label.skills, Object.entries(cv.skills), ([group, skills]) => [
-    `- **${md(groupName(group))}:** ${skills.map((skill) => md(skill.name)).join(', ')}`,
+    `- **${md(groupName(label, group))}:** ${skills.map((skill) => md(skill.name)).join(', ')}`,
   ]);
   if (Object.keys(cv.skills).length) out.push('');
 
@@ -147,11 +146,11 @@ function topicsPage(locale) {
   const lang = locales[locale].content;
   const cv = resume(lang, 'extended');
   const label = labels(lang);
-  const w = words(lang);
+  const w = siteWords(lang, label);
   const out = [w.topicsIntro, ''];
 
   for (const [group, topics] of Object.entries(cv.topics)) {
-    out.push(`## ${md(groupName(group))}`, '');
+    out.push(`## ${md(groupName(label, group))}`, '');
     for (const topic of topics) {
       const found = explanation(lang, topic.slug);
       const marks = [topic.tier && badge(w.tiers[topic.tier], topic.tier)].filter(Boolean);
@@ -172,8 +171,8 @@ function topicsPage(locale) {
 function topicPage(locale, group, topic, found) {
   const lang = locales[locale].content;
   const label = labels(lang);
-  const w = words(lang);
-  const marks = [md(groupName(group)), topic.tier && badge(w.tiers[topic.tier], topic.tier)].filter(Boolean);
+  const w = siteWords(lang, label);
+  const marks = [md(groupName(label, group)), topic.tier && badge(w.tiers[topic.tier], topic.tier)].filter(Boolean);
   const out = [`<div class="cv-topic">${logo(found.logo, 'large')}<p>${marks.join(' · ')}</p></div>`, '', found.body, ''];
 
   if (found.links.length) {
@@ -189,7 +188,7 @@ function homePage(locale, photo) {
   const lang = locales[locale].content;
   const cv = resume(lang, 'extended');
   const short = resume(lang, 'short');
-  const w = words(lang);
+  const w = siteWords(lang, labels(lang));
   const { identity } = cv;
   const links = Object.entries(identity.links).map(([key, url]) => ({ text: linkName(key), link: href(url), variant: 'minimal', icon: 'external' }));
 
@@ -256,9 +255,6 @@ function templatePage(locale) {
   };
 }
 
-function labels(lang) {
-  return JSON.parse(readFileSync(join(CONTENT, lang, 'labels.json'), 'utf8'));
-}
 
 function write(locale, slug, { body, ...fields }) {
   const page = join(PAGES, locales[locale].path, `${slug || 'index'}.md`);
@@ -301,7 +297,7 @@ writeFileSync(
       photo: photoFile,
       version: main.version ?? null,
       links: main.identity.links,
-      footer: Object.fromEntries(Object.values(locales).map(({ lang, content }) => [lang, words(content).version])),
+      footer: Object.fromEntries(Object.values(locales).map(({ lang, content }) => [lang, labels(content).version])),
     },
     null,
     2,

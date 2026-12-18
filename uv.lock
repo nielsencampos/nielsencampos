@@ -315,6 +315,7 @@ dependencies = [
 dev = [
     { name = "babel" },
     { name = "codespell" },
+    { name = "pillow" },
     { name = "pre-commit" },
     { name = "pyright" },
     { name = "pytest" },
@@ -338,6 +339,7 @@ requires-dist = [
 dev = [
     { name = "babel", specifier = ">=2.19.0" },
     { name = "codespell", specifier = ">=2.4.3" },
+    { name = "pillow", specifier = ">=13" },
     { name = "pre-commit", specifier = ">=4.5.1" },
     { name = "pyright", specifier = ">=1.1.0" },
     { name = "pytest", specifier = ">=8.0.0" },

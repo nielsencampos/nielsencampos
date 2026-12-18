@@ -239,7 +239,10 @@ def test_content_files(src: Source, built: Path) -> None:
     for lang in CONFIG.languages:
         # The words of the generator, for the site.
         words = json.loads((built / "content" / lang / "labels.json").read_text("utf-8"))
+        groups = words.pop("groups")
         assert words == json.loads(json.dumps(asdict(LABELS[lang])))
+        assert groups == {"languages": "Languages", "data": "Data", "cloud_infra": "Cloud Infra",
+                          "delivery": "Delivery"}  # fmt: skip
         for size in SIZES:
             payload = json.loads((built / "content" / lang / f"{size}.json").read_text("utf-8"))
             assert payload["format"] == CONTENT_FORMAT
@@ -613,3 +616,19 @@ def test_topics_need_proof_inside_the_window(tmp_path: Path) -> None:
         "topics.delivery[Mentoring]: its evidence 'Mentored' is not in any bullet, stack, skill "
         "or summary (inside the lookback window)"
     ) in str(error.value)
+
+
+def test_the_site_reads_the_content_format_the_build_writes() -> None:
+    import re
+
+    from cv.build import CONTENT_FORMAT
+
+    settings = (ROOT / "site" / "settings.mjs").read_text(encoding="utf-8")
+    found = re.search(r"export const CONTENT_FORMAT = (\d+);", settings)
+    assert found and int(found[1]) == CONTENT_FORMAT
+
+
+def test_labels_name_the_groups(built: Path) -> None:
+    words = json.loads((built / "content" / "en" / "labels.json").read_text("utf-8"))
+    assert words["groups"]["cloud_infra"] == "Cloud Infra"
+    assert words["size_names"] and words["download"] and words["version"]

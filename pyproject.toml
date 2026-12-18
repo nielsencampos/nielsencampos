@@ -27,6 +27,7 @@ dev = [
     "codespell>=2.4.3",
     "types-pyyaml>=6.0.12",
     "babel>=2.19.0",
+    "pillow>=13",
 ]
 
 [build-system]

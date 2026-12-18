@@ -49,6 +49,9 @@ export const locales = Object.fromEntries(
 // another one, such as the one built from example_data.yml when the repository has none (a fresh clone, CI).
 export const CONTENT = resolve(ROOT, process.env.CV_CONTENT ?? 'content');
 
+// The shape of content/ this site reads: CONTENT_FORMAT in src/cv/build.py (a test keeps the two the same).
+export const CONTENT_FORMAT = 3;
+
 /** One resume of content/: content/<lang>/<size>.json. */
 export function resume(lang, size) {
   const path = join(CONTENT, lang, `${size}.json`);
@@ -57,7 +60,11 @@ export function resume(lang, size) {
     throw new Error(`${path} not found: run \`uv run cv build\`, or \`npm run example\` to build the site from example_data.yml`);
   }
 
-  return JSON.parse(readFileSync(path, 'utf8'));
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  if (data.format !== CONTENT_FORMAT) {
+    throw new Error(`${path} has format ${data.format}, this site reads ${CONTENT_FORMAT}: build content/ again with \`uv run cv build\``);
+  }
+  return data;
 }
 
 export const SIZES = ['short', 'medium', 'extended'];
