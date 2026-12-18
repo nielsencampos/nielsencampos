@@ -165,13 +165,14 @@ def build_public(src: Source, out: Path) -> list[Path]:
     over its limit) runs before that, so a failed build leaves the previous output as it was."""
     about = about_of(src)
     rendered: dict[tuple[str, Size], tuple[Resume, pdf.Rendered]] = {}
+    mirrors: dict[str, Resume] = {}
     for lang in src.config.languages:
         for size in SIZES:
             selected = resume(src, size=size, lang=lang)
             done = pdf.render(selected, Shown(), src.version, about)
             pdf.check_budget(selected, done.pages)
             rendered[lang, size] = (selected, done)
-        mirror = resume(src, size="extended", lang=lang, channel="linkedin")
+        mirror = mirrors[lang] = resume(src, size="extended", lang=lang, channel="linkedin")
         if errors := linkedin.problems(mirror, linkedin.sections(mirror)):
             raise BuildError("over LinkedIn's limits:\n  " + "\n  ".join(errors))
     content = out / "content"
@@ -202,8 +203,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
             encoding="utf-8",
         )
         written.append(path)
-        mirror = resume(src, size="extended", lang=lang, channel="linkedin")
-        written += linkedin.write(mirror, content / lang / "linkedin")
+        written += linkedin.write(mirrors[lang], content / lang / "linkedin")
         short = resume(src, size="short", lang=lang)
         links = {other: readme_name(other, src.config) for other in src.config.languages}
         path = out / readme_name(lang, src.config)
