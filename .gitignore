@@ -1,6 +1,5 @@
 # The real data never leaves the machine: data.yml and its translations (data.pt-BR.yml, ...).
-/data.yml
-/data.*.yml
+/data*.yml
 !/example_data*.yml
 
 .venv/
