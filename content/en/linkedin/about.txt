@@ -1,0 +1,30 @@
+I turn client needs into documented, tested data products.
+
+What matters most is the people: understanding what they really need, and delivering excellence without losing sight of the target. And if the room is laughing, the work is usually going well.
+
+20+ years in technology, the last ten designing and leading data platforms on AWS, Snowflake and Databricks, mostly in Python. I pick up whatever stack the problem needs. I care about the whole lifecycle: the business problem, the architecture, the tests that prove it works, and the docs that let someone else run it.
+
+How I work
+Tests are the acceptance criteria. Every decision gets written down. Today I lead AI coding agents the way I led engineers: scoped work, clear standards, every change reviewed.
+
+Some results
+• Led the migration of ~250 Db2 objects to Snowflake with AI agents for a US enterprise client, rated 10/10.
+• Tech lead of a data platform team of 8–9 engineers, integrating 80 data sources.
+• Real-time B3 market data on Kafka/MSK: quotes within 5 seconds through bursts of millions of messages per minute.
+• Served a 1-billion-row table on Presto with any aggregation or filter in under 10 seconds.
+
+Open source, built as products
+• Dummy User Manager: the same API in Python or Go, on PostgreSQL or MySQL, with parity proven by 1,400+ recorded requests.
+• Lotofácil: a dbt medallion pipeline, a trilingual statistics report and a read-only MCP server.
+• Chess Trainer: from first commit to v1.0 in five weeks, in 27 languages.
+
+Outside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create "Tu tens dados em casa?", a channel about data told with humor.
+
+Topics
+Data Platform: Data Platform Engineering | Data Architecture | Data Engineering | Medallion Architecture | Data Quality | Data Governance | Data Modeling | Change Data Capture | Data Migration
+Python Backend: Python | FastAPI | Pydantic | REST | OpenAPI | pytest | Streamlit | Go
+Data Stack: Snowflake | dbt | Airflow | Databricks | Unity Catalog | Delta Live Tables | Spark | Kafka | PostgreSQL | MySQL | Teradata
+Cloud Delivery: AWS | Azure | Microsoft Fabric | Docker | Kubernetes | Helm | Terraform | CI/CD | GitHub Actions
+AI: AI Agents | MCP | Claude Code | Snowflake Cortex Code | LLM Integration
+Product And Client: Product Thinking | Client-Facing Delivery | Technical Documentation
+Leadership: Technical Leadership | Mentoring | Solution Architecture | Forward Deployed Engineering

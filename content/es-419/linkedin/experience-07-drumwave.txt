@@ -1,0 +1,11 @@
+Title: Coordinador de Inteligencia de Datos
+Company: Drumwave (RedDrummer)
+Location: São Paulo, Brasil
+Start: jun 2017
+End: abr 2018
+Skills: AWS, Amazon EMR, Amazon S3, AWS Glue, Hive, Presto, Node.js, Oracle, SQL Server, MongoDB
+
+Description:
+• Creó la práctica de big data de la empresa en AWS y lideró su equipo de inteligencia de datos, de 3 personas.
+• Agregó a Presto, que solo muestreaba por porcentaje, el muestreo de tamaño exacto (hasta 10 mil filas), servido mediante una API en Node.js.
+• Dirigió el laboratorio de rendimiento que definió ORC con Snappy como estándar de almacenamiento, y luego entregó a un cliente de EE. UU. una tabla de 1 mil millones de filas en la que cualquier agregación o filtro respondía en menos de 10 segundos.

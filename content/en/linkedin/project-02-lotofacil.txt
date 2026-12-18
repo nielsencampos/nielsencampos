@@ -1,0 +1,9 @@
+Name: Lotofácil Data Pipeline
+Start: Sep 2026
+End: Present
+URL: https://nielsencampos.github.io/lotofacil/
+Skills: Python, dbt, PostgreSQL, MCP, Docker
+
+Description:
+• Medallion pipeline (raw JSON, bronze, silver star schema, gold) over 3,854 draws, rebuildable from raw files, with dbt tests on every layer and a trilingual statistics report built offline.
+• Read-only MCP server for AI assistants through a dedicated database role, shipped in Docker.

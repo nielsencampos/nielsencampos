@@ -1,0 +1,11 @@
+Title: Big Data Engineer (freelance)
+Company: Independent
+Location: Brazil
+Start: Aug 2018
+End: Jan 2020
+Skills: Python, R, AWS, Amazon EMR, Amazon S3, Airflow, Teradata, SQL Server
+
+Description:
+• Cut a travel company's heavy R pipeline from up to 15 days to 2 days in a 3-month engagement, moving it from an always-on server to an Amazon EMR cluster started only when the job ran.
+• Delivered a data quality validator in Teradata stored procedures, with threshold-based checks that flagged loads outside the expected range.
+• Built Python ETL pipelines on AWS orchestrated with Airflow, with validation and deduplication at ingestion.

@@ -1,0 +1,13 @@
+Title: Solutions Architect
+Company: Easy Big Data
+Location: Remote, Brazil
+Start: Dec 2022
+End: Jan 2024
+Skills: Python, Kafka, Amazon MSK, Amazon S3, Amazon API Gateway, Databricks, Unity Catalog, Delta Live Tables, Debezium, AWS DMS, Teradata, React, SQL, REST
+
+Description:
+• Designed and shipped in 4 months a real-time B3 market data pipeline: Python feed handlers publishing to Kafka on Amazon MSK, consumers that validated and deduplicated, and the latest price per ticker in Amazon S3.
+• Kept quotes within 5 seconds through bursts of millions of messages per minute in the peak trading window, with MSK autoscaling and a custom supervisor (Python and React, scheduled on EC2) that restarted any feed stalled for 5 minutes.
+• Ran Sem Parar's Databricks platform on AWS: Unity Catalog governance, new sources (sales APIs, geodata, databases) through CDC with Debezium, AWS DMS and Delta Live Tables, and support for data science model tuning.
+• Delivered in 3 months an all-Python data API on Amazon API Gateway serving electricity consumption data for a public-sector client in the energy sector.
+• Built data pipelines and data quality checks in Teradata for a financial-sector client.

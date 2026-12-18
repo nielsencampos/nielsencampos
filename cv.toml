@@ -1,0 +1,9 @@
+# Project settings. Whoever uses this template changes them here; personal data lives in data.yml.
+
+# The version tag of every build is YYYYMMDD.HHMMSS.TZ: the date and time of the build, in the
+# timezone of data.yml. How TZ is written: abbr (BRT), name (America-Sao_Paulo) or offset (-0300).
+tz_suffix = "abbr"
+# The first one is the main language; the others come from data.<lang>.yml.
+languages = ["en", "pt-BR", "es-419"]
+# Dated experience only if it ends within this many years of the build.
+lookback_years = 10

@@ -1,0 +1,11 @@
+Title: Data Platform Engineer and Technical Lead
+Company: Ânima Educação
+Location: Brazil
+Start: Dec 2021
+End: Nov 2022
+Skills: Python, Airflow, AWS, Amazon S3, Databricks, Snowflake, Streamlit, REST
+
+Description:
+• Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.
+• Architected the platform on Airflow, Amazon S3, Databricks and Snowflake, integrating 80 data sources (mostly Oracle, some SQL Server) with quality checks between every layer.
+• Built a Streamlit data catalog with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).

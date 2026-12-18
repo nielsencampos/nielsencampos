@@ -1,0 +1,11 @@
+Title: Project Lead
+Company: Global Hitss (América Móvil)
+Location: São Paulo, Brazil
+Start: Mar 2015
+End: Jun 2017
+Skills: AWS, Oracle, PL/SQL, SQL Server, PHP, Oracle WebLogic
+
+Description:
+• Led deliveries for Claro's CRM serving SMB and enterprise accounts: hotfixes, migration planning, and development through release.
+• Ran sanity tests and validation before every release in a production-like environment holding up to 20% of production data, and configured its Oracle WebLogic servers.
+• Wrote and reviewed PL/SQL and production hotfixes for SMB and enterprise accounts.

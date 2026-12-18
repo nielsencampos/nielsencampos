@@ -1,0 +1,38 @@
+Python
+SQL
+JavaScript (Node.js, React)
+Go
+Snowflake
+dbt
+Airflow
+Databricks
+Unity Catalog
+Delta Live Tables
+Spark
+Kafka
+Debezium
+PostgreSQL
+MySQL
+Teradata
+AWS
+Azure
+Microsoft Fabric
+Azure DevOps
+Docker
+Kubernetes
+Helm
+Terraform
+GitHub Actions
+FastAPI
+Pydantic
+REST
+OpenAPI
+Streamlit
+MCP
+AI agents
+Claude Code
+pytest
+Great Expectations
+Playwright
+Ruff
+Pyright

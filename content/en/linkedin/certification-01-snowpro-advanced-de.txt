@@ -1,0 +1,4 @@
+Name: SnowPro Advanced: Data Engineer
+Issuing organization: Snowflake
+Issue date: Dec 2024
+Expiration date: Dec 2026

@@ -1,0 +1,31 @@
+version: 2
+
+updates:
+  # Python dependencies (pyproject.toml / uv.lock). The "uv" ecosystem updates the lockfile too.
+  # tzdata is one of them: a new release brings the latest timezone rules into the version tag.
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # One pull request a week for all of them.
+    groups:
+      python:
+        patterns: ["*"]
+
+  # GitHub Actions used in .github/workflows/
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The site in site/. Its Node is a change by hand, in "engines" of site/package.json.
+  - package-ecosystem: "npm"
+    directory: "/site"
+    schedule:
+      interval: "weekly"
+    groups:
+      site:
+        patterns: ["*"]

@@ -1,0 +1,10 @@
+Title: Engenheiro de Dados
+Company: phData
+Location: Remoto (clientes nos EUA)
+Start: jan 2024
+End: jan 2025
+Skills: Python, AWS, Amazon S3, Airflow, Snowflake, dbt, SQL
+
+Description:
+• Implantou o phData Toolkit em 3 clientes: tradução de SQL para o Snowflake, checagem dos dados entre origem e destino e checagem da configuração do Snowflake.
+• Construiu pipelines de ingestão em Python na AWS para o Snowflake, orquestrados com Airflow, com modelos e testes dbt por cima.

@@ -1,0 +1,152 @@
+name: CI
+
+# Quality and privacy on every pull request and every push to main. Nothing here needs the real
+# data: data.yml never leaves the owner's computer, so CI runs on example_data.yml, the committed
+# content/ (when there is one) and the generic rules of the leak test.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Every action is pinned to a full commit SHA (the version in the comment), so a moved or hijacked
+# tag cannot change what runs here; Dependabot updates the SHA and the comment together. No job
+# writes anything: read-only.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The uv that wrote uv.lock, as in pages.yml (without this, setup-uv installs the newest release).
+  UV_VERSION: "0.12.23"
+
+jobs:
+  # The pre-commit hooks on every file: file hygiene, ruff check, ruff format, codespell, pyright
+  # (strict) and the leak test with its generic rules over every committed file.
+  lint:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      - name: Cache pre-commit
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # A hook that would change a file fails the job, with the change shown.
+      - name: Run the pre-commit hooks
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+
+  # The tests, then the example end to end: validate, build (PDFs included) and the leak test on
+  # what the build wrote, with the example's own private values as the patterns.
+  test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      # WeasyPrint draws text with Pango. The runner image ships it; install it if it ever does not.
+      - name: Make sure Pango is installed
+        run: |
+          if ! ldconfig -p | grep -q libpangoft2-1.0; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0
+          fi
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # Fails under 97% branch coverage (pyproject.toml). Includes the lookback test: no dated
+      # experience outside lookback_years in content/ or in builds of the example.
+      - name: Run the tests
+        run: uv run pytest --cov
+
+      - name: Validate the example data
+        run: uv run cv validate --data example_data.yml --strict
+
+      - name: Build from the example
+        run: uv run cv build --size medium --data example_data.yml --out "$RUNNER_TEMP/example"
+
+      - name: Leak test on the build of the example
+        run: uv run cv leak --tree --root "$RUNNER_TEMP/example" --data example_data.yml
+
+      # The same hook as in the lint job, said again here so a failure names the leak test.
+      - name: Leak test on every committed file
+        run: uv run cv leak
+
+  # The docs and the public resume in English, Brazilian Portuguese and Latin American Spanish:
+  # links, anchors and the same structure in every language (check_docs.py, no network), then
+  # grammar and spelling (LanguageTool, which runs here and not in pre-commit because it needs Java
+  # and takes a while to start).
+  text:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21.0.13"
+
+      - name: Cache LanguageTool
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/LanguageTool-*
+          key: languagetool-${{ hashFiles('scripts/languagetool.sh') }}
+
+      - name: Make sure Pango is installed
+        run: |
+          if ! ldconfig -p | grep -q libpangoft2-1.0; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0
+          fi
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Check the links and the structure of the docs
+        run: uv run python scripts/check_docs.py
+
+      # The committed content/ of a real resume; a fresh copy of the template has none, so the
+      # example's is checked instead.
+      - name: Choose the content to check
+        run: |
+          if [ -d content ]; then
+            echo "CV_CONTENT=content" >> "$GITHUB_ENV"
+          else
+            uv run cv build --size short --data example_data.yml --out "$RUNNER_TEMP/example"
+            echo "CV_CONTENT=$RUNNER_TEMP/example/content" >> "$GITHUB_ENV"
+          fi
+
+      - name: Check grammar and spelling (LanguageTool)
+        run: |
+          scripts/languagetool.sh --background
+          uv run python scripts/check_text.py --content "$CV_CONTENT"

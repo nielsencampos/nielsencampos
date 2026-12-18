@@ -1,59 +1,87 @@
-# Nielsen Campos
-Data Platform Engineer & Technical Lead
- 
-I architect data platforms and lead the teams that build them — from large-scale ingestion pipelines to the backend services and AI agent systems built on top, using Python, Snowflake, AWS, and modern distributed architectures.
- 
-## 🚀 Featured Projects
- 
-### Chess Trainer
- 
-Open-source chess opening trainer that runs on your own machine: a bot plays your repertoire, Stockfish takes over when book theory ends, and every game is saved for review.
- 
-- Local-first web app: FastAPI backend, DuckDB storage, opening book seeded with the full Lichess openings catalog
-- Real clocks, Chess960, PGN, and Chess.com / Lichess game import; no accounts needed
-- Distributed as a Docker image (GHCR) and a desktop app preview for Windows, macOS and Linux (amd64 / arm64)
-- UI in 27 languages (English, Portuguese and Spanish reviewed by hand); v1.0 released; docs checked in CI with LanguageTool and Vale
-- AI-assisted workflow (Claude Code), with every change reviewed through pull requests
-- Built with Python 3.13, FastAPI, DuckDB, python-chess, Stockfish, uv
- 
-🔗 https://github.com/nielsencampos/chess-trainer
- 
-### Lotofacil Data Pipeline
- 
-End-to-end data pipeline for a Brazilian lottery, from a public API to a tested medallion model and a public statistics report — rebuilt from scratch in under two minutes.
- 
-- Raw JSON versioned in git as the source of truth → PostgreSQL (JSONB) → dbt bronze / silver / gold
-- Silver star schema with primary, unique and foreign keys enforced in PostgreSQL, and every table and column documented in the database via `persist_docs`
-- Deterministic surrogate keys, text normalization and 176 data tests catching dirty source data
-- Statistics report published on GitHub Pages (English and Portuguese): fairness tests, odds vs. observed winners, expected value and draw similarity
-- CI (GitHub Actions) building and testing the full model against a Postgres service container; validated locally with `act` and Dependabot CLI
-- Built with Python, dbt, PostgreSQL, Docker, uv
- 
-🔗 https://github.com/nielsencampos/lotofacil · 📊 [Statistics report](https://nielsencampos.github.io/lotofacil/)
- 
-### Dummy User Manager
- 
-Production-ready user management API showcasing clean layered architecture and conscious design trade-offs.
- 
-- Clean layered architecture: routes → services → repositories → DuckDB
-- OAuth2 password flow with short-lived JWT access tokens, refresh tokens and logout with revocation
-- Role-based access: admins manage every user, users manage only their own profile; automatic lockout after failed logins
-- 100+ tests plus a Playwright QA suite; docs in English and Portuguese, checked with LanguageTool in CI
-- Kubernetes-ready with CI/CD (GitHub Actions) publishing images to GHCR, pre-commit hooks (Ruff, Pyright)
-- Built with FastAPI, DuckDB, PyJWT, Python 3.13, Docker
- 
-🔗 https://github.com/nielsencampos/dummy-user-manager
- 
-## ⚙️ Tech Stack
-- Python • FastAPI • Pydantic
-- Snowflake • Databricks • dbt • Airflow
-- PostgreSQL • DuckDB • Spark • Kafka
-- AWS • Docker • Kubernetes • GitHub Actions
-- Claude Code • Snowflake Cortex Code
- 
-## 🧠 Focus
-- Data Platform Architecture & Leadership
-- Backend Systems & APIs
-- AI Agent Systems
-- Data Modeling & Data Quality
- 
+# Nielsen Mendes Campos
+
+**Data Platform Engineer · Product mindset, client-facing, documentation-first**
+
+Osasco, São Paulo, Brazil · Remote · [LinkedIn](https://www.linkedin.com/in/nielsenmendescampos/) · [GitHub](https://github.com/nielsencampos)
+
+**Download PDF:** [Short](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-short.en.pdf) · [Medium](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-medium.en.pdf) · [Extended](https://github.com/nielsencampos/nielsencampos/releases/latest/download/cv-extended.en.pdf)
+
+Read in: [Português (Brasil)](README.pt-BR.md) · [Español (Latinoamérica)](README.es-419.md)
+
+I turn client needs into documented, tested data products.
+
+Data Platform Engineer with 20+ years in technology and the last ten building data platforms, mostly in Python, on AWS, Snowflake and Databricks. Has led architecture and a team of 8–9 engineers; ships with AI coding agents, tests as the acceptance gate.
+
+## Experience
+
+### Senior Data Engineer · phData
+
+Feb 2025 – Nov 2026 · Remote (US clients)
+
+- Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in exactly 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.
+- Fixed long-standing production data issues at 3 clients by starting from the business need, then locking each fix in with Great Expectations and dbt tests.
+
+### Data Engineer · phData
+
+Jan 2024 – Jan 2025 · Remote (US clients)
+
+### Solutions Architect · Easy Big Data
+
+Dec 2022 – Jan 2024 · Remote, Brazil
+
+- Kept quotes within 5 seconds through bursts of millions of messages per minute in the peak trading window, with MSK autoscaling and a custom supervisor (Python and React, scheduled on EC2) that restarted any feed stalled for 5 minutes.
+
+### Data Platform Engineer and Technical Lead · Ânima Educação
+
+Dec 2021 – Nov 2022 · Brazil
+
+- Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.
+- Architected the platform on Airflow, Amazon S3, Databricks and Snowflake, integrating 80 data sources (mostly Oracle, some SQL Server) with quality checks between every layer.
+
+### Software Engineer · AgileThought
+
+Nov 2020 – Oct 2021 · Brazil
+
+Client: Santander
+
+- Built a Spark engine in Python on an on-premise Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
+
+### Big Data Engineer (freelance) · Independent
+
+Aug 2018 – Jan 2020 · Brazil
+
+### Data Intelligence Coordinator · Drumwave (RedDrummer)
+
+Jun 2017 – Apr 2018 · São Paulo, Brazil
+
+### Project Lead · Global Hitss (América Móvil)
+
+Mar 2015 – Jun 2017 · São Paulo, Brazil
+
+## Skills
+
+- **Languages:** Python, SQL
+- **Secondary Languages:** JavaScript (Node.js, React), Go
+- **Data:** Snowflake, dbt, Airflow, Databricks, Unity Catalog, Delta Live Tables, Spark, Kafka, Debezium, PostgreSQL, MySQL, Teradata
+- **Cloud Infra:** AWS, Azure, Microsoft Fabric, Azure DevOps, Docker, Kubernetes, Helm, Terraform, GitHub Actions
+- **Backend:** FastAPI, Pydantic, REST, OpenAPI, Streamlit
+- **AI:** MCP, AI agents, Claude Code
+- **Quality:** pytest, Great Expectations, Playwright, Ruff, Pyright
+
+## Education
+
+- Bachelor's Degree in Computer Science · Centro Universitário Augusto Motta
+
+## Certifications
+
+- SnowPro Advanced: Data Engineer · Snowflake · Dec 2024 (valid through Dec 2026)
+
+## Languages
+
+Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
+
+---
+
+<sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
+
+<sub>Version 20261217.221935.BRT</sub>

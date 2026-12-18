@@ -1,0 +1,14 @@
+Title: Senior Data Engineer
+Company: phData
+Location: Remote (US clients)
+Start: Feb 2025
+End: Nov 2026
+Skills: Python, Snowflake, Cortex Code, Claude, IBM Db2, dbt, Great Expectations, AWS, Microsoft Fabric, Azure DevOps
+
+Description:
+• Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in exactly 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.
+• Brought AI agents and skills (Claude, Snowflake Cortex Code) into day-to-day client delivery, from scaffolding new projects to maintaining dbt projects.
+• Fixed long-standing production data issues at 3 clients by starting from the business need, then locking each fix in with Great Expectations and dbt tests.
+• Mentored mid-level and associate engineers in 2025–2026, through code review and pairing.
+• Joined two 6-month Azure projects midway (Microsoft Fabric; Azure DevOps) to bring Spark and data governance practices, bridging client and analytics team.
+• Orchestrated Python ETL with Airflow on Amazon MWAA for a healthcare client, loading Amazon S3 into Snowflake.

@@ -1,0 +1,1019 @@
+{
+  "format": 3,
+  "version": "20261217.221935.BRT",
+  "lang": "es-419",
+  "size": "extended",
+  "tags": [],
+  "channel": "site",
+  "build_date": "2026-12-17",
+  "identity": {
+    "name": "Nielsen Mendes Campos",
+    "headline": "Data Platform Engineer · Mentalidad de producto, cerca del cliente, documentación primero",
+    "tagline": "Productos de datos construidos con el cliente, documentados para durar",
+    "pitch": "Convierto las necesidades del cliente en productos de datos documentados y probados.",
+    "work_mode": "Remoto",
+    "photo": "assets/photo.png",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/nielsenmendescampos/",
+      "github": "https://github.com/nielsencampos"
+    },
+    "location": "Osasco, São Paulo, Brazil · Remoto"
+  },
+  "summary": "Data Platform Engineer con más de 20 años en tecnología, incluida una década en telecom. En los últimos diez años diseñó y construyó plataformas de datos, sobre todo en Python, en AWS, Snowflake y Databricks: lideró un equipo de 8–9 ingenieros como tech lead, migró ~250 objetos de Db2 a Snowflake con agentes de IA en 4 meses (calificación 10/10) y resolvió problemas antiguos de datos en producción en 3 clientes partiendo de la necesidad del negocio. Lleva los agentes de IA al día a día de las entregas, con las pruebas como criterio de aceptación, y trata cada entrega como un producto, como muestran sus proyectos open source: probada, documentada y lista para que otra persona la opere.",
+  "experience": [
+    {
+      "id": "phdata-senior",
+      "company": "phData",
+      "title": "Ingeniero de Datos Sénior",
+      "client": null,
+      "location": "Remoto (clientes en EE. UU.)",
+      "start": "feb 2025",
+      "end": "nov 2026",
+      "dates": "feb 2025 – nov 2026",
+      "stack": [
+        "Python",
+        "Snowflake",
+        "Cortex Code",
+        "Claude",
+        "IBM Db2",
+        "dbt",
+        "Great Expectations",
+        "AWS",
+        "Microsoft Fabric",
+        "Azure DevOps"
+      ],
+      "bullets": [
+        {
+          "id": "db2-migration",
+          "text": "Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses exactos, para un cliente de EE. UU., en un equipo de 3, con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) hacia los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.",
+          "tags": [
+            "architect",
+            "analytics",
+            "fde"
+          ]
+        },
+        {
+          "id": "ai-agents",
+          "text": "Llevó agentes y skills de IA (Claude, Snowflake Cortex Code) al día a día de las entregas a clientes, desde crear proyectos nuevos hasta mantener proyectos dbt.",
+          "tags": [
+            "fde",
+            "backend"
+          ]
+        },
+        {
+          "id": "production-fixes",
+          "text": "Resolvió problemas antiguos de datos en producción en 3 clientes partiendo de la necesidad del negocio, y aseguró cada corrección con Great Expectations y pruebas dbt.",
+          "tags": [
+            "analytics",
+            "fde",
+            "architect"
+          ]
+        },
+        {
+          "id": "mentoring",
+          "text": "Fue mentor de ingenieros semisénior y associates en 2025–2026, con revisión de código y programación en pareja.",
+          "tags": [
+            "architect",
+            "fde"
+          ]
+        },
+        {
+          "id": "azure-projects",
+          "text": "Se sumó a mitad de camino a dos proyectos Azure de 6 meses (Microsoft Fabric; Azure DevOps) para aportar buenas prácticas de Spark y de gobierno de datos, haciendo de puente entre el cliente y el equipo de analytics.",
+          "tags": [
+            "fde",
+            "architect",
+            "analytics"
+          ]
+        },
+        {
+          "id": "mwaa",
+          "text": "Orquestó ETL en Python con Airflow en Amazon MWAA para un cliente del sector salud, cargando datos de Amazon S3 en Snowflake.",
+          "tags": [
+            "backend",
+            "analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phdata",
+      "company": "phData",
+      "title": "Ingeniero de Datos",
+      "client": null,
+      "location": "Remoto (clientes en EE. UU.)",
+      "start": "ene 2024",
+      "end": "ene 2025",
+      "dates": "ene 2024 – ene 2025",
+      "stack": [
+        "Python",
+        "AWS",
+        "Amazon S3",
+        "Airflow",
+        "Snowflake",
+        "dbt",
+        "SQL"
+      ],
+      "bullets": [
+        {
+          "id": "toolkit",
+          "text": "Implementó el phData Toolkit en 3 clientes: traducción de SQL a Snowflake, verificación de los datos entre origen y destino y verificación de la configuración de Snowflake.",
+          "tags": [
+            "backend",
+            "fde",
+            "analytics"
+          ]
+        },
+        {
+          "id": "ingestion",
+          "text": "Construyó pipelines de ingesta en Python en AWS hacia Snowflake, orquestados con Airflow, con modelos y pruebas dbt encima.",
+          "tags": [
+            "analytics",
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "easy-big-data",
+      "company": "Easy Big Data",
+      "title": "Arquitecto de Soluciones",
+      "client": null,
+      "location": "Remoto, Brasil",
+      "start": "dic 2022",
+      "end": "ene 2024",
+      "dates": "dic 2022 – ene 2024",
+      "stack": [
+        "Python",
+        "Kafka",
+        "Amazon MSK",
+        "Amazon S3",
+        "Amazon API Gateway",
+        "Databricks",
+        "Unity Catalog",
+        "Delta Live Tables",
+        "Debezium",
+        "AWS DMS",
+        "Teradata",
+        "React",
+        "SQL",
+        "REST"
+      ],
+      "bullets": [
+        {
+          "id": "b3-pipeline",
+          "text": "Diseñó y entregó en 4 meses un pipeline de datos de mercado de B3 en tiempo real: feed handlers en Python que publicaban en Kafka (Amazon MSK), consumidores que validaban y deduplicaban, y el último precio por ticker en Amazon S3.",
+          "tags": [
+            "architect",
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "b3-latency",
+          "text": "Mantuvo las cotizaciones en menos de 5 segundos en picos de millones de mensajes por minuto en la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "sem-parar",
+          "text": "Operó la plataforma Databricks de Sem Parar en AWS: gobierno con Unity Catalog, nuevas fuentes (API de ventas, datos geográficos, bases de datos) mediante CDC con Debezium, AWS DMS y Delta Live Tables, y apoyo a ciencia de datos en el ajuste de modelos.",
+          "tags": [
+            "architect",
+            "analytics",
+            "fde"
+          ]
+        },
+        {
+          "id": "energy-api",
+          "text": "Entregó en 3 meses una API de datos hecha toda en Python sobre Amazon API Gateway, que servía datos de consumo de energía eléctrica a un cliente público del sector energético.",
+          "tags": [
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "teradata",
+          "text": "Construyó pipelines de datos y controles de calidad de datos en Teradata para un cliente del sector financiero.",
+          "tags": [
+            "analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anima",
+      "company": "Ânima Educação",
+      "title": "Data Platform Engineer y Tech Lead",
+      "client": null,
+      "location": "Brasil",
+      "start": "dic 2021",
+      "end": "nov 2022",
+      "dates": "dic 2021 – nov 2022",
+      "stack": [
+        "Python",
+        "Airflow",
+        "AWS",
+        "Amazon S3",
+        "Databricks",
+        "Snowflake",
+        "Streamlit",
+        "REST"
+      ],
+      "bullets": [
+        {
+          "id": "tech-lead",
+          "text": "Lideró como tech lead un equipo de plataforma de datos de 8–9 ingenieros: dirección técnica, estándares de revisión de código y decisiones de arquitectura.",
+          "tags": [
+            "architect",
+            "fde",
+            "backend",
+            "analytics"
+          ]
+        },
+        {
+          "id": "platform",
+          "text": "Diseñó la plataforma con Airflow, Amazon S3, Databricks y Snowflake, integrando 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) con controles de calidad entre todas las capas.",
+          "tags": [
+            "architect",
+            "analytics"
+          ]
+        },
+        {
+          "id": "catalog",
+          "text": "Construyó un catálogo de datos en Streamlit con controles de calidad que alimentaban Snowflake y Databricks, y API REST que movían datos entre las empresas del grupo (Ânima, Vertex, Inspirali).",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agilethought",
+      "company": "AgileThought",
+      "title": "Ingeniero de Software",
+      "client": "Santander",
+      "location": "Brasil",
+      "start": "nov 2020",
+      "end": "oct 2021",
+      "dates": "nov 2020 – oct 2021",
+      "stack": [
+        "Python",
+        "Spark",
+        "Kafka",
+        "Cloudera",
+        "Control-M"
+      ],
+      "bullets": [
+        {
+          "id": "spark-engine",
+          "text": "Construyó en Python un motor Spark en un clúster Cloudera on-premise para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.",
+          "tags": [
+            "backend",
+            "analytics"
+          ]
+        },
+        {
+          "id": "kafka",
+          "text": "Ayudó al equipo a construir integraciones orientadas a eventos con Kafka y Python.",
+          "tags": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "company": "Independent",
+      "title": "Ingeniero de Big Data (freelance)",
+      "client": null,
+      "location": "Brasil",
+      "start": "ago 2018",
+      "end": "ene 2020",
+      "dates": "ago 2018 – ene 2020",
+      "stack": [
+        "Python",
+        "R",
+        "AWS",
+        "Amazon EMR",
+        "Amazon S3",
+        "Airflow",
+        "Teradata",
+        "SQL Server"
+      ],
+      "bullets": [
+        {
+          "id": "emr",
+          "text": "Redujo de hasta 15 días a 2 días un pipeline pesado en R de una empresa de viajes, en 3 meses, cambiando un servidor siempre encendido por un clúster de Amazon EMR que solo se levantaba cuando corría el job.",
+          "tags": [
+            "architect",
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "quality-validator",
+          "text": "Entregó un validador de calidad de datos en stored procedures de Teradata, con umbrales que señalaban las cargas fuera del rango esperado.",
+          "tags": [
+            "analytics",
+            "backend"
+          ]
+        },
+        {
+          "id": "etl",
+          "text": "Construyó pipelines de ETL en Python en AWS orquestados con Airflow, con validación y deduplicación en la ingesta.",
+          "tags": [
+            "backend",
+            "analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drumwave",
+      "company": "Drumwave (RedDrummer)",
+      "title": "Coordinador de Inteligencia de Datos",
+      "client": null,
+      "location": "São Paulo, Brasil",
+      "start": "jun 2017",
+      "end": "abr 2018",
+      "dates": "jun 2017 – abr 2018",
+      "stack": [
+        "AWS",
+        "Amazon EMR",
+        "Amazon S3",
+        "AWS Glue",
+        "Hive",
+        "Presto",
+        "Node.js",
+        "Oracle",
+        "SQL Server",
+        "MongoDB"
+      ],
+      "bullets": [
+        {
+          "id": "big-data-practice",
+          "text": "Creó la práctica de big data de la empresa en AWS y lideró su equipo de inteligencia de datos, de 3 personas.",
+          "tags": [
+            "architect",
+            "fde"
+          ]
+        },
+        {
+          "id": "presto-sampling",
+          "text": "Agregó a Presto, que solo muestreaba por porcentaje, el muestreo de tamaño exacto (hasta 10 mil filas), servido mediante una API en Node.js.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "performance-lab",
+          "text": "Dirigió el laboratorio de rendimiento que definió ORC con Snappy como estándar de almacenamiento, y luego entregó a un cliente de EE. UU. una tabla de 1 mil millones de filas en la que cualquier agregación o filtro respondía en menos de 10 segundos.",
+          "tags": [
+            "architect",
+            "analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-hitss",
+      "company": "Global Hitss (América Móvil)",
+      "title": "Líder de Proyectos",
+      "client": null,
+      "location": "São Paulo, Brasil",
+      "start": "mar 2015",
+      "end": "jun 2017",
+      "dates": "mar 2015 – jun 2017",
+      "stack": [
+        "AWS",
+        "Oracle",
+        "PL/SQL",
+        "SQL Server",
+        "PHP",
+        "Oracle WebLogic"
+      ],
+      "bullets": [
+        {
+          "id": "claro-crm",
+          "text": "Lideró las entregas del CRM de Claro para cuentas pyme y corporativas: hotfixes, planificación de migraciones y desarrollo hasta el release.",
+          "tags": [
+            "fde",
+            "architect"
+          ]
+        },
+        {
+          "id": "sanity-tests",
+          "text": "Ejecutó sanity tests y validaciones antes de cada release en un entorno similar a producción con hasta el 20% de los datos de producción, y configuró sus servidores Oracle WebLogic.",
+          "tags": [
+            "backend"
+          ]
+        },
+        {
+          "id": "plsql",
+          "text": "Escribió y revisó PL/SQL y hotfixes de producción para cuentas pyme y corporativas.",
+          "tags": [
+            "backend"
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "dummy-user-manager",
+      "name": "Dummy User Manager",
+      "url": "https://nielsencampos.github.io/dummy-user-manager/",
+      "version": "v4.0.0",
+      "start": "mar 2026",
+      "end": "actualidad",
+      "dates": "mar 2026 – actualidad",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Go",
+        "PostgreSQL",
+        "MySQL",
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Terraform",
+        "MCP"
+      ],
+      "bullets": [
+        {
+          "id": "parity",
+          "text": "Entregado como producto: una API de gestión de usuarios en Python o Go, sobre PostgreSQL o MySQL, local o externo, a elegir en la instalación; paridad comprobada por más de 1.400 solicitudes grabadas contra un único contrato OpenAPI.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "security",
+          "text": "Seguridad probada de punta a punta: verificación de contraseñas filtradas mediante k-anonymity, ninguna credencial filtrada en logs o respuestas, y network policies de Kubernetes probadas desde dentro del clúster.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "coverage",
+          "text": "Cobertura exigida en el CI de 97%+ (Python) y 95%+ (Go) sobre bases de datos reales, además de QA con Playwright.",
+          "tags": [
+            "backend"
+          ]
+        },
+        {
+          "id": "ai-agents",
+          "text": "Lideró agentes de IA de programación en sesiones con alcance definido, con las pruebas como criterio de aceptación; 14 ADR y un sitio de documentación en tres idiomas.",
+          "tags": [
+            "fde",
+            "architect"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lotofacil",
+      "name": "Lotofácil Data Pipeline",
+      "url": "https://nielsencampos.github.io/lotofacil/",
+      "version": "v2.1.1",
+      "start": "sep 2026",
+      "end": "actualidad",
+      "dates": "sep 2026 – actualidad",
+      "stack": [
+        "Python",
+        "dbt",
+        "PostgreSQL",
+        "MCP",
+        "Docker"
+      ],
+      "bullets": [
+        {
+          "id": "medallion",
+          "text": "Pipeline medallion (JSON en bruto, bronze, silver en star schema, gold) sobre 3.854 sorteos, reconstruible desde los archivos en bruto, con pruebas dbt en todas las capas y un reporte estadístico en tres idiomas generado offline.",
+          "tags": [
+            "analytics",
+            "architect"
+          ]
+        },
+        {
+          "id": "mcp",
+          "text": "Servidor MCP de solo lectura para asistentes de IA, mediante un rol dedicado en la base de datos, distribuido en Docker.",
+          "tags": [
+            "fde",
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chess-trainer",
+      "name": "Chess Trainer",
+      "url": "https://nielsencampos.github.io/chess-trainer/",
+      "version": "v1.0.2",
+      "start": "nov 2026",
+      "end": "actualidad",
+      "dates": "nov 2026 – actualidad",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "DuckDB",
+        "Docker",
+        "PyInstaller"
+      ],
+      "bullets": [
+        {
+          "id": "product",
+          "text": "Entrenador de aperturas de ajedrez local-first: 3.865 líneas de teoría, paso a Stockfish, imagen Docker y app de escritorio para Windows, macOS y Linux (amd64 y arm64).",
+          "tags": [
+            "backend"
+          ]
+        },
+        {
+          "id": "ai-agents",
+          "text": "Del primer commit a la v1.0.0 en cinco semanas y 314 commits (del 7 de nov. al 12 de dic. de 2026), liderando agentes de IA de programación con pruebas y revisión de pull requests como criterio de aceptación.",
+          "tags": [
+            "fde",
+            "backend"
+          ]
+        },
+        {
+          "id": "languages",
+          "text": "Interfaz en 27 idiomas (3 revisados a mano), con la documentación generada a partir de los textos de la app y verificada en el CI.",
+          "tags": [
+            "backend"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "unisuam-bsc",
+      "degree": "Licenciatura en Ciencias de la Computación",
+      "degree_short": "Lic. en Ciencias de la Computación",
+      "school": "Centro Universitário Augusto Motta",
+      "school_short": "UNISUAM",
+      "school_url": "https://www.unisuam.edu.br/",
+      "campus": "Bonsucesso",
+      "location": "Río de Janeiro, Brasil"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "snowpro-advanced-de",
+      "name": "SnowPro Advanced: Data Engineer",
+      "issuer": "Snowflake",
+      "issued": "dic 2024",
+      "valid_through": "dic 2026",
+      "expired": false
+    }
+  ],
+  "languages": [
+    {
+      "name": "Portugués",
+      "level": "Nativo"
+    },
+    {
+      "name": "Inglés",
+      "level": "C1"
+    },
+    {
+      "name": "Español",
+      "level": "Básico"
+    },
+    {
+      "name": "Japonés",
+      "level": "Elemental"
+    }
+  ],
+  "skills": {
+    "languages": [
+      {
+        "name": "Python"
+      },
+      {
+        "name": "SQL"
+      }
+    ],
+    "secondary_languages": [
+      {
+        "name": "JavaScript (Node.js, React)"
+      },
+      {
+        "name": "Go"
+      }
+    ],
+    "data": [
+      {
+        "name": "Snowflake"
+      },
+      {
+        "name": "dbt"
+      },
+      {
+        "name": "Airflow"
+      },
+      {
+        "name": "Databricks"
+      },
+      {
+        "name": "Unity Catalog"
+      },
+      {
+        "name": "Delta Live Tables"
+      },
+      {
+        "name": "Spark"
+      },
+      {
+        "name": "Kafka"
+      },
+      {
+        "name": "Debezium"
+      },
+      {
+        "name": "PostgreSQL"
+      },
+      {
+        "name": "MySQL"
+      },
+      {
+        "name": "Teradata"
+      }
+    ],
+    "cloud_infra": [
+      {
+        "name": "AWS"
+      },
+      {
+        "name": "Azure"
+      },
+      {
+        "name": "Microsoft Fabric"
+      },
+      {
+        "name": "Azure DevOps"
+      },
+      {
+        "name": "Docker"
+      },
+      {
+        "name": "Kubernetes"
+      },
+      {
+        "name": "Helm"
+      },
+      {
+        "name": "Terraform"
+      },
+      {
+        "name": "GitHub Actions"
+      }
+    ],
+    "backend": [
+      {
+        "name": "FastAPI"
+      },
+      {
+        "name": "Pydantic"
+      },
+      {
+        "name": "REST"
+      },
+      {
+        "name": "OpenAPI"
+      },
+      {
+        "name": "Streamlit"
+      }
+    ],
+    "ai": [
+      {
+        "name": "MCP"
+      },
+      {
+        "name": "AI agents"
+      },
+      {
+        "name": "Claude Code"
+      }
+    ],
+    "quality": [
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "Great Expectations"
+      },
+      {
+        "name": "Playwright"
+      },
+      {
+        "name": "Ruff"
+      },
+      {
+        "name": "Pyright"
+      }
+    ]
+  },
+  "content": [
+    {
+      "id": "tu-tens-dados-em-casa",
+      "name": "Tu tens dados em casa?",
+      "role": "Cocreador",
+      "description": "Canal en portugués sobre datos, contado con humor. Grabado en StreamYard; los episodios se editan con Claude Code (la mascota del canal, Cláudio Coda) usando Python y sus bibliotecas.",
+      "stack": [
+        "StreamYard",
+        "Claude Code",
+        "Python"
+      ],
+      "links": {
+        "youtube": "https://www.youtube.com/@tutensdadosemcasa",
+        "instagram": "https://www.instagram.com/tutensdadosemcasa/"
+      }
+    }
+  ],
+  "interests": [
+    {
+      "id": "astronomy",
+      "name": "Astronomía"
+    },
+    {
+      "id": "chess",
+      "name": "Ajedrez"
+    },
+    {
+      "id": "power-metal",
+      "name": "Power metal: cantante y tecladista; tecladista de Visions, banda tributo a Stratovarius en São Paulo, incluido un show para más de 500 personas en el Manifesto Bar; compone como Philosoverse"
+    }
+  ],
+  "topics": {
+    "data_platform": [
+      {
+        "topic": "Data Platform Engineering",
+        "slug": "data-platform-engineering",
+        "tier": null
+      },
+      {
+        "topic": "Data Architecture",
+        "slug": "data-architecture",
+        "tier": null
+      },
+      {
+        "topic": "Data Engineering",
+        "slug": "data-engineering",
+        "tier": null
+      },
+      {
+        "topic": "Medallion Architecture",
+        "slug": "medallion-architecture",
+        "tier": null
+      },
+      {
+        "topic": "Data Quality",
+        "slug": "data-quality",
+        "tier": null
+      },
+      {
+        "topic": "Data Governance",
+        "slug": "data-governance",
+        "tier": null
+      },
+      {
+        "topic": "Data Modeling",
+        "slug": "data-modeling",
+        "tier": null
+      },
+      {
+        "topic": "Change Data Capture",
+        "slug": "change-data-capture",
+        "tier": null
+      },
+      {
+        "topic": "Data Migration",
+        "slug": "data-migration",
+        "tier": null
+      }
+    ],
+    "python_backend": [
+      {
+        "topic": "Python",
+        "slug": "python",
+        "tier": null
+      },
+      {
+        "topic": "FastAPI",
+        "slug": "fastapi",
+        "tier": null
+      },
+      {
+        "topic": "Pydantic",
+        "slug": "pydantic",
+        "tier": null
+      },
+      {
+        "topic": "REST",
+        "slug": "rest",
+        "tier": null
+      },
+      {
+        "topic": "OpenAPI",
+        "slug": "openapi",
+        "tier": null
+      },
+      {
+        "topic": "pytest",
+        "slug": "pytest",
+        "tier": null
+      },
+      {
+        "topic": "Streamlit",
+        "slug": "streamlit",
+        "tier": null
+      },
+      {
+        "topic": "Go",
+        "slug": "go",
+        "tier": null
+      }
+    ],
+    "data_stack": [
+      {
+        "topic": "Snowflake",
+        "slug": "snowflake",
+        "tier": null
+      },
+      {
+        "topic": "dbt",
+        "slug": "dbt",
+        "tier": null
+      },
+      {
+        "topic": "Airflow",
+        "slug": "airflow",
+        "tier": null
+      },
+      {
+        "topic": "Databricks",
+        "slug": "databricks",
+        "tier": null
+      },
+      {
+        "topic": "Unity Catalog",
+        "slug": "unity-catalog",
+        "tier": null
+      },
+      {
+        "topic": "Delta Live Tables",
+        "slug": "delta-live-tables",
+        "tier": null
+      },
+      {
+        "topic": "Spark",
+        "slug": "spark",
+        "tier": null
+      },
+      {
+        "topic": "Kafka",
+        "slug": "kafka",
+        "tier": null
+      },
+      {
+        "topic": "PostgreSQL",
+        "slug": "postgresql",
+        "tier": null
+      },
+      {
+        "topic": "MySQL",
+        "slug": "mysql",
+        "tier": null
+      },
+      {
+        "topic": "Teradata",
+        "slug": "teradata",
+        "tier": null
+      }
+    ],
+    "cloud_delivery": [
+      {
+        "topic": "AWS",
+        "slug": "aws",
+        "tier": null
+      },
+      {
+        "topic": "Azure",
+        "slug": "azure",
+        "tier": null
+      },
+      {
+        "topic": "Microsoft Fabric",
+        "slug": "microsoft-fabric",
+        "tier": null
+      },
+      {
+        "topic": "Docker",
+        "slug": "docker",
+        "tier": null
+      },
+      {
+        "topic": "Kubernetes",
+        "slug": "kubernetes",
+        "tier": null
+      },
+      {
+        "topic": "Helm",
+        "slug": "helm",
+        "tier": null
+      },
+      {
+        "topic": "Terraform",
+        "slug": "terraform",
+        "tier": null
+      },
+      {
+        "topic": "CI/CD",
+        "slug": "ci-cd",
+        "tier": null
+      },
+      {
+        "topic": "GitHub Actions",
+        "slug": "github-actions",
+        "tier": null
+      }
+    ],
+    "ai": [
+      {
+        "topic": "AI Agents",
+        "slug": "ai-agents",
+        "tier": null
+      },
+      {
+        "topic": "MCP",
+        "slug": "mcp",
+        "tier": null
+      },
+      {
+        "topic": "Claude Code",
+        "slug": "claude-code",
+        "tier": null
+      },
+      {
+        "topic": "Snowflake Cortex Code",
+        "slug": "snowflake-cortex-code",
+        "tier": null
+      },
+      {
+        "topic": "LLM Integration",
+        "slug": "llm-integration",
+        "tier": null
+      }
+    ],
+    "product_and_client": [
+      {
+        "topic": "Product Thinking",
+        "slug": "product-thinking",
+        "tier": "primary"
+      },
+      {
+        "topic": "Client-Facing Delivery",
+        "slug": "client-facing-delivery",
+        "tier": "primary"
+      },
+      {
+        "topic": "Technical Documentation",
+        "slug": "technical-documentation",
+        "tier": "primary"
+      }
+    ],
+    "leadership": [
+      {
+        "topic": "Technical Leadership",
+        "slug": "technical-leadership",
+        "tier": null
+      },
+      {
+        "topic": "Mentoring",
+        "slug": "mentoring",
+        "tier": null
+      },
+      {
+        "topic": "Solution Architecture",
+        "slug": "solution-architecture",
+        "tier": null
+      },
+      {
+        "topic": "Forward Deployed Engineering",
+        "slug": "forward-deployed-engineering",
+        "tier": null
+      }
+    ]
+  },
+  "linkedin_about": "Lo que más importa son las personas: entender lo que realmente necesitan y entregar con excelencia, sin perder el objetivo. Y si la sala se ríe, el trabajo suele ir bien.\n\nMás de 20 años en tecnología, los últimos diez diseñando y liderando plataformas de datos en AWS, Snowflake y Databricks, sobre todo en Python. Aprendo el stack que el problema necesite. Me ocupo del ciclo completo: el problema del negocio, la arquitectura, las pruebas que lo demuestran y la documentación para que otro lo opere.\n\nCómo trabajo\nLas pruebas son el criterio de aceptación. Cada decisión queda escrita. Hoy lidero agentes de IA como lideraba ingenieros: alcance definido, estándares claros y cada cambio revisado.\n\nAlgunos resultados\n• Lideré la migración de ~250 objetos de Db2 a Snowflake con agentes de IA, para un cliente de EE. UU.: calificación 10/10.\n• Tech lead de un equipo de plataforma de datos de 8–9 ingenieros, integrando 80 fuentes.\n• Cotizaciones de B3 en tiempo real con Kafka/MSK: menos de 5 segundos en picos de millones de mensajes por minuto.\n• Una tabla de 1 mil millones de filas en Presto con cualquier agregación o filtro en menos de 10 segundos.\n\nOpen source, construido como producto\n• Dummy User Manager: la misma API en Python o Go, sobre PostgreSQL o MySQL, con paridad probada por más de 1.400 solicitudes grabadas.\n• Lotofácil: pipeline medallion en dbt, reporte estadístico en tres idiomas y servidor MCP de solo lectura.\n• Chess Trainer: del primer commit a la v1.0 en cinco semanas, en 27 idiomas.\n\nFuera del trabajo: astronomía, ajedrez y power metal, donde canto, toco teclados y compongo como Philosoverse. Y soy cocreador de \"Tu tens dados em casa?\", un canal sobre datos con humor."
+}

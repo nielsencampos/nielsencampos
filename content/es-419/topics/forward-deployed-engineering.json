@@ -1,0 +1,12 @@
+{
+  "topic": "Forward Deployed Engineering",
+  "slug": "forward-deployed-engineering",
+  "logo": "logos/rocket.svg",
+  "links": [
+    {
+      "title": "Qué son los Forward Deployed Engineers, The Pragmatic Engineer (en inglés)",
+      "url": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers"
+    }
+  ],
+  "body": "La forward deployed engineering es un modelo de trabajo en el que ingenieros de software se integran directamente con los clientes para construir soluciones sobre la plataforma del proveedor, alternando entre el trabajo junto al cliente y los equipos de producto del proveedor. El rol surgió en Palantir a comienzos de la década de 2010 y desde entonces lo adoptaron ampliamente empresas de IA, entre ellas OpenAI, que asignan ingenieros para ayudar a grandes empresas a convertir modelos y frameworks de agentes en sistemas que funcionan en producción.\n\nUn forward deployed engineer combina varias competencias: escribir código de producción sobre datos y sistemas reales y desordenados del cliente, definir el alcance de los problemas con las áreas de negocio, integrar la solución con la infraestructura existente y llevar las necesidades recurrentes de vuelta al producto, para que las soluciones puntuales se conviertan en funcionalidades de la plataforma. El trabajo se adapta a ingenieros cómodos con la ambigüedad, los viajes, el prototipado rápido y la responsabilidad directa por los resultados del cliente. La principal tensión está entre personalización y escala: adaptar mucho la solución asegura implementaciones individuales, pero, sin un retorno disciplinado al producto principal, el proveedor acumula código a medida que se parece más a consultoría que a software."
+}

@@ -1,0 +1,10 @@
+Name: Chess Trainer
+Start: nov 2026
+End: atual
+URL: https://nielsencampos.github.io/chess-trainer/
+Skills: Python, FastAPI, DuckDB, Docker, PyInstaller
+
+Description:
+• Treinador de aberturas de xadrez local-first: 3.865 linhas de teoria, passagem para o Stockfish, imagem Docker e app desktop para Windows, macOS e Linux (amd64 e arm64).
+• Do primeiro commit à v1.0.0 em cinco semanas e 314 commits (7 de nov. a 12 de dez. de 2026), liderando agentes de IA de programação com testes e revisão de pull requests como critério de aceite.
+• Interface em 27 línguas (3 revisadas à mão), com a documentação gerada a partir dos textos do app e checada no CI.

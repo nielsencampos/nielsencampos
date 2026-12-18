@@ -1,0 +1,11 @@
+Title: Líder de Proyectos
+Company: Global Hitss (América Móvil)
+Location: São Paulo, Brasil
+Start: mar 2015
+End: jun 2017
+Skills: AWS, Oracle, PL/SQL, SQL Server, PHP, Oracle WebLogic
+
+Description:
+• Lideró las entregas del CRM de Claro para cuentas pyme y corporativas: hotfixes, planificación de migraciones y desarrollo hasta el release.
+• Ejecutó sanity tests y validaciones antes de cada release en un entorno similar a producción con hasta el 20% de los datos de producción, y configuró sus servidores Oracle WebLogic.
+• Escribió y revisó PL/SQL y hotfixes de producción para cuentas pyme y corporativas.

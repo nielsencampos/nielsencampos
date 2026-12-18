@@ -1,0 +1,10 @@
+Title: Data Engineer
+Company: phData
+Location: Remote (US clients)
+Start: Jan 2024
+End: Jan 2025
+Skills: Python, AWS, Amazon S3, Airflow, Snowflake, dbt, SQL
+
+Description:
+• Rolled out the phData Toolkit at 3 clients: SQL translation to Snowflake, source-to-target data checks, Snowflake config checks.
+• Built Python ingestion pipelines on AWS into Snowflake, orchestrated with Airflow, with dbt models and tests on top.

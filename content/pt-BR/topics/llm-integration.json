@@ -1,0 +1,12 @@
+{
+  "topic": "LLM Integration",
+  "slug": "llm-integration",
+  "logo": "logos/plug.svg",
+  "links": [
+    {
+      "title": "Large language model (Wikipédia, em inglês)",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    }
+  ],
+  "body": "Integração com LLMs é a engenharia de chamar modelos de linguagem de grande porte a partir de aplicações para tarefas como extração, classificação, sumarização, geração de texto e resposta a perguntas. Os modelos costumam ser acessados pela API HTTP ou pelo SDK de um provedor, ou hospedados internamente atrás de um endpoint compatível, com uma requisição formada por instruções de sistema, mensagens da conversa e parâmetros como o modelo e o limite de tokens de saída. Saídas estruturadas restringem as respostas a um JSON schema para que o código seguinte consiga interpretá-las com segurança, e o uso de ferramentas permite que o modelo solicite chamadas de funções que a aplicação executa e devolve.\n\nA geração aumentada por recuperação (RAG) fundamenta as respostas nos dados da própria organização, recuperando documentos relevantes, muitas vezes com embeddings e um índice de busca vetorial ou híbrida, e colocando-os no prompt. Sistemas em produção precisam de conjuntos de avaliação e avaliadores automáticos para detectar regressões quando prompts ou modelos mudam, além de logs, novas tentativas, timeouts e fallbacks. Custo e latência dependem dos tokens processados; por isso, cache de prompts, processamento em lote, streaming e modelos menores para etapas simples fazem diferença. Segurança é prioridade: prompt injection em conteúdo recuperado ou enviado pelo usuário pode subverter as instruções, então as saídas são validadas e as permissões e o acesso a ferramentas do modelo são mantidos no mínimo."
+}

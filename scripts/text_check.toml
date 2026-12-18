@@ -1,0 +1,236 @@
+# What scripts/check_text.py allows in the docs and in the public resume (content/). Add here only
+# what LanguageTool gets wrong, never a real error. Each table has an `all` list for every language,
+# then one per language, named as in the docs' file names (es-419 is checked as LanguageTool's
+# plain `es`).
+
+[allow]
+# Never misspellings: the project, its tools, file names and technical terms that stay in
+# English in every language.
+all = [
+    # The maintainer's GitHub account, named as the contact in the code of conduct.
+    "nielsencampos",
+    # Tools and libraries.
+    "uv", "pytest", "dbt", "WeasyPrint", "Pango", "HarfBuzz", "fontconfig", "autoescape", "tzdata",
+    "zoneinfo", "semver", "Semver", "OFL", "SemiBold", "Snowflake", "Spark", "LanguageTool",
+    "Pydantic", "pyright", "codespell", "argparse", "dataclasses", "npm", "grep", "favicon",
+    # The words of the project: the timezone data, the window of experience and git's ignore.
+    "metazone", "lookback", "gitignored", "READMEs", "PDFs", "tagline", "pitch", "headline",
+    "schema", "medallion",
+    # A resume's bullet points and the Claude Code skills, as developers say them in every language.
+    "bullet", "bullets", "skill", "skills",
+    # "Claude Code", the AI assistant the skills in .claude/skills/ run in.
+    "Claude", "Code",
+    # File names in prose and the language links at the top of every doc.
+    "README", "CONTRIBUTING", "SECURITY", "English", "Português", "Brasil", "Español",
+    "Latinoamérica",
+    # Git and GitHub, as Brazilian and Latin American developers write them.
+    "commit", "commits", "branch", "merge", "push", "fork", "issue", "issues", "release",
+    "requests", "pull", "PR", "PRs", "build", "job", "Git", "hook", "hooks",
+    # Product names and technical terms of the explanations in topics/, as data and backend
+    # engineers write them in every language.
+    "actions", "ADLS", "Agentic", "Airflow", "AKS", "AMPs", "ANALYZE", "Anthropic", "apply",
+    "ASGI", "assert", "asset", "autovacuum", "backend", "backends", "backfills", "Bicep",
+    "binlog", "BRIN", "BTEQ", "buckets", "Catalog", "Catalyst", "channels", "chart", "charts",
+    "checksums", "CLIs", "clustering", "Compose", "Connect", "consumers", "Container",
+    "controllers", "CPython", "CronJobs", "DAG", "Dagster", "Databricks", "DataFrames",
+    "Dataproc", "DB", "Debezium", "Declarative", "deduplicados", "Deployments", "Diátaxis",
+    "DynamoDB", "egress", "EKS", "elicitation", "embeddings", "EMR", "enterprise",
+    "environments", "ephemeral", "ETL", "evaluation", "executors", "expectations", "EXPLAIN",
+    "Fabric", "fallbacks", "FastAPI", "features", "Fivetran", "GiST", "GitOps", "Glue",
+    "goroutines", "grants", "guardrails", "handler", "handlers", "hash", "Helm", "Hive",
+    "hyperscalers", "Icons", "Ingress", "ingress", "Initiative", "InnoDB", "interpreter", "ISC",
+    "Jinja", "joins", "JSONB", "Kimball", "Kinesis", "KRaft", "Labs", "Lakeflow", "lakehouse",
+    "lakehouses", "lakes", "LAMP", "lax", "lazy", "limits", "linters", "lock", "Lucide",
+    "markers", "mesh", "metastore", "mirroring", "MLflow", "MLlib", "mock", "mocks", "mypy",
+    "OCI", "OneLake", "OpenAPI", "OpenID", "OpenTofu", "operators", "overhead", "parsing",
+    "pgvector", "platform", "plugins", "pods", "Polars", "producers", "providers", "PySpark",
+    "Raft", "RAG", "RBAC", "Redshift", "Resource", "resources", "REST", "RESTful", "rollback",
+    "root", "runbooks", "runner", "runtime", "sandboxes", "satellites", "secrets", "SELECT",
+    "serverless", "Services", "settings", "sharding", "shell", "shortcuts", "shuffles",
+    "silver", "skew", "snapshots", "Snowpark", "Snowpipe", "Snowsight", "Specification",
+    "sponsorship", "stack", "stacks", "staging", "Starlette", "StatefulSets", "stdio", "steps",
+    "steward", "Streamable", "Streamlit", "strict", "stubs", "Swagger", "table", "tenant",
+    "Teradata", "Terraform", "timeouts", "tools", "unittest", "Uvicorn", "VARIANT", "Vault",
+    "venv", "Vitess", "Warehouse", "warehouse", "warehouses", "workers", "workspace",
+    "workspaces", "Workspaces", "YARN", "ZooKeeper",
+    # The owner's resume (content/): companies, products, projects, the band and its jargon.
+    "phData", "Ânima", "Inspirali", "Vertex", "Claro", "Fortra", "Sequel", "ViewPoint", "WebLogic",
+    "Playwright", "StreamYard", "Lotofácil", "Chess", "Trainer", "Toolkit", "Philosoverse",
+    "Cláudio", "MWAA", "MSK", "DMS", "DevOps", "Gateway", "ORC", "Snappy", "QA", "amd64", "arm64",
+    "analytics", "associates", "autoscaling", "hotfixes", "ticker", "telecom", "sanity", "stored",
+    "procedures", "premise", "power", "anonymity", "rebuildable", "ADRs",
+]
+en-US = [
+    # Portuguese names in the English resume: the channel "Tu tens dados em casa?", Sem Parar.
+    "tens", "em", "casa", "Sem", "Parar",
+    # Technical terms of the explanations in topics/.
+    "agentic", "cacheable", "multiversion", "subprocesses", "templating",
+]
+pt-BR = [
+    # The Portuguese resume: words of the trade and "3ª semana".
+    "reconstruível", "deduplicavam", "ª",
+    # "Mentorou", past tense of "mentorar", in the example's translation.
+    "Mentorou",
+    # Brazilian dev jargon built on an English verb.
+    "commitados", "commitado", "commitada", "commitou",
+    # Git and GitHub, as Brazilian developers write them.
+    "git", "Commit", "Commits", "main", "repo", "releases", "remote", "remotes", "Actions",
+    "action", "secret", "runners", "deploy", "skill", "Pages",
+    # GitHub's settings pages, named as its interface names them.
+    "Settings", "Source", "Environments", "permissions", "About",
+    # Dev jargon kept in English: a resume's bullets, its ids, release assets, a timestamp, parsers,
+    # locales and a Python wheel.
+    "bullet", "bullets", "ids", "assets", "Assets", "timestamp", "parsers", "locales", "wheel",
+    # Tools, formats and standards named in the docs and the ADRs.
+    "ADR", "Pydantic", "pyright", "ruff", "format", "codespell", "Starlight", "YAML", "Schema",
+    "Rust", "RFC", "IANA", "CLDR", "BRT",
+    # Font weights of Inter, as its files name them.
+    "Medium", "Italic",
+    # Technical terms of the explanations in topics/: English terms Brazilian engineers keep
+    # ("at-least-once", "shared-nothing", "write-ahead log", "B-tree") and dev jargon.
+    "ACID", "ACLs", "agêntica", "analytics", "antipadrão", "architected", "Architecture",
+    "architecture", "arrays", "at", "autogerenciados", "batch", "Blob", "CDK", "change",
+    "Client", "clusterizado", "code", "community", "Context", "Cortex", "DAGs", "dataset",
+    "datasets", "Decision", "decorators", "DLT", "Drift", "engine", "engines", "event",
+    "exactly", "Expectations", "external", "Factory", "first", "fixture", "fixtures", "Fusion",
+    "GDPR", "generics", "GET", "Great", "HCL", "hints", "Hub", "hubs", "IDEs", "Language",
+    "learning", "least", "lint", "LLMs", "locations", "locking", "machine", "MCP", "mentorado",
+    "Model", "MPL", "MPP", "MSK", "MVCC", "namespace", "not", "nothing", "null", "offs", "once",
+    "plan", "premises", "Protocol", "pushes", "PUT", "RDS", "registries", "registry", "rollout",
+    "RPC", "scheduler", "schemas", "SDK", "SDKs", "serialização", "session", "SHA", "shared",
+    "Simple", "Skills", "stage", "state", "storage", "Storage", "string", "subtarefas",
+    "Tables", "tool", "trackers", "tree", "type", "Type", "URIs", "write",
+]
+es-419 = [
+    # The Spanish resume: Portuguese names (the channel, Sem Parar) and words of the trade.
+    "tens", "em", "casa", "Sem", "Parar", "cocreador", "deduplicaban", "deduplicación",
+    "reconstruible", "semisénior",
+    # Git and GitHub, as Latin American developers write them.
+    "git", "tag", "tags", "releases", "builds", "Commits", "main", "Actions", "action", "deploy",
+    "runners", "skill",
+    # GitHub's settings pages, named as its interface names them.
+    "Settings", "Source", "Environments", "Workflow", "permissions", "repository", "contents",
+    "About",
+    # Tools, formats and standards named in the docs and the ADRs.
+    "ADR", "Jinja2", "Pydantic", "pyright", "codespell", "Node", "Starlight", "YAML", "Schema",
+    "Paged", "wheel", "IANA", "UTC", "ICU", "BRT",
+    # Font weights of Inter, as its files name them.
+    "Medium", "Italic", "Bold",
+    # Technical terms of the explanations in topics/: English terms Latin American engineers keep
+    # and dev jargon.
+    "ACL", "agéntica", "AMP", "antipatrón", "Argo", "ARM", "assets", "Athena", "auditabilidad",
+    "binary", "brokers", "bronze", "cacheables", "checkpoints", "Cloud", "Cluster", "clusters",
+    "Core", "Database", "DELETE", "ELT", "endpoint", "endpoints", "Fielding", "framework",
+    "frameworks", "gateways", "Gen2", "geoespaciales", "gold", "IAM", "IDE", "injection",
+    "jobs", "Jobs", "linting", "log", "logs", "Mentoring", "mentorizada", "multiversión",
+    "offsets", "particionado", "particionamiento", "PATCH", "proxies", "reejecutables", "ref",
+    "Server", "skills", "stream", "streams", "Streams", "Structured", "tables", "timestamp",
+    "tipado", "tokens", "v2", "view", "workflow", "workflows",
+]
+
+[ignore]
+# Single findings LanguageTool gets wrong: the flagged text and, optionally, its rule.
+en-US = [
+    # The compound as the schema writes it (birth_date): two words, as in "date of birth".
+    { text = "birth date", rule = "EN_COMPOUNDS_BIRTH_DATE" },
+    # "a `mailto:` link", "an `expired` mark": the code reads as a word LanguageTool cannot see.
+    { text = "a", rule = "EN_A_VS_AN" },
+    # The Typst characters to escape include a backtick and a bracket, in code.
+    { text = "(", rule = "EN_UNPAIRED_BRACKETS" },
+    # "the deploy job", "the deploy step": the name of the job in pages.yml.
+    { text = "deploy", rule = "PREPOSITION_VERB" },
+]
+pt-BR = [
+    # The language link at the top of every doc names the language as a proper noun.
+    { text = "Português", rule = "GENTILICOS_LINGUAS" },
+    # "o build" is masculine in the jargon.
+    { text = "o build", rule = "ERRO_DE_CONCORDNCIA_DO_GÉNERO_MASCULINO_O" },
+    { text = "do build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "no build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    # "template": what this repository is, the word Brazilian developers use for it.
+    { text = "template", rule = "PT_BARBARISMS_REPLACE_TEMPLATE" },
+    { text = "um build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "num build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "dos builds", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "Dois builds", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "dois builds", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    # The line every profile README ends with, quoted in ADR 0006: "Este currículo", not a
+    # cardinal point.
+    { text = "Este", rule = "AO90_CARDINAL_POINTS_CASING" },
+    # "data warehouse", "data lake", "data mesh": masculine in Brazilian jargon, as "o build".
+    { text = "um data", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "do data", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "ao data", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    { text = "dos data", rule = "GENERAL_GENDER_NUMBER_AGREEMENT_ERRORS" },
+    { text = "pelos data", rule = "GENERAL_GENDER_NUMBER_AGREEMENT_ERRORS" },
+    { text = "o data", rule = "ERRO_DE_CONCORDNCIA_DO_GÉNERO_MASCULINO_O" },
+    { text = "seu build", rule = "GENERAL_GENDER_AGREEMENT_ERRORS" },
+    # Names in the explanations of topics/: SQL Server, Azure Resource Manager, a GIN index, a staff
+    # engineer, an HTTP status code, the OpenAPI version, the license CC0.
+    { text = "Server", rule = "PT_BARBARISMS_REPLACE_SERVER" },
+    { text = "Manager", rule = "PT_BARBARISMS_REPLACE_MANAGER" },
+    { text = "GIN", rule = "PT_BARBARISMS_REPLACE_GIN" },
+    { text = "staff", rule = "PT_BARBARISMS_REPLACE_STAFF" },
+    { text = "status", rule = "PT_BARBARISMS_REPLACE_STATUS" },
+    { text = "3.2", rule = "DECIMAL_COMMA" },
+    { text = "CC0", rule = "CHEMICAL_FORMULAS_TYPOGRAPHY" },
+    # IBM Db2, a product name, not a chemical formula; a version and "3ª", as written.
+    { text = "Db2", rule = "CHEMICAL_FORMULAS_TYPOGRAPHY" },
+    { text = "v1.0" },
+    # Correct as written: "a maior parte do código" (uncountable), "antes ou depois de",
+    # "aplicações web", "e business intelligence" (the conjunction), "uma cópia" in ADR 0007.
+    { text = "a maior parte", rule = "PT_WORDINESS_REPLACE_A_MAIOR_PARTE" },
+    { text = "depois de", rule = "DEPOIS_DE_APÓS" },
+    { text = "aplicações web", rule = "GENERAL_NUMBER_AGREEMENT_ERRORS" },
+    { text = "e", rule = "CONFUSÃO_E_É" },
+    { text = "versus", rule = "PT_BARBARISMS_REPLACE_VERSUS" },
+]
+es-419 = [
+    # The channel's name ends in a Portuguese "?", which has no opening "¿".
+    { text = "Y", rule = "ES_QUESTION_MARK" },
+    # A version, the "k" of k-anonymity and "3.ª" (tercera), as written.
+    { text = "v1.0" },
+    { text = "k" },
+    { text = "ª" },
+    # "data warehouse", "data lake": masculine in Latin American jargon.
+    { text = "un data", rule = "AGREEMENT_DET_NOUN" },
+    { text = "los data", rule = "AGREEMENT_DET_NOUN" },
+    { text = "del data", rule = "AGREEMENT_DET_NOUN" },
+    { text = "al", rule = "CONFUSION_AL_LA" },
+    { text = "el", rule = "EL_TILDE" },
+    { text = "grandes", rule = "AGREEMENT_POSTPONED_ADJ" },
+    # Correct as written: "la Open Container Initiative" (una iniciativa), "completa" and "valida"
+    # (verbs), "equipo de plataforma" and "el flujo de plan y apply" (Terraform's commands).
+    { text = "la Open", rule = "AGREEMENT_DET_NOUN" },
+    { text = "completa", rule = "AGREEMENT_POSTPONED_ADJ" },
+    { text = "valida", rule = "DIACRITICS_OTHERS" },
+    { text = "plataforma", rule = "NOUN_PLURAL2" },
+    { text = "plan", rule = "NOUN_PLURAL2" },
+]
+
+[disabled]
+# Rules that do not fit this project's docs.
+all = []
+en-US = [
+    # List items and table cells start in lowercase after a bold or code label ("**git**: the
+    # working tree is clean").
+    "UPPERCASE_SENTENCE_START",
+    # "id" is the field every item of data.yml has, and the docs write it as the field is named.
+    "ID_CASING",
+]
+pt-BR = [
+    # "script" is what Brazilian developers call it; "roteiro" would read wrong here.
+    "PT_BARBARISMS_REPLACE_SCRIPT",
+    "PT_BARBARISMS_REPLACE_SCRIPTS",
+    # "template" is the GitHub template repository, as the button names it; "modelo" would mix it
+    # up with the other models of the docs (the privacy model, the Pydantic models).
+    "PT_BARBARISMS_REPLACE_TEMPLATE",
+    "PT_BARBARISMS_REPLACE_TEMPLATES",
+    # "app" and "apps", as Brazilian developers say them.
+    "PT_BARBARISMS_REPLACE_APP",
+    "PT_BARBARISMS_REPLACE_APPS",
+    # List items and table cells start in lowercase after a colon or a bold or code label, as in
+    # English ("**build**: o build público completo").
+    "UPPERCASE_SENTENCE_START",
+]
+es-419 = []

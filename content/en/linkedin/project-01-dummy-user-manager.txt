@@ -1,0 +1,11 @@
+Name: Dummy User Manager
+Start: Mar 2026
+End: Present
+URL: https://nielsencampos.github.io/dummy-user-manager/
+Skills: Python, FastAPI, Go, PostgreSQL, MySQL, Docker, Kubernetes, Helm, Terraform, MCP
+
+Description:
+• Shipped as a product: a user-management API in Python or Go, on PostgreSQL or MySQL, local or external, chosen at install; parity proven by 1,400+ recorded requests against one OpenAPI contract.
+• Security tested end to end: breached-password checks via k-anonymity, no credential leakage in logs or responses, and Kubernetes network policies tested from inside the cluster.
+• CI-gated coverage of 97%+ (Python) and 95%+ (Go) on real databases, plus Playwright QA.
+• Led AI coding agents through scoped sessions with tests as acceptance criteria; 14 ADRs and a trilingual docs site.

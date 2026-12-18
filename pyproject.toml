@@ -1,0 +1,73 @@
+[project]
+name = "cv"
+version = "0.1.0"
+description = "Resume as code: one private YAML file builds the PDF, the site, the profile README and the LinkedIn texts."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jinja2>=3.1.6",
+    "phonenumbers>=9.0.45",
+    "pydantic>=2.10.0",
+    "pypdf>=7.4.1",
+    "pyyaml>=6.0.2",
+    "tzdata>=2026.6",
+    "weasyprint>=70.0",
+]
+
+[project.scripts]
+cv = "cv.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.9.0",
+    "pyright>=1.1.0",
+    "pre-commit>=4.5.1",
+    "codespell>=2.4.3",
+    "types-pyyaml>=6.0.12",
+    "babel>=2.19.0",
+    "pillow>=13",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# The tests compare with the dates as written: "Mar 2024 – Present", with an en dash.
+"tests/*" = ["RUF001"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+typeCheckingMode = "strict"
+pythonVersion = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["cv"]
+
+[tool.coverage.report]
+fail_under = 97
+show_missing = true
+
+[tool.codespell]
+skip = "./.git,./.venv,./.cache,./build,./src/cv/tz_table.json,./site/node_modules,./site/dist,./site/.astro,./site/public,./site/src/content/docs,*.lock,package-lock.json,*.pt-BR.*,*.es-419.*,*.pdf,*.otf,*.png,./content/pt-BR,./content/es-419"
+# tz_table.json is generated: its timezone abbreviations are not words.
+# Portuguese and Spanish words of cv/labels.py, site/words.mjs and the tests, and IST (a timezone),
+# not misspelled English. AKS (Azure Kubernetes Service) and BRIN (a PostgreSQL index) in topics/.
+ignore-words-list = "atual,autor,cliente,mis,ist,aks,brin"
