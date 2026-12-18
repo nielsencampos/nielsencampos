@@ -53,12 +53,22 @@ all = [
     "Teradata", "Terraform", "timeouts", "tools", "unittest", "Uvicorn", "VARIANT", "Vault",
     "venv", "Vitess", "Warehouse", "warehouse", "warehouses", "workers", "workspace",
     "workspaces", "Workspaces", "YARN", "ZooKeeper",
+    # The owner's resume (content/): companies, products, projects, the band and its jargon.
+    "phData", "Ânima", "Inspirali", "Vertex", "Claro", "Fortra", "Sequel", "ViewPoint", "WebLogic",
+    "Playwright", "StreamYard", "Lotofácil", "Chess", "Trainer", "Toolkit", "Philosoverse",
+    "Cláudio", "MWAA", "MSK", "DMS", "DevOps", "Gateway", "ORC", "Snappy", "QA", "amd64", "arm64",
+    "analytics", "associates", "autoscaling", "hotfixes", "ticker", "telecom", "sanity", "stored",
+    "procedures", "premise", "power", "anonymity", "rebuildable", "ADRs",
 ]
 en-US = [
+    # Portuguese names in the English resume: the channel "Tu tens dados em casa?", Sem Parar.
+    "tens", "em", "casa", "Sem", "Parar",
     # Technical terms of the explanations in topics/.
     "agentic", "cacheable", "multiversion", "subprocesses", "templating",
 ]
 pt-BR = [
+    # The Portuguese resume: words of the trade and "3ª semana".
+    "reconstruível", "deduplicavam", "ª",
     # "Mentorou", past tense of "mentorar", in the example's translation.
     "Mentorou",
     # Brazilian dev jargon built on an English verb.
@@ -92,6 +102,9 @@ pt-BR = [
     "Tables", "tool", "trackers", "tree", "type", "Type", "URIs", "write",
 ]
 es-419 = [
+    # The Spanish resume: Portuguese names (the channel, Sem Parar) and words of the trade.
+    "tens", "em", "casa", "Sem", "Parar", "cocreador", "deduplicaban", "deduplicación",
+    "reconstruible", "semisénior",
     # Git and GitHub, as Latin American developers write them.
     "git", "tag", "tags", "releases", "builds", "Commits", "main", "Actions", "action", "deploy",
     "runners", "skill",
@@ -161,6 +174,9 @@ pt-BR = [
     { text = "status", rule = "PT_BARBARISMS_REPLACE_STATUS" },
     { text = "3.2", rule = "DECIMAL_COMMA" },
     { text = "CC0", rule = "CHEMICAL_FORMULAS_TYPOGRAPHY" },
+    # IBM Db2, a product name, not a chemical formula; a version and "3ª", as written.
+    { text = "Db2", rule = "CHEMICAL_FORMULAS_TYPOGRAPHY" },
+    { text = "v1.0" },
     # Correct as written: "a maior parte do código" (uncountable), "antes ou depois de",
     # "aplicações web", "e business intelligence" (the conjunction), "uma cópia" in ADR 0007.
     { text = "a maior parte", rule = "PT_WORDINESS_REPLACE_A_MAIOR_PARTE" },
@@ -170,6 +186,12 @@ pt-BR = [
     { text = "versus", rule = "PT_BARBARISMS_REPLACE_VERSUS" },
 ]
 es-419 = [
+    # The channel's name ends in a Portuguese "?", which has no opening "¿".
+    { text = "Y", rule = "ES_QUESTION_MARK" },
+    # A version, the "k" of k-anonymity and "3.ª" (tercera), as written.
+    { text = "v1.0" },
+    { text = "k" },
+    { text = "ª" },
     # "data warehouse", "data lake": masculine in Latin American jargon.
     { text = "un data", rule = "AGREEMENT_DET_NOUN" },
     { text = "los data", rule = "AGREEMENT_DET_NOUN" },
