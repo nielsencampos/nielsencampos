@@ -33,7 +33,10 @@ const html = (text) =>
 const href = (url) => (/^(https?:|mailto:)/i.test(url) ? url.replaceAll(' ', '%20').replaceAll(')', '%29') : '#');
 
 /** cloud_infra → Cloud Infra, as the PDF and the README write a group (cv.readme.group_name). */
-const groupName = (key) => key.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+// The same rule as group_name() in src/cv/readme.py: ai -> AI, cloud_infra -> Cloud Infra.
+const ACRONYMS = new Set(['ai', 'api', 'bi', 'ci', 'cd', 'ml', 'sql', 'ui', 'ux']);
+const groupName = (key) =>
+  key.split('_').map((word) => (ACRONYMS.has(word) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1))).join(' ');
 
 const LINK_NAMES = { linkedin: 'LinkedIn', github: 'GitHub', website: 'Website' };
 const linkName = (key) => LINK_NAMES[key] ?? groupName(key);

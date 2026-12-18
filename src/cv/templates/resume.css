@@ -53,9 +53,16 @@ li::marker { color: #0b5cad; }
 
 /* Skills in two columns: each line stands alone (Group: a, b), so the reading order holds. */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 18pt; font-size: 9pt; }
+/* short and medium: one group per line, full width, so long groups wrap once instead of three
+   times in a narrow column. */
+.skills-compact { font-size: 9pt; }
+.skills-compact > div { margin: 1.5pt 0; }
 .line { margin: 1.5pt 0; }
 
 /* The closing line: where the resume comes from. Small, after everything, never alone at the top
    of a page. */
 .colophon { margin-top: 10pt; font-size: 8pt; color: #5b6573; break-before: avoid; }
 .colophon a { color: #0b5cad; }
+
+/* A date or a range never breaks across lines: "dez" here and "2011" on the next is unreadable. */
+.nowrap { white-space: nowrap; }

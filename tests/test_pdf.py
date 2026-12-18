@@ -409,14 +409,48 @@ def test_closing_line(src: Source, tmp_path: Path, monkeypatch: pytest.MonkeyPat
     monkeypatch.setenv("GITHUB_REPOSITORY", "someone/resume")
     build_public(src, tmp_path)
     en = leak.pdf_text(tmp_path / RELEASE / "cv-short.en.pdf")
-    assert "generated as code by the repository github.com/someone/resume" in en.replace("\n", " ")
+    assert "Generated as code by github.com/someone/resume" in en.replace("\n", " ")
     assert "https://github.com/someone/resume" in en  # the link targets
     assert "https://someone.github.io/resume/" in en
     pt = leak.pdf_text(tmp_path / RELEASE / "cv-medium.pt-BR.pdf").replace("\n", " ")
-    assert "gerado como código pelo repositório" in pt and "Saiba mais em" in pt
+    assert "Gerado como código por" in pt and "Saiba mais em" in pt
     es = leak.pdf_text(tmp_path / RELEASE / "cv-extended.es-419.pdf").replace("\n", " ")
-    assert "se genera como código con el repositorio" in es and "Conoce más en" in es
+    assert "Generado como código por" in es and "Conoce más en" in es
     private = build_private(src, tmp_path, size="short", langs=["en"])[1]
     assert "https://someone.github.io/resume/" in leak.pdf_text(private)
     # Without an address there is no line at all.
     assert pdf.colophon(None, "en") is None
+
+
+def test_compact_layout_of_short_and_medium(src: Source) -> None:
+    """short and medium: no stack lines, skills one group per line, education, certifications and
+    languages in one section, the roles after the last one with a bullet in one line with no
+    dates, and a link to the full version; extended keeps the full layout."""
+    about = pdf.About(
+        repo="https://github.com/someone/resume", site="https://someone.github.io/resume/"
+    )
+    base = resume(src, "short", "en")
+    # The example's last role has a bullet in short: drop it to have an earlier role.
+    last = base.experience[-1].model_copy(update={"bullets": []})
+    short = base.model_copy(update={"experience": [*base.experience[:-1], last]})
+    text = text_of(pdf.render(short, Shown(), VERSION, about).pdf)
+    assert "Stack:" not in text
+    assert "EDUCATION, CERTIFICATIONS & LANGUAGES" in text
+    assert "Languages: English (Native) · Portuguese (B2)" in text
+    assert f"Earlier roles: {last.title} · {last.company}" in text
+    assert last.dates not in text
+    assert "Full version: someone.github.io/resume" in text
+    extended = text_of(pdf.render(resume(src, "extended", "en"), Shown(), VERSION, about).pdf)
+    assert "Stack:" in extended and "Earlier roles" not in extended
+    assert "Full version" not in extended and "EDUCATION\n" in extended
+    pt = text_of(pdf.render(resume(src, "medium", "pt-BR"), Shown(), VERSION, about).pdf)
+    assert "Versão completa: someone.github.io/resume" in pt
+    assert "FORMAÇÃO, CERTIFICAÇÕES E IDIOMAS" in pt
+
+
+def test_group_names() -> None:
+    from cv.readme import group_name
+
+    assert group_name("ai") == "AI"
+    assert group_name("cloud_infra") == "Cloud Infra"
+    assert group_name("sql_and_bi") == "SQL And BI"

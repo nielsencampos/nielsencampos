@@ -129,6 +129,13 @@ def colophon(about: About | None, lang: str) -> Markup | None:
     )
 
 
+def full_version(resume: Resume, about: About | None) -> list[tuple[str, str | None]]:
+    """short and medium point to the complete resume on the site, in the contact line."""
+    if about is None or resume.size == "extended":
+        return []
+    return [(f"{labels(resume.lang).full_version}: {link_text(about.site)}", about.site)]
+
+
 def html(resume: Resume, shown: Shown, version: str, about: About | None = None) -> str:
     template = _env.get_template("resume.html.j2")
     context: dict[str, Any] = {
@@ -136,7 +143,7 @@ def html(resume: Resume, shown: Shown, version: str, about: About | None = None)
         "s": shown,
         "w": labels(resume.lang),
         "version": version,
-        "contact": contact(resume, shown),
+        "contact": contact(resume, shown) + full_version(resume, about),
         "details": details(shown, resume.lang),
         "colophon": colophon(about, resume.lang),
         "link_text": link_text,

@@ -21,6 +21,12 @@ class Labels:
     projects: str
     education: str
     certifications: str
+    # short and medium: education, certifications and languages in one section.
+    background: str
+    # short and medium: the link to the complete resume on the site.
+    full_version: str
+    # short and medium: the older roles, in one line with no dates.
+    earlier: str
     skills: str
     languages: str
     interests: str
@@ -58,6 +64,9 @@ LABELS: dict[str, Labels] = {
         projects="Projects",
         education="Education",
         certifications="Certifications",
+        background="Education, certifications & languages",
+        full_version="Full version",
+        earlier="Earlier roles",
         skills="Skills",
         languages="Languages",
         interests="Interests",
@@ -72,9 +81,7 @@ LABELS: dict[str, Labels] = {
         download="Download PDF",
         size_names=("Short", "Medium", "Extended"),
         template="This resume is built as code. [Make yours from this repository]({url}).",
-        made_as_code=(
-            "This resume is generated as code by the repository {repo}. Learn more at {site}."
-        ),
+        made_as_code=("Generated as code by {repo} · Learn more at {site}"),
         summary="Summary",
         resume="Resume",
         age="{years} years old",
@@ -91,6 +98,9 @@ LABELS: dict[str, Labels] = {
         projects="Projetos",
         education="Formação",
         certifications="Certificações",
+        background="Formação, certificações e idiomas",
+        full_version="Versão completa",
+        earlier="Cargos anteriores",
         skills="Habilidades",
         languages="Idiomas",
         interests="Interesses",
@@ -107,9 +117,7 @@ LABELS: dict[str, Labels] = {
         template=(
             "Este currículo é feito como código. [Faça o seu a partir deste repositório]({url})."
         ),
-        made_as_code=(
-            "Este currículo é gerado como código pelo repositório {repo}. Saiba mais em {site}."
-        ),
+        made_as_code=("Gerado como código por {repo} · Saiba mais em {site}"),
         summary="Resumo",
         resume="Currículo",
         age="{years} anos",
@@ -126,6 +134,9 @@ LABELS: dict[str, Labels] = {
         projects="Proyectos",
         education="Educación",
         certifications="Certificaciones",
+        background="Formación, certificaciones e idiomas",
+        full_version="Versión completa",
+        earlier="Cargos anteriores",
         skills="Habilidades",
         languages="Idiomas",
         interests="Intereses",
@@ -143,9 +154,7 @@ LABELS: dict[str, Labels] = {
             "Este currículum está hecho como código. "
             "[Haz el tuyo a partir de este repositorio]({url})."
         ),
-        made_as_code=(
-            "Este currículum se genera como código con el repositorio {repo}. Conoce más en {site}."
-        ),
+        made_as_code=("Generado como código por {repo} · Conoce más en {site}"),
         summary="Resumen",
         resume="Currículum",
         age="{years} años",

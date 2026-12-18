@@ -10,6 +10,7 @@
 <meta name="dcterms.modified" content="{{ r.build_date.isoformat() }}">
 </head>
 <body>
+{%- set compact = r.size != "extended" %}
 <header>
   <div class="who">
     <h1>{{ r.identity.name }}</h1>
@@ -36,7 +37,12 @@
 {%- if r.experience %}
 <section>
 <h2>{{ w.experience }}</h2>
-{%- for e in r.experience %}
+{#- short and medium: the roles after the last one with a bullet in this size go in one line, with
+    no dates, so a one-page resume is about what the owner does today. #}
+{%- set ns = namespace(last=-1) %}
+{%- for e in r.experience %}{% if e.bullets %}{% set ns.last = loop.index0 %}{% endif %}{% endfor %}
+{%- set earlier = r.experience[ns.last + 1:] if compact else [] %}
+{%- for e in r.experience[:r.experience | length - earlier | length] %}
 <div class="entry">
   <div class="row">
     <div><span class="title">{{ e.title }}</span> · <span class="org">{{ e.company }}{% if e.client %} ({{ w.client }}: {{ e.client }}){% endif %}</span> · <span class="where">{{ e.location }}</span></div>
@@ -45,11 +51,14 @@
   {%- if e.bullets %}
   <ul>{% for b in e.bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
   {%- endif %}
-  {%- if e.stack %}
+  {%- if e.stack and not compact %}
   <div class="stack">{{ w.stack }}: {{ e.stack | join(", ") }}</div>
   {%- endif %}
 </div>
 {%- endfor %}
+{%- if earlier %}
+<div class="line earlier"><span class="k">{{ w.earlier }}:</span> {% for e in earlier %}{{ e.title }} · {{ e.company }}{% if not loop.last %}; {% endif %}{% endfor %}</div>
+{%- endif %}
 </section>
 {%- endif %}
 
@@ -63,7 +72,7 @@
     <div class="when">{{ p.dates }}</div>
   </div>
   <ul>{% for b in p.bullets %}<li>{{ b.text }}</li>{% endfor %}</ul>
-  {%- if p.stack %}
+  {%- if p.stack and not compact %}
   <div class="stack">{{ w.stack }}: {{ p.stack | join(", ") }}</div>
   {%- endif %}
 </div>
@@ -74,7 +83,7 @@
 {%- if r.skills %}
 <section>
 <h2>{{ w.skills }}</h2>
-<div class="skills">
+<div class="{{ 'skills-compact' if compact else 'skills' }}">
   {%- for key, skills in r.skills.items() %}
   <div><span class="k">{{ group_name(key) }}:</span> {% for skill in skills %}{{ skill.name }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
   {%- endfor %}
@@ -82,6 +91,20 @@
 </section>
 {%- endif %}
 
+{%- if compact and (r.education or r.certifications or r.languages) %}
+<section>
+<h2>{{ w.background }}</h2>
+{%- for e in r.education %}
+<div class="line"><span class="k">{{ e.degree_short }}</span> · {% if e.school_url %}<a href="{{ e.school_url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %} · {{ e.location }}{% if s.grade.get(e.id) %} · {{ w.grade }}: {{ s.grade[e.id] }}{% endif %}{% if s.education_dates.get(e.id) %} · <span class="nowrap">{{ s.education_dates[e.id] }}</span>{% endif %}</div>
+{%- endfor %}
+{%- for c in r.certifications %}
+<div class="line"><span class="k">{{ c.name }}</span> · {{ c.issuer }} · <span class="nowrap">{{ c.issued }}{% if c.valid_through %} ({% if c.expired %}{{ w.expired }}{% else %}{{ w.valid_through }}{% endif %} {{ c.valid_through }}){% endif %}</span></div>
+{%- endfor %}
+{%- if r.languages %}
+<div class="line"><span class="k">{{ w.languages }}:</span> {% for l in r.languages %}{{ l.name }} ({{ l.level }}){% if not loop.last %} · {% endif %}{% endfor %}</div>
+{%- endif %}
+</section>
+{%- else %}
 {%- if r.education %}
 <section>
 <h2>{{ w.education }}</h2>
@@ -119,6 +142,8 @@
 </section>
 {%- endif %}
 
+{%- endif %}
+
 {%- if r.content %}
 <section>
 <h2>{{ w.content }}</h2>
@@ -126,7 +151,7 @@
 <div class="entry">
   <div><span class="title">{{ c.name }}</span> · <span class="org">{{ c.role }}</span>{% for name, url in c.links.items() %} · <a href="{{ url }}">{{ link_text(url) }}</a>{% endfor %}</div>
   <p class="text">{{ c.description }}</p>
-  {%- if c.stack %}
+  {%- if c.stack and not compact %}
   <div class="stack">{{ w.stack }}: {{ c.stack | join(", ") }}</div>
   {%- endif %}
 </div>
