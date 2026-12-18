@@ -22,7 +22,7 @@ from cv.leak import RELEASE
 from cv.load import read_yaml, validate
 from cv.private import Show, Shown, shown
 from cv.schema import SIZES, CVData, Size, Tag
-from cv.select import Channel, Resume, Translations, in_window, select
+from cv.select import Channel, Resume, Translations, Translator, in_window, select
 
 # Bumped when the shape of the JSON in content/ changes, so the site can tell.
 # 2: "version", the tag of the build (the site shows it in its footer).
@@ -268,7 +268,12 @@ def render_private(
     found: list[Private] = []
     for lang in langs:
         selected = resume(src, size=size, lang=lang, tags=tags)
-        fields = shown(src.data, show, lang=lang, build_date=src.build_date, base=src.base)
+        country = Translator(lang, src.config, src.translations)(
+            ("identity", "address", "country"), src.data.identity.address.country
+        )
+        fields = shown(
+            src.data, show, lang=lang, build_date=src.build_date, base=src.base, country=country
+        )
         done = pdf.render(selected, fields, src.version, about)
         pdf.check_budget(selected, done.pages)
         # Not Path.with_suffix: the language (pt-BR) would be taken for a suffix.

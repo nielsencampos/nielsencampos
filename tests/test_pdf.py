@@ -327,6 +327,21 @@ def test_build_private(src: Source, tmp_path: Path) -> None:
     assert not (tmp_path / "content").exists() and not (tmp_path / RELEASE).exists()
 
 
+def test_private_address_writes_the_country_in_the_language(src: Source, tmp_path: Path) -> None:
+    """The country of --show address and address-full is the one the public location writes
+    (Estados Unidos in pt-BR); the format still follows the country of data.yml (US)."""
+    pt = build_private(src, tmp_path, size="short", langs=["pt-BR"], show=frozenset({"address"}))[1]
+    assert "Downtown, Springfield, Illinois, Estados Unidos" in leak.pdf_text(pt)
+    full = build_private(src, tmp_path, size="short", langs=["es-419", "en"],
+                         show=frozenset({"address-full"}))  # fmt: skip
+    assert "Springfield, IL 62701, Estados Unidos" in leak.pdf_text(full[1])
+    assert "Springfield, IL 62701, United States" in leak.pdf_text(full[3])
+    brazil = address()
+    assert format_address(brazil, "Brasil").endswith("06000-000, Brasil")
+    other = format_address(address(country="Germany", postal_code="10115"), "Alemania")
+    assert other.endswith("10115 Osasco, São Paulo, Alemania") and "Germany" not in other
+
+
 # --- the command -------------------------------------------------------------------------------
 
 
