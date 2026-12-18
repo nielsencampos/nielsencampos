@@ -82,14 +82,12 @@ def test_over_budget_fails_and_names_the_size(src: Source, tmp_path: Path) -> No
     bullets = [BulletView(id=f"b{n}", text=long * 3, tags=["backend"]) for n in range(30)]
     first = short.experience[0].model_copy(update={"bullets": bullets})
     bloated = short.model_copy(update={"experience": [first, *short.experience[1:]]})
-    target = tmp_path / "cv.pdf"
     with pytest.raises(BuildError) as error:
-        pdf.write(target, bloated, Shown(), VERSION)
+        pdf.check_budget(bloated, pdf.render(bloated, Shown(), VERSION).pages)
     message = str(error.value)
     assert message.startswith("short (en, tags backend): ")
     assert "pages, over its budget of 1" in message
     assert "the font and the margins do not shrink" in message
-    assert not target.exists()  # nothing squeezed, nothing written
     # The same content is fine as extended: no limit.
     pdf.check_budget(bloated.model_copy(update={"size": "extended"}), 9)
     with pytest.raises(BuildError, match=r"^medium \(en\): 3 pages, over its budget of 2"):
@@ -483,3 +481,16 @@ def test_a_linkedin_limit_stops_the_build_first(
         build_public(src, tmp_path)
     assert "en/about.txt: too long" in str(error.value)
     assert list(tmp_path.iterdir()) == []  # nothing written
+
+
+def test_a_failed_private_build_writes_nothing(tmp_path: Path) -> None:
+    """--show photo with no photo file: the command fails before the public output or any file
+    of build/ is touched."""
+    path = write(tmp_path, lambda d: d["identity"].update(photo="assets/missing.png"))
+    out = tmp_path / "out"
+    code = main(
+        ["build", "--config", str(ROOT / "cv.toml"), "--date", "2026-12-17", "--data", str(path),
+         "--out", str(out), "--size", "short", "--lang", "en", "--show", "photo"]
+    )  # fmt: skip
+    assert code == 1
+    assert not out.exists()

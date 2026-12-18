@@ -13,7 +13,7 @@ from typing import cast, get_args
 from pydantic import ValidationError
 
 from cv import leak
-from cv.build import build_private, build_public, prepare
+from cv.build import build_public, prepare, render_private, write_private
 from cv.config import Config, load_config
 from cv.errors import BuildError
 from cv.load import DataError, validate
@@ -123,9 +123,9 @@ def _build(args: argparse.Namespace) -> int:
         if args.lang is not None and args.lang not in config.languages:
             raise BuildError(f"--lang {args.lang}: not in cv.toml ({', '.join(config.languages)})")
         src = prepare(args.data, config, args.date)
-        written = build_public(src, out)
         # The resume asked for: JSON and PDF, with the --show fields, in build/ (not committed).
-        written += build_private(
+        # Rendered and checked first, so a failure leaves both outputs as they were.
+        private = render_private(
             src,
             out,
             size=cast(Size, args.size),
@@ -133,6 +133,8 @@ def _build(args: argparse.Namespace) -> int:
             tags=args.tags or None,
             show=frozenset(args.show or []),
         )
+        written = build_public(src, out)
+        written += write_private(src, private)
     except (DataError, BuildError, ValidationError, OSError) as error:
         print(error, file=sys.stderr)
         return 1
@@ -230,12 +232,12 @@ def parser() -> argparse.ArgumentParser:
 
     publish = commands.add_parser(
         "release",
-        help="build, run the leak test, then tag the version and create the GitHub release",
+        help="tag the version main has, attach its PDFs to a GitHub release, delete the older ones",
     )
     publish.add_argument(
         "--dry-run",
         action="store_true",
-        help="build into a temporary folder, check, and print the git and gh commands only",
+        help="every check, then print the git and gh commands only",
     )
     publish.add_argument("--data", type=Path, default=Path("data.yml"), help="default: data.yml")
     publish.add_argument("--config", type=Path, default=Path("cv.toml"), help="default: cv.toml")

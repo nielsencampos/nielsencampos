@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from test_data import CONFIG, EXAMPLE, ROOT
+from test_data import CONFIG, EXAMPLE, ROOT, write
 
 from cv import build
 from cv.build import build_public, prepare
@@ -50,14 +50,25 @@ def outside(content: Path, lookback_years: int) -> list[str]:
 def no_pdfs(monkeypatch: pytest.MonkeyPatch) -> None:
     """Only content/ is read here: the PDFs have tests of their own."""
 
-    def write(*_: object) -> None:
-        pass
+    def render(*_: object) -> build.pdf.Rendered:
+        return build.pdf.Rendered(pdf=b"", pages=1)
 
-    monkeypatch.setattr(build.pdf, "write", write)
+    monkeypatch.setattr(build.pdf, "render", render)
 
 
 def build_example(out: Path, on: date) -> Path:
-    build_public(prepare(EXAMPLE, CONFIG, on), out)
+    """The example, built on that day. Once Globex (the only proof of Mentoring) leaves the window
+    the topic would have no proof and the build would stop: it goes with the role."""
+    data = EXAMPLE
+    if on > date(2033, 2, 28):
+        (out / "data").mkdir()
+        data = write(
+            out / "data",
+            lambda d: d["topics"]["delivery"].remove(
+                {"topic": "Mentoring", "evidence": "Mentored"}
+            ),
+        )
+    build_public(prepare(data, CONFIG, on), out)
     return out / "content"
 
 

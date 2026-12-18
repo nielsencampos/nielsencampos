@@ -195,14 +195,3 @@ def check_budget(resume: Resume, pages: int) -> None:
             f"{resume.size} ({resume.lang}{tags}): {pages} pages, over its budget of {budget}. "
             "Cut words or move bullets to extended; the font and the margins do not shrink."
         )
-
-
-def write(
-    path: Path, resume: Resume, shown: Shown, version: str, about: About | None = None
-) -> int:
-    """Render, check the page budget, write. Returns the page count."""
-    rendered = render(resume, shown, version, about)
-    check_budget(resume, rendered.pages)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(rendered.pdf)
-    return rendered.pages

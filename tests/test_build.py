@@ -23,13 +23,11 @@ from cv.build import (
     readme_name,
     resume,
     today,
-    todos,
 )
 from cv.cli import main
 from cv.errors import BuildError
 from cv.labels import LABELS, labels
 from cv.linkedin import LIMITS, length
-from cv.load import load_data
 from cv.schema import PUBLIC_IDENTITY_FIELDS, SIZES
 from cv.select import Resume, Translator, select, years_before
 
@@ -205,7 +203,6 @@ def test_todo_blocks_the_build(tmp_path: Path) -> None:
         "  todo: content[blog]: link?",
         "  todo: interests[hiking]: keep it?",
     ]
-    assert todos(load_data(EXAMPLE)) == []
 
 
 def test_missing_translation_blocks_the_build(tmp_path: Path) -> None:
@@ -603,3 +600,16 @@ def test_cli_build_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
     with pytest.raises(SystemExit):
         cli("--data", str(EXAMPLE), "--size", "short", "--tags", "manager")
     assert "unknown tag(s) manager" in capsys.readouterr().err
+
+
+def test_topics_need_proof_inside_the_window(tmp_path: Path) -> None:
+    """Mentoring is proved only by the Globex role (ended 2023-02). Ten years later the role is
+    out of the window, so the topic would be published with no proof: the build stops."""
+    path = write(tmp_path)
+    prepare(path, CONFIG, date(2032, 12, 31))  # still inside
+    with pytest.raises(BuildError) as error:
+        prepare(path, CONFIG, date(2033, 6, 1))
+    assert (
+        "topics.delivery[Mentoring]: its evidence 'Mentored' is not in any bullet, stack, skill "
+        "or summary (inside the lookback window)"
+    ) in str(error.value)

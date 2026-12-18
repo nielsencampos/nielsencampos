@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from cv.schema import CVData
+from cv.schema import CVData, Experience
 
 
 @dataclass(frozen=True)
@@ -25,11 +25,11 @@ def mentions(text: str, term: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, re.IGNORECASE) is not None
 
 
-def evidence_corpus(data: CVData) -> str:
+def evidence_corpus(data: CVData, experience: list[Experience] | None = None) -> str:
     """What may prove a topic: the work itself. Not the topics, and not the About, which would
-    prove itself."""
+    prove itself. experience: only these roles (the ones a build shows), by default all."""
     parts: list[str] = [data.summary.short, data.summary.medium, data.summary.extended]
-    for exp in data.experience:
+    for exp in data.experience if experience is None else experience:
         parts += [exp.title, exp.company, *exp.stack, *(b.text for b in exp.bullets)]
     for project in data.projects:
         parts += [project.name, *project.stack, *(b.text for b in project.bullets)]
@@ -42,35 +42,12 @@ def evidence_corpus(data: CVData) -> str:
     return "\n".join(parts)
 
 
-def _strings(value: Any, where: str) -> Iterable[tuple[str, str]]:
-    if isinstance(value, str):
-        yield where, value
-    elif isinstance(value, dict):
-        for key, item in value.items():  # pyright: ignore[reportUnknownVariableType]
-            yield from _strings(item, f"{where}.{key}" if where else str(key))  # pyright: ignore[reportUnknownArgumentType]
-    elif isinstance(value, list):
-        for index, item in enumerate(value):  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
-            yield from _strings(item, f"{where}[{index}]")
-
-
-def forbidden(texts: Iterable[tuple[str, str]], terms: list[str]) -> list[Problem]:
-    return [
-        Problem("error", where, f"mentions a forbidden term ({term!r})")
-        for where, text in texts
-        for term in terms
-        if mentions(text, term)
-    ]
-
-
-def check(data: CVData) -> list[Problem]:
+def topic_evidence(data: CVData, experience: list[Experience] | None = None) -> list[Problem]:
+    """Every topic proved by the work: its evidence phrase, or the topic itself, in a bullet,
+    stack, skill or summary. experience: only these roles count (a build passes the ones inside
+    the lookback window, so the published topics never outlive their proof)."""
+    corpus = evidence_corpus(data, experience)
     problems: list[Problem] = []
-
-    # Forbidden terms, anywhere but in the list itself.
-    dumped = data.model_dump(mode="json", exclude={"settings"})
-    problems += forbidden(_strings(dumped, ""), data.settings.forbidden_terms)
-
-    # Every topic needs evidence in the work.
-    corpus = evidence_corpus(data)
     for group, topics in data.topics.items():
         for topic in topics:
             proof = topic.evidence or topic.topic
@@ -83,6 +60,42 @@ def check(data: CVData) -> list[Problem]:
                         f"{kind} {proof!r} is not in any bullet, stack, skill or summary",
                     )
                 )
+    return problems
+
+
+def _strings(value: Any, where: str) -> Iterable[tuple[str, str]]:
+    if isinstance(value, str):
+        yield where, value
+    elif isinstance(value, dict):
+        for key, item in value.items():  # pyright: ignore[reportUnknownVariableType]
+            yield from _strings(item, f"{where}.{key}" if where else str(key))  # pyright: ignore[reportUnknownArgumentType]
+    elif isinstance(value, list):
+        for index, item in enumerate(value):  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
+            # Name a list item by its id when it has one: experience[acme], not experience[0].
+            name = item.get("id") if isinstance(item, dict) else None  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+            yield from _strings(item, f"{where}[{name or index}]")
+
+
+def forbidden(texts: Iterable[tuple[str, str]], terms: list[str]) -> list[Problem]:
+    """Named by position, never by the term, as cv leak does: a message ends up in a terminal, a
+    log or an assistant's context, and the list is private on purpose."""
+    return [
+        Problem("error", where, f"mentions forbidden term #{n}")
+        for where, text in texts
+        for n, term in enumerate(terms, start=1)
+        if mentions(text, term)
+    ]
+
+
+def check(data: CVData) -> list[Problem]:
+    problems: list[Problem] = []
+
+    # Forbidden terms, anywhere but in the list itself.
+    dumped = data.model_dump(mode="json", exclude={"settings"})
+    problems += forbidden(_strings(dumped, ""), data.settings.forbidden_terms)
+
+    # Every topic needs evidence in the work.
+    problems += topic_evidence(data)
 
     # The pitch opens the About at build: typed again, it would show twice.
     if data.linkedin.about.startswith(data.identity.pitch):
@@ -102,6 +115,7 @@ def check(data: CVData) -> list[Problem]:
             )
     for item in [*data.content, *data.interests]:
         if item.todo:
-            problems.append(Problem("warning", item.id, f"todo: {item.todo}"))
+            kind = "content" if item in data.content else "interests"
+            problems.append(Problem("warning", f"{kind}[{item.id}]", f"todo: {item.todo}"))
 
     return problems

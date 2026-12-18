@@ -14,7 +14,7 @@ from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from cv import i18n, linkedin, pdf, readme, repository, topics, version
+from cv import checks, i18n, linkedin, pdf, readme, repository, topics, version
 from cv.config import Config
 from cv.errors import BuildError
 from cv.labels import labels
@@ -22,7 +22,7 @@ from cv.leak import RELEASE
 from cv.load import read_yaml, validate
 from cv.private import Show, Shown, shown
 from cv.schema import SIZES, CVData, Size, Tag
-from cv.select import Channel, Resume, Translations, select
+from cv.select import Channel, Resume, Translations, in_window, select
 
 # Bumped when the shape of the JSON in content/ changes, so the site can tell.
 # 2: "version", the tag of the build (the site shows it in its footer).
@@ -53,14 +53,6 @@ class Source:
         return version.tag(self.moment, self.data.settings.timezone, self.config)
 
 
-def todos(data: CVData) -> list[str]:
-    """Every open question. Any one of them blocks the build, whatever the size."""
-    found = [f"{where}.bullets[{b.id}]: {b.todo}" for where, b in data.all_bullets() if b.todo]
-    found += [f"content[{c.id}]: {c.todo}" for c in data.content if c.todo]
-    found += [f"interests[{i.id}]: {i.todo}" for i in data.interests if i.todo]
-    return found
-
-
 def now(data: CVData) -> datetime:
     """The moment of the build, in the timezone of the data."""
     return datetime.now(ZoneInfo(data.settings.timezone))
@@ -79,18 +71,34 @@ def prepare(data_path: Path, config: Config, when: date | datetime | None = None
     report = validate(data_path, config, strict=True)
     assert report.data is not None  # validate raises when the file cannot be read
     data = report.data
+    moment = now(data) if when is None else when
+    if isinstance(moment, datetime) and moment.tzinfo is None:
+        raise BuildError(f"the build moment {moment} has no timezone")
+    day = (
+        moment.astimezone(ZoneInfo(data.settings.timezone)).date()
+        if isinstance(moment, datetime)
+        else moment
+    )
     problems = [str(p) for p in report.errors]
-    problems += [f"todo: {t}" for t in todos(data)]
+    # An open question (todo) is a warning for cv validate and a stop for a build.
+    problems += [
+        f"todo: {p.where}: {p.message.removeprefix('todo: ')}"
+        for p in report.warnings
+        if p.message.startswith("todo: ")
+    ]
+    # The topics a build publishes need proof in the roles it shows, inside the lookback window.
+    shown_roles = [e for e in data.experience if in_window(e, day, config.lookback_years)]
+    problems += [
+        f"{p.where}: {p.message} (inside the lookback window)"
+        for p in checks.topic_evidence(data, shown_roles)
+    ]
     if problems:
         raise BuildError(f"{data_path}: cannot build\n  " + "\n  ".join(problems))
     translations: Translations = {}
     for lang in config.translations:
         # Checked strictly above: every key is there and none is unknown.
         translations[lang] = i18n.flatten(read_yaml(i18n.translation_file(data_path, lang)))
-    moment = now(data) if when is None else when
     if isinstance(moment, datetime):
-        if moment.tzinfo is None:
-            raise BuildError(f"the build moment {moment} has no timezone")
         local = moment.astimezone(ZoneInfo(data.settings.timezone))
         return Source(data, config, translations, local.date(), data_path.parent, local)
     return Source(data, config, translations, moment, data_path.parent)
@@ -216,15 +224,54 @@ def build_private(
 ) -> list[Path]:
     """The resume asked for, in build/ (gitignored): build/cv-<size>[-<tags>].<lang>.json (the
     selection) and .pdf (the selection plus the --show fields). Never in content/."""
+    return write_private(
+        src, render_private(src, out, size=size, langs=langs, tags=tags, show=show)
+    )
+
+
+@dataclass(frozen=True)
+class Private:
+    """One rendered private resume, checked and not yet written."""
+
+    json_path: Path
+    pdf_path: Path
+    selected: Resume
+    pdf: bytes
+
+
+def render_private(
+    src: Source,
+    out: Path,
+    *,
+    size: Size,
+    langs: list[str],
+    tags: list[Tag] | None = None,
+    show: frozenset[Show] = frozenset(),
+) -> list[Private]:
+    """Everything that can stop a private build (a --show field that cannot be shown, a page
+    budget), with nothing written yet."""
     suffix = "-" + "-".join(sorted(tags)) if tags else ""
-    written: list[Path] = []
+    about = about_of(src)
+    found: list[Private] = []
     for lang in langs:
         selected = resume(src, size=size, lang=lang, tags=tags)
-        # Not Path.with_suffix: the language (pt-BR) would be taken for a suffix.
-        json_path = out / "build" / f"cv-{size}{suffix}.{lang}.json"
-        pdf_path = out / "build" / f"cv-{size}{suffix}.{lang}.pdf"
-        write_json(json_path, selected, src.version)
         fields = shown(src.data, show, lang=lang, build_date=src.build_date, base=src.base)
-        pdf.write(pdf_path, selected, fields, src.version, about_of(src))
-        written += [json_path, pdf_path]
+        done = pdf.render(selected, fields, src.version, about)
+        pdf.check_budget(selected, done.pages)
+        # Not Path.with_suffix: the language (pt-BR) would be taken for a suffix.
+        name = f"cv-{size}{suffix}.{lang}"
+        found.append(
+            Private(
+                out / "build" / f"{name}.json", out / "build" / f"{name}.pdf", selected, done.pdf
+            )
+        )
+    return found
+
+
+def write_private(src: Source, found: list[Private]) -> list[Path]:
+    written: list[Path] = []
+    for item in found:
+        write_json(item.json_path, item.selected, src.version)
+        item.pdf_path.write_bytes(item.pdf)
+        written += [item.json_path, item.pdf_path]
     return written

@@ -64,3 +64,13 @@ def tag(moment: datetime, timezone: str, config: Config) -> str:
         raise ValueError(f"the build moment {moment} has no timezone")
     local = moment.astimezone(ZoneInfo(timezone))
     return f"{local.strftime(FORMAT)}.{suffix(local, config)}"
+
+
+def moment(tag_: str, timezone: str) -> datetime:
+    """The build moment a tag was made from: 20261217.081100.BRT -> 2026-12-17 08:11:00 in the
+    timezone of data.yml (the suffix only names it)."""
+    try:
+        local = datetime.strptime(tag_[:15], FORMAT)
+    except ValueError:
+        raise ValueError(f"{tag_!r} is not a version tag (YYYYMMDD.HHMMSS.TZ)") from None
+    return local.replace(tzinfo=ZoneInfo(timezone))

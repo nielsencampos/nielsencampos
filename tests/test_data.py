@@ -170,8 +170,8 @@ def test_forbidden_terms_in_data_and_translations(tmp_path: Path) -> None:
 
     report = run(tmp_path, in_data, translations={"pt-BR": in_translation})
     assert messages(report) == [
-        "error: experience[0].bullets[0].text: mentions a forbidden term ('Umbrella Corp')",
-        "error: data.pt-BR.yml: identity.pitch: mentions a forbidden term ('Umbrella Corp')",
+        "error: experience[acme-senior].bullets[migration].text: mentions forbidden term #1",
+        "error: data.pt-BR.yml: identity.pitch: mentions forbidden term #1",
     ]
 
 
@@ -184,8 +184,8 @@ def test_forbidden_terms_match_whole_words(tmp_path: Path) -> None:
 
     # Not strict: Leadership has no explanation in topics/ either, a warning here.
     assert [m for m in messages(run(tmp_path, edit, strict=False)) if m.startswith("error")] == [
-        "error: experience[0].id: mentions a forbidden term ('Acme')",
-        "error: experience[0].stack[4]: mentions a forbidden term ('Acme')",
+        "error: experience[acme-senior].id: mentions forbidden term #1",
+        "error: experience[acme-senior].stack[4]: mentions forbidden term #1",
     ]
 
 
@@ -235,7 +235,7 @@ def test_todo_is_a_warning(tmp_path: Path) -> None:
     assert report.errors == []
     assert messages(report) == [
         "warning: experience[globex].bullets[mentoring]: todo: how many engineers?",
-        "warning: hiking: todo: keep it?",
+        "warning: interests[hiking]: todo: keep it?",
     ]
 
 
