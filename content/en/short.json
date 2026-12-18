@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075758.BRT",
+  "version": "20261218.082115.BRT",
   "lang": "en",
   "size": "short",
   "tags": [],
@@ -132,7 +132,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.",
+          "text": "Led a team of 8–9 engineers as tech lead that built Ânima's cloud data platform from scratch, speeding up answers to business questions.",
           "tags": [
             "architect",
             "fde",
@@ -169,7 +169,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Built a Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
+          "text": "Built the first Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
           "tags": [
             "backend",
             "analytics"

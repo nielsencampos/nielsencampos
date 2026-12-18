@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075758.BRT",
+  "version": "20261218.082115.BRT",
   "lang": "pt-BR",
   "size": "short",
   "tags": [],
@@ -132,7 +132,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Liderou como tech lead um time de plataforma de dados de 8–9 engenheiros: direção técnica, padrões de revisão de código e decisões de arquitetura.",
+          "text": "Liderou como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
           "tags": [
             "architect",
             "fde",
@@ -169,7 +169,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construiu em Python um motor Spark num cluster Cloudera on-premise para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
+          "text": "Construiu em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -675,5 +675,5 @@
       }
     ]
   },
-  "linkedin_about": "O que mais importa são as pessoas: entender o que realmente precisam e entregar exatamente isso. E se a sala está rindo, o trabalho costuma ir bem.\n\nMais de 20 anos em tecnologia, os últimos dez desenhando e liderando plataformas de dados em AWS, Snowflake e Databricks, principalmente em Python. Aprendo a stack que o problema pedir. Cuido do ciclo inteiro: o problema do negócio, a arquitetura, os testes que provam que funciona e a documentação que deixa outra pessoa operar.\n\nComo eu trabalho\nTestes são o critério de aceite. Toda decisão fica escrita. Hoje lidero agentes de IA como liderava engenheiros: escopo definido, padrões claros e toda mudança revisada.\n\nAlguns resultados\n• Liderei a migração de ~250 objetos de Db2 para o Snowflake com agentes de IA, para um cliente dos EUA: nota 10/10.\n• Tech lead de um time de plataforma de dados de 8–9 engenheiros, integrando 80 fontes.\n• Cotações da B3 em tempo real com Kafka/MSK: até 5 segundos em picos de milhões de mensagens por minuto.\n• Uma tabela de 1 bilhão de linhas no Presto com qualquer agregação ou filtro em menos de 10 segundos.\n\nOpen source, construído como produto\n• Dummy User Manager: a mesma API em Python ou Go, sobre PostgreSQL ou MySQL, com paridade comprovada por mais de 1.400 requisições gravadas.\n• Lotofácil: pipeline medallion em dbt, relatório estatístico em três línguas e servidor MCP somente leitura.\n• Chess Trainer: do primeiro commit à v1.0 em 5 semanas, em 27 línguas.\n\nFora do trabalho: astronomia, xadrez e power metal, em que canto, toco teclado e componho como Philosoverse. E sou cocriador do \"Tu tens dados em casa?\", um canal sobre dados com humor."
+  "linkedin_about": null
 }

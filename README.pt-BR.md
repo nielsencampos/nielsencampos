@@ -34,7 +34,7 @@ dez 2022 – jan 2024 · Remoto, Brasil
 
 dez 2021 – nov 2022 · Brasil
 
-- Liderou como tech lead um time de plataforma de dados de 8–9 engenheiros: direção técnica, padrões de revisão de código e decisões de arquitetura.
+- Liderou como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.
 - Integrou 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.
 
 ### Engenheiro de Software · AgileThought
@@ -43,7 +43,7 @@ nov 2020 – out 2021 · Brasil
 
 Cliente: Santander
 
-- Construiu em Python um motor Spark num cluster Cloudera on-premise para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.
+- Construiu em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.
 
 ### Engenheiro de Big Data (freelancer) · Independent
 
@@ -83,4 +83,4 @@ Português (Nativo) · Inglês (C1) · Espanhol (Básico) · Japonês (Elementar
 
 <sub>Este currículo é feito como código. [Faça o seu a partir deste repositório](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.pt-BR.md).</sub>
 
-<sub>Versão 20261218.075758.BRT</sub>
+<sub>Versão 20261218.082115.BRT</sub>

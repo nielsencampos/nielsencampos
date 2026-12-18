@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075758.BRT",
+  "version": "20261218.082115.BRT",
   "lang": "es-419",
   "size": "medium",
   "tags": [],
@@ -54,7 +54,7 @@
         },
         {
           "id": "production-fixes",
-          "text": "Resolvió problemas antiguos de datos en producción en 3 clientes partiendo de la necesidad del negocio, y aseguró cada corrección con Great Expectations y pruebas dbt.",
+          "text": "Destrabó reportes que nunca se habían entregado en 3 clientes, corrigiendo la lectura de los datos de origen a partir de la necesidad del negocio, y aseguró cada corrección con Great Expectations y pruebas dbt.",
           "tags": [
             "analytics",
             "fde",
@@ -81,17 +81,7 @@
         "dbt",
         "SQL"
       ],
-      "bullets": [
-        {
-          "id": "toolkit",
-          "text": "Implementó el phData Toolkit en 3 clientes: traducción de SQL a Snowflake, verificación de los datos entre origen y destino y verificación de la configuración de Snowflake.",
-          "tags": [
-            "backend",
-            "fde",
-            "analytics"
-          ]
-        }
-      ]
+      "bullets": []
     },
     {
       "id": "easy-big-data",
@@ -160,7 +150,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Lideró como tech lead un equipo de plataforma de datos de 8–9 ingenieros: dirección técnica, estándares de revisión de código y decisiones de arquitectura.",
+          "text": "Lideró como tech lead un equipo de 8–9 ingenieros que construyó desde cero la plataforma de datos de Ânima en la nube, acelerando las respuestas a las preguntas del negocio.",
           "tags": [
             "architect",
             "fde",
@@ -178,7 +168,7 @@
         },
         {
           "id": "catalog",
-          "text": "Construyó un catálogo de datos en Streamlit con controles de calidad que alimentaban Snowflake y Databricks, y API REST que movían datos entre las empresas del grupo (Ânima, Vertex, Inspirali).",
+          "text": "Construyó un catálogo de datos en Streamlit que cubría toda la plataforma, con controles de calidad que alimentaban Snowflake y Databricks, además de API REST que movían datos entre las empresas del grupo (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -205,7 +195,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construyó en Python un motor Spark en un clúster Cloudera on-premise para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.",
+          "text": "Construyó en Python el primer motor Spark en un clúster Cloudera on-premises para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -268,7 +258,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Creó la práctica de big data de la empresa en AWS y lideró su equipo de inteligencia de datos, de 3 personas.",
+          "text": "Creó la práctica de big data de la empresa en AWS y lideró su equipo de inteligencia de datos de 3 personas, atendiendo a clientes de telecomunicaciones en Brasil y EE. UU., una empresa de puntos de tarjetas de crédito y una cadena de televisión.",
           "tags": [
             "architect",
             "fde"
@@ -304,7 +294,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Lideró las entregas del CRM de Claro para cuentas pyme y corporativas: hotfixes, planificación de migraciones y desarrollo hasta el release.",
+          "text": "Coordinó las entregas de la plataforma de CRM que atendía todas las cuentas de pequeñas, medianas y grandes empresas de Claro: hotfixes, planificación de migraciones y desarrollo hasta el release.",
           "tags": [
             "fde",
             "architect"
@@ -870,5 +860,5 @@
       }
     ]
   },
-  "linkedin_about": "Lo que más importa son las personas: entender lo que realmente necesitan y entregar exactamente eso. Y si la sala se ríe, el trabajo suele ir bien.\n\nMás de 20 años en tecnología, los últimos diez diseñando y liderando plataformas de datos en AWS, Snowflake y Databricks, sobre todo en Python. Aprendo el stack que el problema necesite. Cuido el ciclo completo: el problema del negocio, la arquitectura, las pruebas que lo demuestran y la documentación para que otro lo opere.\n\nCómo trabajo\nLas pruebas son el criterio de aceptación. Cada decisión queda escrita. Hoy lidero agentes de IA como lideraba ingenieros: alcance definido, estándares claros y cada cambio revisado.\n\nAlgunos resultados\n• Lideré la migración de ~250 objetos de Db2 a Snowflake con agentes de IA, para un cliente de EE. UU.: calificación 10/10.\n• Tech lead de un equipo de plataforma de datos de 8–9 ingenieros, integrando 80 fuentes.\n• Cotizaciones de B3 en tiempo real con Kafka/MSK: menos de 5 segundos en picos de millones de mensajes por minuto.\n• Una tabla de mil millones de filas en Presto con cualquier agregación o filtro en menos de 10 segundos.\n\nOpen source, construido como producto\n• Dummy User Manager: la misma API en Python o Go, sobre PostgreSQL o MySQL, con paridad probada por más de 1.400 solicitudes grabadas.\n• Lotofácil: pipeline medallion en dbt, reporte estadístico en tres idiomas y servidor MCP de solo lectura.\n• Chess Trainer: del primer commit a la v1.0 en 5 semanas, en 27 idiomas.\n\nFuera del trabajo: astronomía, ajedrez y power metal, donde canto, toco teclados y compongo como Philosoverse. Y soy cocreador de \"Tu tens dados em casa?\", canal sobre datos con humor."
+  "linkedin_about": null
 }

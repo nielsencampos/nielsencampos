@@ -6,6 +6,6 @@ End: Apr 2018
 Skills: AWS, Amazon EMR, Amazon S3, AWS Glue, Hive, Presto, Node.js, Oracle, SQL Server, MongoDB
 
 Description:
-• Started the company's big data practice on AWS and led its data intelligence team of 3.
+• Started the company's big data practice on AWS and led its data intelligence team of 3, serving telecom clients in Brazil and the US, a credit card rewards company and a TV broadcaster.
 • Added exact-size sampling (up to 10K rows) to Presto, which only sampled by percentage, served through a Node.js API.
 • Ran the performance lab that set ORC with Snappy as the storage standard, then delivered a 1-billion-row table to a US client where any aggregation or filter returned in under 10 seconds.

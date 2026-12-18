@@ -34,7 +34,7 @@ Dec 2022 – Jan 2024 · Remote, Brazil
 
 Dec 2021 – Nov 2022 · Brazil
 
-- Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.
+- Led a team of 8–9 engineers as tech lead that built Ânima's cloud data platform from scratch, speeding up answers to business questions.
 - Integrated 80 data sources (mostly Oracle, some SQL Server) into a platform architected on Airflow, Amazon S3, Databricks and Snowflake, with quality checks between every layer.
 
 ### Software Engineer · AgileThought
@@ -43,7 +43,7 @@ Nov 2020 – Oct 2021 · Brazil
 
 Client: Santander
 
-- Built a Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
+- Built the first Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
 
 ### Big Data Engineer (freelance) · Independent
 
@@ -83,4 +83,4 @@ Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
 
 <sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
 
-<sub>Version 20261218.075758.BRT</sub>
+<sub>Version 20261218.082115.BRT</sub>

@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075758.BRT",
+  "version": "20261218.082115.BRT",
   "lang": "en",
   "size": "medium",
   "tags": [],
@@ -54,7 +54,7 @@
         },
         {
           "id": "production-fixes",
-          "text": "Fixed long-standing production data issues at 3 clients by starting from the business need, then locking each fix in with Great Expectations and dbt tests.",
+          "text": "Unblocked reports that had never been delivered at 3 clients by fixing how source data was read, starting from the business need, then locking each fix in with Great Expectations and dbt tests.",
           "tags": [
             "analytics",
             "fde",
@@ -81,17 +81,7 @@
         "dbt",
         "SQL"
       ],
-      "bullets": [
-        {
-          "id": "toolkit",
-          "text": "Rolled out the phData Toolkit at 3 clients: SQL translation to Snowflake, source-to-target data checks, Snowflake config checks.",
-          "tags": [
-            "backend",
-            "fde",
-            "analytics"
-          ]
-        }
-      ]
+      "bullets": []
     },
     {
       "id": "easy-big-data",
@@ -160,7 +150,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.",
+          "text": "Led a team of 8–9 engineers as tech lead that built Ânima's cloud data platform from scratch, speeding up answers to business questions.",
           "tags": [
             "architect",
             "fde",
@@ -178,7 +168,7 @@
         },
         {
           "id": "catalog",
-          "text": "Built a Streamlit data catalog with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).",
+          "text": "Built a Streamlit data catalog covering the whole platform, with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -205,7 +195,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Built a Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
+          "text": "Built the first Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -268,7 +258,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Started the company's big data practice on AWS and led its data intelligence team of 3.",
+          "text": "Started the company's big data practice on AWS and led its data intelligence team of 3, serving telecom clients in Brazil and the US, a credit card rewards company and a TV broadcaster.",
           "tags": [
             "architect",
             "fde"
@@ -304,7 +294,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Led deliveries for Claro's CRM serving SMB and enterprise accounts: hotfixes, migration planning, and development through release.",
+          "text": "Coordinated deliveries for the CRM platform serving all of Claro's SMB and enterprise accounts: hotfixes, migration planning, and development through release.",
           "tags": [
             "fde",
             "architect"

@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075758.BRT",
+  "version": "20261218.082115.BRT",
   "lang": "en",
   "size": "extended",
   "tags": [],
@@ -54,7 +54,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Brought AI agents and skills (Claude, Snowflake Cortex Code) into day-to-day client delivery, from scaffolding new projects to maintaining dbt projects.",
+          "text": "Brought AI agents and skills (Claude, Snowflake Cortex Code) into day-to-day client delivery, from scaffolding new projects to maintaining dbt projects, for better documentation, smoother handoffs to other teams and faster bug fixes.",
           "tags": [
             "fde",
             "backend"
@@ -62,7 +62,7 @@
         },
         {
           "id": "production-fixes",
-          "text": "Fixed long-standing production data issues at 3 clients by starting from the business need, then locking each fix in with Great Expectations and dbt tests.",
+          "text": "Unblocked reports that had never been delivered at 3 clients by fixing how source data was read, starting from the business need, then locking each fix in with Great Expectations and dbt tests.",
           "tags": [
             "analytics",
             "fde",
@@ -79,7 +79,7 @@
         },
         {
           "id": "azure-projects",
-          "text": "Joined two 6-month Azure projects midway (Microsoft Fabric; Azure DevOps) to bring Spark and data governance practices, bridging client and analytics team.",
+          "text": "Joined two 6-month Azure projects midway (Microsoft Fabric; Azure DevOps), cut task run time from 45 to 15 minutes and delivered the data dictionary, bridging client and analytics team.",
           "tags": [
             "fde",
             "architect",
@@ -126,7 +126,7 @@
         },
         {
           "id": "ingestion",
-          "text": "Built Python ingestion pipelines on AWS into Snowflake, orchestrated with Airflow, with dbt models and tests on top.",
+          "text": "Built Python ingestion pipelines on AWS into Snowflake for 3 clients, orchestrated with Airflow, with dbt models and tests on top.",
           "tags": [
             "analytics",
             "backend"
@@ -225,7 +225,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.",
+          "text": "Led a team of 8–9 engineers as tech lead that built Ânima's cloud data platform from scratch, speeding up answers to business questions.",
           "tags": [
             "architect",
             "fde",
@@ -243,7 +243,7 @@
         },
         {
           "id": "catalog",
-          "text": "Built a Streamlit data catalog with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).",
+          "text": "Built a Streamlit data catalog covering the whole platform, with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -270,7 +270,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Built a Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
+          "text": "Built the first Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -278,7 +278,7 @@
         },
         {
           "id": "kafka",
-          "text": "Helped the team build event-driven integrations with Kafka and Python.",
+          "text": "Supported and maintained the team's event-driven integration mesh on Kafka and Python.",
           "tags": [
             "backend"
           ]
@@ -356,7 +356,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Started the company's big data practice on AWS and led its data intelligence team of 3.",
+          "text": "Started the company's big data practice on AWS and led its data intelligence team of 3, serving telecom clients in Brazil and the US, a credit card rewards company and a TV broadcaster.",
           "tags": [
             "architect",
             "fde"
@@ -400,7 +400,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Led deliveries for Claro's CRM serving SMB and enterprise accounts: hotfixes, migration planning, and development through release.",
+          "text": "Coordinated deliveries for the CRM platform serving all of Claro's SMB and enterprise accounts: hotfixes, migration planning, and development through release.",
           "tags": [
             "fde",
             "architect"
