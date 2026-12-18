@@ -5,6 +5,8 @@ Settings > General > Social preview.
 
     uv run python scripts/brand.py [--data data.yml] [--out build/brand]
 
+A copy of the photo on a blue background (photo-blue.jpg) goes there too.
+
 Only public fields are read: name, headline, tagline, photo, and the addresses of the site and of
 the repository (from the
 repository's origin remote, as the README does). The background takes its darkest tone from the
@@ -17,7 +19,7 @@ import argparse
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from cv import repository
 from cv.load import load_data
@@ -43,6 +45,36 @@ def corner_tone(photo: Image.Image) -> tuple[int, int, int]:
     boxes = [(0, 0, w // 8, h // 8), (w - w // 8, 0, w, h // 8)]
     pixels = [p for box in boxes for p in rgb.crop(box).get_flattened_data()]
     return tuple(sum(p[i] for p in pixels) // len(pixels) for i in range(3))  # type: ignore[return-value]
+
+
+def blue_backdrop(photo: Image.Image) -> Image.Image:
+    """The photo with its plain background replaced by a blue one, lighter behind the head.
+
+    The background is found by flood fill from the top edge and the upper sides, by color
+    distance: it works for a plain background (a studio wall, a solid color), not for a scene.
+    The mask is grown a little into the subject's dark fringe and blurred, so no halo stays."""
+    rgb = photo.convert("RGB")
+    w, h = rgb.size
+    probe = rgb.copy()
+    mark = (255, 0, 255)
+    seeds = [(x, 0) for x in range(0, w, 8)]
+    seeds += [(x, y) for y in range(0, int(h * 0.62), 8) for x in (0, w - 1)]
+    for seed in seeds:
+        if probe.getpixel(seed) != mark:
+            ImageDraw.floodfill(probe, seed, mark, thresh=34)
+    diff = ImageChops.difference(probe, Image.new("RGB", (w, h), mark)).convert("L")
+    mask = diff.point([255] + [0] * 255)  # pyright: ignore[reportUnknownMemberType]  # 0 = background
+    mask = mask.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1.8))
+    light, deep = (26, 84, 150), (8, 36, 72)
+    small = Image.new("RGB", (64, 64))
+    for x in range(64):
+        for y in range(64):
+            d = min(1.0, (((x - 32) / 64) ** 2 + ((y - 22) / 64) ** 2) ** 0.5 * 1.6)
+            small.putpixel(
+                (x, y), tuple(round(a + (b - a) * d) for a, b in zip(light, deep, strict=True))
+            )
+    backdrop = small.resize((w, h), Image.Resampling.BICUBIC)  # pyright: ignore[reportUnknownMemberType]
+    return Image.composite(backdrop, rgb, mask)
 
 
 def gradient(size: tuple[int, int], start: tuple[int, int, int]) -> Image.Image:
@@ -191,8 +223,9 @@ def main() -> None:
     photo_path = Path(who.photo)
     if not photo_path.is_absolute():
         photo_path = ROOT / photo_path
-    photo = Image.open(photo_path)
-    tone = corner_tone(photo)
+    original = Image.open(photo_path)
+    tone = corner_tone(original)
+    photo = blue_backdrop(original)
     where = repository.slug(ROOT)
     links = [repository.pages(where), repository.home(where)]
     args.out.mkdir(parents=True, exist_ok=True)
@@ -203,6 +236,9 @@ def main() -> None:
     for name, image in written.items():
         image.save(args.out / name, optimize=True)
         print(args.out / name, image.size)
+    # The profile photo itself on the blue background, for LinkedIn and anywhere else.
+    photo.save(args.out / "photo-blue.jpg", quality=92)
+    print(args.out / "photo-blue.jpg", photo.size)
 
 
 if __name__ == "__main__":
