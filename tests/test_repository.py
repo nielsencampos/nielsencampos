@@ -52,10 +52,10 @@ def test_no_remote(tmp_path: Path) -> None:
 def test_readme_links_the_pdfs(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("GITHUB_REPOSITORY", "someone/resume")
 
-    def write(*_: object) -> None:
-        pass
+    def render(*_: object) -> build.pdf.Rendered:  # the PDFs have tests of their own
+        return build.pdf.Rendered(pdf=b"", pages=1)
 
-    monkeypatch.setattr(build.pdf, "write", write)
+    monkeypatch.setattr(build.pdf, "render", render)
     build_public(prepare(EXAMPLE, CONFIG), tmp_path)
     url = "https://github.com/someone/resume/releases/latest/download"
     en = (tmp_path / "README.md").read_text("utf-8")
@@ -72,10 +72,10 @@ def test_readme_links_the_pdfs(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) 
 def test_readme_links_the_template_guide(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("GITHUB_REPOSITORY", "someone/resume")
 
-    def write(*_: object) -> None:
-        pass
+    def render(*_: object) -> build.pdf.Rendered:  # the PDFs have tests of their own
+        return build.pdf.Rendered(pdf=b"", pages=1)
 
-    monkeypatch.setattr(build.pdf, "write", write)
+    monkeypatch.setattr(build.pdf, "render", render)
     build_public(prepare(EXAMPLE, CONFIG), tmp_path)
     url = "https://github.com/someone/resume/blob/HEAD/docs"
     en = (tmp_path / "README.md").read_text("utf-8")
