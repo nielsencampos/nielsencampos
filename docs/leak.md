@@ -3,7 +3,7 @@
 **English** · [Português (Brasil)](leak.pt-BR.md) · [Español (Latinoamérica)](leak.es-419.md)
 
 `cv leak` checks that nothing private is in what the repository makes public. It runs as a
-pre-commit hook, as a CI step and, in its first form, inside `cv release` (see
+pre-commit hook, as a CI step and inside `cv release` (see
 [release.md](release.md)). The code is `src/cv/leak.py`.
 
 ```bash
@@ -17,8 +17,15 @@ uv run cv leak --tree --root /tmp/cv --data example_data.yml   # a build folder,
 - Every file of the index (`git ls-files`): in a pre-commit hook, the commit about to be made.
 - The public PDFs in `build/release/` when they are built: their text, their metadata and the
   targets of their links (a `mailto:` does not show in the text).
-- Binary files (fonts, images) are skipped. A finding names the file, the line and the kind of
-  value, never the value: a generic one shows its first three characters only.
+- In images, the metadata a viewer never shows (EXIF with GPS, XMP, text chunks, C2PA manifests).
+  A committed PNG passes only with the chunks that draw pixels (`IHDR`, `PLTE`, `IDAT`, `IEND`,
+  `tRNS`, `gAMA`, `cHRM`, `sRGB`, `sBIT`, `bKGD`, `pHYs`: numbers, no room for a name or a date); a
+  JPEG, also one a public PDF embeds, only without `APP1` to `APP15`, `COM` or an `APP0` other
+  than JFIF. GIF, WebP, TIFF, HEIC, AVIF and JPEG XL are a finding: convert them to PNG. Other
+  binary files (fonts) are skipped.
+
+A finding names the file, the line and the kind of value, never the value: a generic one shows its
+first three characters only.
 
 ## The rules
 

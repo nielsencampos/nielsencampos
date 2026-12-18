@@ -28,11 +28,11 @@ Both read `data.yml` and `cv.toml` here (`--data`, `--config` to change; the exa
 3. **the same build**: `data.yml` built again at that version's moment, into a temporary folder.
    It must give the committed `content/` and READMEs byte for byte; if not, `data.yml` changed after
    that build: build again, open a pull request, merge, then release. Its PDFs are the assets.
-4. **leak test**: the non-public values of `identity` (e-mail, phone in any format, street, postal
-   code, birth date) and `settings.forbidden_terms` against every one of those files, PDF text,
-   metadata and links included. Any finding stops here, with the file and what was found (never
-   the value itself). `cv leak` runs the same test, and more, on every commit: see
-   [leak.md](leak.md).
+4. **leak test**: the whole `cv leak` test over every file of that build: the non-public values of
+   `identity` (e-mail, phone in any format, street, postal code, birth date),
+   `settings.forbidden_terms`, anything shaped like an e-mail, a phone or a postal code, and image
+   metadata; PDF text, metadata, links and embedded images included. Any finding stops here, with
+   the file and what was found (never the value itself). See [leak.md](leak.md).
 5. **publish**, after `Release <tag>, and delete <older>? [y/N]` (anything but `y`/`yes` stops;
    `--dry-run` only prints these):
 
