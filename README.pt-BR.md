@@ -10,7 +10,7 @@ Leia em: [English](README.md) · [Español (Latinoamérica)](README.es-419.md)
 
 Transformo necessidades do cliente em produtos de dados documentados e testados.
 
-Data Platform Engineer com mais de 20 anos em tecnologia, os últimos dez construindo plataformas de dados em Python, na AWS, no Snowflake e no Databricks. Já liderou arquitetura e um time de 8–9 engenheiros; entrega com agentes de IA, testes como critério de aceite.
+Sou Data Platform Engineer com mais de 20 anos em tecnologia, os últimos dez construindo plataformas de dados em Python, na AWS, no Snowflake e no Databricks. Liderei arquitetura e um time de 8–9 engenheiros; entrego com agentes de IA, com testes como critério de aceite.
 
 ## Experiência
 
@@ -70,7 +70,7 @@ mar 2015 – jun 2017 · São Paulo, Brasil
 
 ## Formação
 
-- Bacharelado em Ciência da Computação · Centro Universitário Augusto Motta
+- Bacharelado em Ciência da Computação · Centro Universitário Augusto Motta (UNISUAM), campus Bonsucesso
 
 ## Certificações
 
@@ -84,4 +84,4 @@ Português (Nativo) · Inglês (C1) · Espanhol (Básico) · Japonês (Elementar
 
 <sub>Este currículo é feito como código. [Faça o seu a partir deste repositório](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.pt-BR.md).</sub>
 
-<sub>Versão 20261217.221935.BRT</sub>
+<sub>Versão 20261218.064908.BRT</sub>

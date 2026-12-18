@@ -1,11 +1,11 @@
 {
   "format": 3,
-  "version": "20261217.221935.BRT",
+  "version": "20261218.064908.BRT",
   "lang": "en",
   "size": "extended",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-17",
+  "build_date": "2026-12-18",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Product mindset, client-facing, documentation-first",
@@ -19,7 +19,7 @@
     },
     "location": "Osasco, São Paulo, Brazil · Remote"
   },
-  "summary": "Data Platform Engineer with 20+ years in technology, including a decade in telecom. For the last ten years he has designed and built data platforms, mostly in Python, on AWS, Snowflake and Databricks: led a team of 8–9 engineers as tech lead, migrated ~250 Db2 objects to Snowflake with AI agents in 4 months (rated 10/10), and fixed long-standing production data issues at 3 clients by starting from the business need. He brings AI agents into everyday delivery with tests as the acceptance gate, and treats every deliverable as a product, as his open-source projects show: tested, documented and ready for someone else to run.",
+  "summary": "I'm a Data Platform Engineer with 20+ years in technology, including a decade in telecom. For the last ten years I have designed and built data platforms, mostly in Python, on AWS, Snowflake and Databricks: I led a team of 8–9 engineers as tech lead, migrated ~250 Db2 objects to Snowflake with AI agents in 4 months (rated 10/10), and fixed long-standing production data issues at 3 clients by starting from the business need. I bring AI agents into everyday delivery, with tests as the acceptance gate, and build my open-source projects the same way: tested, documented and ready for someone else to run.",
   "experience": [
     {
       "id": "phdata-senior",

@@ -46,6 +46,7 @@
   "age": "{years} years old",
   "nationality": "Nationality",
   "grade": "Grade",
+  "campus": "{name} campus",
   "groups": {
     "languages": "Languages",
     "secondary_languages": "Secondary Languages",

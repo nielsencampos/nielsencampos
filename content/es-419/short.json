@@ -1,11 +1,11 @@
 {
   "format": 3,
-  "version": "20261217.221935.BRT",
+  "version": "20261218.064908.BRT",
   "lang": "es-419",
   "size": "short",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-17",
+  "build_date": "2026-12-18",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidad de producto, cerca del cliente, documentación primero",
@@ -19,7 +19,7 @@
     },
     "location": "Osasco, São Paulo, Brazil · Remoto"
   },
-  "summary": "Data Platform Engineer con más de 20 años en tecnología, los últimos diez construyendo plataformas de datos en Python, en AWS, Snowflake y Databricks. Ha liderado arquitectura y un equipo de 8–9 ingenieros; entrega con agentes de IA, pruebas como criterio de aceptación.",
+  "summary": "Soy Data Platform Engineer con más de 20 años en tecnología, los últimos diez construyendo plataformas de datos en Python, en AWS, Snowflake y Databricks. He liderado arquitectura y un equipo de 8–9 ingenieros; entrego con agentes de IA, con pruebas como criterio de aceptación.",
   "experience": [
     {
       "id": "phdata-senior",
