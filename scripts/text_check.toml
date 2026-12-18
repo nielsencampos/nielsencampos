@@ -16,6 +16,8 @@ all = [
     # The words of the project: the timezone data, the window of experience and git's ignore.
     "metazone", "lookback", "gitignored", "READMEs", "PDFs", "tagline", "pitch", "headline",
     "schema", "medallion",
+    # Image formats and metadata, named by their acronyms (docs/leak.md).
+    "XMP", "C2PA", "JFIF", "HEIC",
     # A resume's bullet points and the Claude Code skills, as developers say them in every language.
     "bullet", "bullets", "skill", "skills",
     # "Claude Code", the AI assistant the skills in .claude/skills/ run in.

@@ -18,8 +18,8 @@ uv run cv leak --tree --root /tmp/cv --data example_data.yml   # uma pasta de bu
   feito.
 - Os PDFs públicos em `build/release/`, quando eles são gerados: o texto, os metadados e os
   destinos dos links (um `mailto:` não aparece no texto).
-- Nas imagens, os metadados que nenhum visualizador mostra (EXIF com GPS, XMP, chunks de texto,
-  manifestos C2PA). Um PNG commitado só passa com os chunks que desenham pixels (`IHDR`, `PLTE`,
+- Nas imagens, os metadados que nenhum visualizador mostra (EXIF com GPS, XMP, blocos de texto,
+  manifestos C2PA). Um PNG commitado só passa com os blocos que desenham a imagem (`IHDR`, `PLTE`,
   `IDAT`, `IEND`, `tRNS`, `gAMA`, `cHRM`, `sRGB`, `sBIT`, `bKGD`, `pHYs`: números, sem espaço para
   um nome ou uma data); um JPEG, inclusive um que um PDF público embute, só sem `APP1` a `APP15`,
   `COM` ou um `APP0` que não seja JFIF. GIF, WebP, TIFF, HEIC, AVIF e JPEG XL são um achado:

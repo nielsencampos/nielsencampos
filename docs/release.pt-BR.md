@@ -30,11 +30,11 @@ exemplo precisam de `--out`, o checkout de onde publicar). Os passos:
    temporária. Ele precisa dar o `content/` e os READMEs commitados byte a byte; se não der, o
    `data.yml` mudou depois desse build: construa de novo, abra um pull request, faça o merge e
    publique. Os PDFs dele são os anexos.
-4. **teste de vazamento**: o teste inteiro do `cv leak` sobre cada arquivo desse build: os valores
-   não públicos do `identity` (e-mail, telefone em qualquer formato, rua, CEP, data de nascimento),
-   os `settings.forbidden_terms`, qualquer coisa com cara de e-mail, telefone ou CEP, e os
-   metadados de imagens; incluindo o texto, os metadados, os links e as imagens embutidas dos PDFs.
-   Qualquer achado para aqui, com o arquivo e o que foi achado (nunca o valor em si). Veja o
+4. **teste de vazamento**: o teste inteiro do `cv leak` sobre cada arquivo que o build gerou: os
+   valores não públicos do `identity` (e-mail, telefone em qualquer formato, rua, CEP, data de
+   nascimento), os `settings.forbidden_terms`, qualquer coisa com cara de e-mail, telefone ou CEP,
+   e os metadados de imagens; incluindo o texto, os metadados, os links e as imagens embutidas dos
+   PDFs. Qualquer achado para aqui, com o arquivo e o que foi achado (nunca o valor em si). Veja o
    [leak.md](leak.pt-BR.md).
 5. **publicação**, depois de `Release <tag>, and delete <older>? [y/N]` (qualquer resposta que não
    seja `y`/`yes` para tudo; o `--dry-run` só mostra estes comandos):
