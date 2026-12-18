@@ -1,0 +1,11 @@
+Title: Ingeniero de Big Data (freelance)
+Company: Independent
+Location: Brasil
+Start: ago 2018
+End: ene 2020
+Skills: Python, R, AWS, Amazon EMR, Amazon S3, Airflow, Teradata, SQL Server
+
+Description:
+• Redujo de hasta 15 días a 2 días un pipeline pesado en R de una empresa de viajes, en 3 meses, cambiando un servidor siempre encendido por un clúster de Amazon EMR que solo se levantaba cuando corría el job.
+• Entregó un validador de calidad de datos en stored procedures de Teradata, con umbrales que señalaban las cargas fuera del rango esperado.
+• Construyó pipelines de ETL en Python en AWS orquestados con Airflow, con validación y deduplicación en la ingesta.

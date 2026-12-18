@@ -1,0 +1,3 @@
+School: Centro Universitário Augusto Motta
+Degree: Bachelor's Degree in Computer Science
+Location: Rio de Janeiro, Brazil

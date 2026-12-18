@@ -1,0 +1,6 @@
+Title: Tu tens dados em casa?
+Link (youtube): https://www.youtube.com/@tutensdadosemcasa
+Link (instagram): https://www.instagram.com/tutensdadosemcasa/
+
+Description:
+Cocriador · Canal em português sobre dados, contado com humor. Gravado no StreamYard; os episódios são editados com o Claude Code (o mascote do canal, Cláudio Coda) usando Python e as bibliotecas dele.

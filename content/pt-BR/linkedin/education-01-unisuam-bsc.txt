@@ -1,0 +1,3 @@
+School: Centro Universitário Augusto Motta
+Degree: Bacharelado em Ciência da Computação
+Location: Rio de Janeiro, Brasil

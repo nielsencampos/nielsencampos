@@ -1,0 +1,3 @@
+School: Centro Universitário Augusto Motta
+Degree: Licenciatura en Ciencias de la Computación
+Location: Río de Janeiro, Brasil

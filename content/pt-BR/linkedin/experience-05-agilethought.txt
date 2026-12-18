@@ -1,0 +1,11 @@
+Title: Engenheiro de Software
+Company: AgileThought
+Location: Brasil
+Start: nov 2020
+End: out 2021
+Skills: Python, Spark, Kafka, Cloudera, Control-M
+
+Description:
+Cliente: Santander
+• Construiu em Python um motor Spark num cluster Cloudera on-premise para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.
+• Ajudou o time a construir integrações orientadas a eventos com Kafka e Python.

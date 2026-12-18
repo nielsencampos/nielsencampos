@@ -1,0 +1,14 @@
+Title: Engenheiro de Dados Sênior
+Company: phData
+Location: Remoto (clientes nos EUA)
+Start: fev 2025
+End: nov 2026
+Skills: Python, Snowflake, Cortex Code, Claude, IBM Db2, dbt, Great Expectations, AWS, Microsoft Fabric, Azure DevOps
+
+Description:
+• Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses exatos, para um cliente dos EUA, num time de 3, com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) traduzindo para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.
+• Levou agentes e skills de IA (Claude, Snowflake Cortex Code) para o dia a dia das entregas aos clientes, da criação de projetos novos à manutenção de projetos dbt.
+• Resolveu problemas antigos de dados em produção em 3 clientes partindo da necessidade do negócio, e travou cada correção com Great Expectations e testes dbt.
+• Mentorou engenheiros plenos e associates em 2025–2026, com revisão de código e pareamento.
+• Entrou no meio de dois projetos Azure de 6 meses (Microsoft Fabric; Azure DevOps) para trazer boas práticas de Spark e de governança de dados, fazendo a ponte entre o cliente e o time de analytics.
+• Orquestrou ETL em Python com Airflow no Amazon MWAA para um cliente da área de saúde, carregando dados do Amazon S3 no Snowflake.
