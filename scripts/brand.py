@@ -5,7 +5,8 @@ Settings > General > Social preview.
 
     uv run python scripts/brand.py [--data data.yml] [--out build/brand]
 
-Only public fields are read: name, headline, tagline, photo, and the site's address (from the
+Only public fields are read: name, headline, tagline, photo, and the addresses of the site and of
+the repository (from the
 repository's origin remote, as the README does). The background takes its darkest tone from the
 photo's own background, so the photo sits in it naturally.
 """
@@ -115,7 +116,7 @@ def circle(photo: Image.Image, size: int, ring: int) -> Image.Image:
 
 
 def linkedin_background(
-    tone: tuple[int, int, int], headline: str, tagline: str, site: str
+    tone: tuple[int, int, int], headline: str, tagline: str, links: list[str]
 ) -> Image.Image:
     """1584x396. LinkedIn puts the profile photo over the bottom left, so the text sits right."""
     w, h = 1584, 396
@@ -130,11 +131,14 @@ def linkedin_background(
     lines = [(role, title, INK), *((line, body, MUTED) for line in wrap(rest, body, 700))]
     lines += [(line, body, INK) for line in wrap(tagline, body, 700)]
     heights = [face.size + 14 for _, face, _ in lines]
-    y = (h - sum(heights) - 50) // 2
+    y = (h - sum(heights) - 22 - 32 * len(links)) // 2
     for (text, face, color), step in zip(lines, heights, strict=True):
         draw.text((right, y), text, font=face, fill=color, anchor="ra")
         y += step
-    draw.text((right, y + 22), link_text(site), font=small, fill=ACCENT, anchor="ra")
+    y += 22
+    for url in links:
+        draw.text((right, y), link_text(url), font=small, fill=ACCENT, anchor="ra")
+        y += 32
     return image
 
 
@@ -144,7 +148,7 @@ def social_card(
     name: str,
     headline: str,
     tagline: str,
-    site: str,
+    links: list[str],
 ) -> Image.Image:
     """1280x640: photo in a circle on the left, who and what on the right."""
     w, h = 1280, 640
@@ -153,8 +157,8 @@ def social_card(
     image.paste(portrait, (90, (h - portrait.height) // 2), portrait)
     draw = ImageDraw.Draw(image)
     x, width = 540, 680
-    draw.text((x, 120), "RESUME", font=font("SemiBold", 24), fill=ACCENT)
-    y = 158
+    draw.text((x, 100), "RESUME", font=font("SemiBold", 24), fill=ACCENT)
+    y = 138
     big = font("Bold", 58)
     for line in wrap(name, big, width):
         draw.text((x, y), line, font=big, fill=INK)
@@ -170,8 +174,11 @@ def social_card(
     for line in wrap(tagline, body, width):
         draw.text((x, y), line, font=body, fill=INK)
         y += 34
-    draw.text((x, y + 22), link_text(site), font=font("Medium", 24), fill=ACCENT)
-    pipelines(image, (x, y + 80, w - 70, h - 30), seed=3)
+    y += 20
+    for url in links:
+        draw.text((x, y), link_text(url), font=font("Medium", 24), fill=ACCENT)
+        y += 34
+    pipelines(image, (x, y + 30, w - 70, h - 30), seed=3)
     return image
 
 
@@ -186,11 +193,12 @@ def main() -> None:
         photo_path = ROOT / photo_path
     photo = Image.open(photo_path)
     tone = corner_tone(photo)
-    site = repository.pages(repository.slug(ROOT))
+    where = repository.slug(ROOT)
+    links = [repository.pages(where), repository.home(where)]
     args.out.mkdir(parents=True, exist_ok=True)
     written = {
-        "linkedin-background.png": linkedin_background(tone, who.headline, who.tagline, site),
-        "social-preview.png": social_card(tone, photo, who.name, who.headline, who.tagline, site),
+        "linkedin-background.png": linkedin_background(tone, who.headline, who.tagline, links),
+        "social-preview.png": social_card(tone, photo, who.name, who.headline, who.tagline, links),
     }
     for name, image in written.items():
         image.save(args.out / name, optimize=True)
