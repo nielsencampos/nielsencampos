@@ -27,6 +27,7 @@ content/
       interests.txt
     topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)
   logos/<file>.svg         the logos of those topics, from topics/logos/
+  languages.json           the languages of cv.toml, in its order (the first is the main one), for the site
 README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
@@ -40,7 +41,7 @@ JSON, porque el sitio (Astro) lo lee de forma nativa. Cada archivo es un `Resume
 
 | Clave | Qué |
 |---|---|
-| `format` | versión de la forma (3) |
+| `format` | versión de la forma (4) |
 | `version` | el tag de versión del build (`cv.version.tag()`), que se muestra en el pie del sitio |
 | `lang`, `size`, `tags`, `channel`, `build_date` | cómo se hizo la selección |
 | `identity` | exactamente los campos públicos: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links` y `location` ("Ciudad, Estado, País · Remoto", derivado de la dirección) |

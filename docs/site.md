@@ -28,7 +28,8 @@ Section titles and those marks are the words of the build (`content/<lang>/label
 `src/cv/labels.py`); the few words only the site writes ("Download PDF", the size names) are in
 `site/words.mjs`.
 
-The languages are those of `cv.toml`, in its order: the first one is the root of the site.
+The languages are those of `cv.toml`, in its order, which `cv build` writes in `content/languages.json`: the
+first one is the root of the site.
 
 ## How it is built
 

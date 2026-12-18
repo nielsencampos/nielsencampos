@@ -236,6 +236,9 @@ def built(src: Source, tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def test_content_files(src: Source, built: Path) -> None:
+    # The languages, in the order of cv.toml: the site reads them here, not in cv.toml.
+    languages = json.loads((built / "content" / "languages.json").read_text("utf-8"))
+    assert languages == CONFIG.languages == ["en", "pt-BR", "es-419"]
     for lang in CONFIG.languages:
         # The words of the generator, for the site.
         words = json.loads((built / "content" / lang / "labels.json").read_text("utf-8"))

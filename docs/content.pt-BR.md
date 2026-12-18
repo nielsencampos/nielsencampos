@@ -27,6 +27,7 @@ content/
       interests.txt
     topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)
   logos/<file>.svg         the logos of those topics, from topics/logos/
+  languages.json           the languages of cv.toml, in its order (the first is the main one), for the site
 README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
@@ -40,7 +41,7 @@ mais o `"format"`, que sobe quando o formato muda:
 
 | Chave | O quê |
 |---|---|
-| `format` | versão do formato (3) |
+| `format` | versão do formato (4) |
 | `version` | a tag de versão do build (`cv.version.tag()`), mostrada no rodapé do site |
 | `lang`, `size`, `tags`, `channel`, `build_date` | como ele foi selecionado |
 | `identity` | exatamente os campos públicos: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links` e `location` ("Cidade, Estado, País · Remoto", derivado do endereço) |

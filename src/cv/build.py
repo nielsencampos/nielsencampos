@@ -27,7 +27,8 @@ from cv.select import Channel, Resume, Translations, in_window, select
 # Bumped when the shape of the JSON in content/ changes, so the site can tell.
 # 2: "version", the tag of the build (the site shows it in its footer).
 # 3: topics have a "slug" and no "explain"; their explanations are in <lang>/topics/<slug>.json.
-CONTENT_FORMAT = 3
+# 4: languages.json, the languages of cv.toml in their order (the site no longer reads cv.toml).
+CONTENT_FORMAT = 4
 # The checkout this package runs from: where docs/ is.
 REPOSITORY = Path(__file__).resolve().parents[2]
 
@@ -157,7 +158,8 @@ def public_pdf(lang: str, size: Size) -> str:
 
 def build_public(src: Source, out: Path) -> list[Path]:
     """content/<lang>/<size>.json, content/<lang>/labels.json, content/<lang>/linkedin/*.txt,
-    content/<lang>/topics/<slug>.json with content/logos/ (cv.topics), README[.<lang>].md and
+    content/<lang>/topics/<slug>.json with content/logos/ (cv.topics), content/languages.json,
+    README[.<lang>].md and
     build/release/cv-<size>.<lang>.pdf (no tags, no --show).
 
     content/ and build/release/ are generated: they are emptied first, so nothing stale (a removed
@@ -214,6 +216,10 @@ def build_public(src: Source, out: Path) -> list[Path]:
         path.write_text(readme.render(short, links, src.version, pdfs, guide), encoding="utf-8")
         written.append(path)
     written += topics.write(src.data, src.config, content)
+    # The languages in the order of cv.toml: the site shows the first one at its root.
+    path = content / "languages.json"
+    path.write_text(json.dumps(src.config.languages) + "\n", encoding="utf-8")
+    written.append(path)
     return written
 
 

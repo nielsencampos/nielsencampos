@@ -28,7 +28,8 @@ páginas con logotipos lo dicen en una nota breve. Los títulos de las secciones
 palabras del build (`content/<lang>/labels.json`, de `src/cv/labels.py`); las pocas palabras que
 solo escribe el sitio ("Descargar PDF", los nombres de los tamaños) están en `site/words.mjs`.
 
-Los idiomas son los de `cv.toml`, en su orden: el primero es la raíz del sitio.
+Los idiomas son los de `cv.toml`, en su orden, que `cv build` escribe en `content/languages.json`: el primero
+es la raíz del sitio.
 
 ## Cómo se construye
 
