@@ -1,6 +1,6 @@
 {
   "format": 3,
-  "version": "20261218.064908.BRT",
+  "version": "20261218.065328.BRT",
   "lang": "es-419",
   "size": "short",
   "tags": [],
@@ -19,7 +19,7 @@
     },
     "location": "Osasco, São Paulo, Brazil · Remoto"
   },
-  "summary": "Soy Data Platform Engineer con más de 20 años en tecnología, los últimos diez construyendo plataformas de datos en Python, en AWS, Snowflake y Databricks. He liderado arquitectura y un equipo de 8–9 ingenieros; entrego con agentes de IA, con pruebas como criterio de aceptación.",
+  "summary": "Como Data Platform Engineer con más de 20 años en tecnología, he dedicado los últimos diez a construir plataformas de datos en Python, en AWS, Snowflake y Databricks. He liderado arquitectura y un equipo de 8–9 ingenieros; entrego con agentes de IA, con pruebas como criterio de aceptación.",
   "experience": [
     {
       "id": "phdata-senior",

@@ -10,7 +10,7 @@ Read in: [Português (Brasil)](README.pt-BR.md) · [Español (Latinoamérica)](R
 
 I turn client needs into documented, tested data products.
 
-I'm a Data Platform Engineer with 20+ years in technology, the last ten building data platforms, mostly in Python, on AWS, Snowflake and Databricks. I have led architecture and a team of 8–9 engineers, and I ship with AI coding agents, with tests as the acceptance gate.
+As a Data Platform Engineer with 20+ years in technology, I have spent the last ten building data platforms, mostly in Python, on AWS, Snowflake and Databricks. I have led architecture and a team of 8–9 engineers, and I ship with AI coding agents, with tests as the acceptance gate.
 
 ## Experience
 
@@ -84,4 +84,4 @@ Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
 
 <sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
 
-<sub>Version 20261218.064908.BRT</sub>
+<sub>Version 20261218.065328.BRT</sub>

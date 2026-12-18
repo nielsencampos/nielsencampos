@@ -1,6 +1,6 @@
 {
   "format": 3,
-  "version": "20261218.064908.BRT",
+  "version": "20261218.065328.BRT",
   "lang": "en",
   "size": "short",
   "tags": [],
@@ -19,7 +19,7 @@
     },
     "location": "Osasco, São Paulo, Brazil · Remote"
   },
-  "summary": "I'm a Data Platform Engineer with 20+ years in technology, the last ten building data platforms, mostly in Python, on AWS, Snowflake and Databricks. I have led architecture and a team of 8–9 engineers, and I ship with AI coding agents, with tests as the acceptance gate.",
+  "summary": "As a Data Platform Engineer with 20+ years in technology, I have spent the last ten building data platforms, mostly in Python, on AWS, Snowflake and Databricks. I have led architecture and a team of 8–9 engineers, and I ship with AI coding agents, with tests as the acceptance gate.",
   "experience": [
     {
       "id": "phdata-senior",
