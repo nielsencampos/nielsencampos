@@ -83,7 +83,8 @@ The photo is public: put it in `assets/photo.png` and set `identity.photo: asset
 `data.yml` is written in the first language of `cv.toml`. Each other language has its own file,
 `data.<lang>.yml`, with the same texts keyed by the ids of the items, in the same nesting.
 Names (companies, schools, products, technologies) are written once, in `data.yml`, and are never
-translated.
+translated. Of the address, only the country of the public location is translated
+(`identity.address.country`); the city and the state are names, written as in `data.yml`.
 
 ```yaml
 experience:
@@ -100,6 +101,7 @@ experience:
 | Setting | What |
 |---|---|
 | `languages` | the languages of every output; the first one is the main language and the root of the site. Each language needs its words in `src/cv/labels.py` |
+| `linkedin_languages` | the languages of the LinkedIn texts, among `languages` (`["en"]` for a profile in English only); without it, every language |
 | `lookback_years` | dated experience only if it ends within this many years of the build |
 | `tz_suffix` | how the timezone of the version tag (`YYYYMMDD.HHMMSS.TZ`) is written: `abbr` (BRT), `name` or `offset` |
 
@@ -133,6 +135,10 @@ two: a longer one is not written, and the fix is fewer words, never a smaller fo
 languages and interests), within LinkedIn's limits. They are an exact mirror of the `extended`
 resume: paste them as they are. An item with `linkedin: false` stays off, and so does a topic
 whose only evidence is in such an item. See [content.md](content.md).
+
+They are written, and their limits checked, only in the languages of `linkedin_languages` in
+`cv.toml` (every language when it is not set). A language without LinkedIn texts needs no
+translation of `linkedin.about`.
 
 For the profile's look, `uv run python scripts/brand.py` makes, from the public fields only, the
 LinkedIn background (1584 × 396), a 1280 × 640 card for GitHub's social preview and other networks, and

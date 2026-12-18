@@ -28,7 +28,8 @@ com logotipos dizem isso numa nota curta. Os títulos de seção e essas marcas 
 (`content/<lang>/labels.json`, do `src/cv/labels.py`); as poucas palavras que só o site escreve
 ("Baixar PDF", os nomes dos tamanhos) ficam no `site/words.mjs`.
 
-As línguas são as do `cv.toml`, na ordem dele: a primeira é a raiz do site.
+As línguas são as do `cv.toml`, na ordem dele, que o `cv build` escreve em `content/languages.json`: a primeira
+é a raiz do site.
 
 ## Como ele é gerado
 

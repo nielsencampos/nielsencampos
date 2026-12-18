@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.082115.BRT",
   "lang": "pt-BR",
   "size": "short",
   "tags": [],
@@ -8,7 +8,7 @@
   "build_date": "2026-12-18",
   "identity": {
     "name": "Nielsen Mendes Campos",
-    "headline": "Data Platform Engineer · Mentalidade de produto, perto do cliente, documentação em primeiro lugar",
+    "headline": "Data Platform Engineer · Mentalidade de produto, atuação junto ao cliente, documentação em primeiro lugar",
     "tagline": "Produtos de dados construídos com o cliente, documentados para durar",
     "pitch": "Transformo necessidades do cliente em produtos de dados documentados e testados.",
     "work_mode": "Remoto",
@@ -17,7 +17,7 @@
       "linkedin": "https://www.linkedin.com/in/nielsenmendescampos/",
       "github": "https://github.com/nielsencampos"
     },
-    "location": "Osasco, São Paulo, Brazil · Remoto"
+    "location": "Osasco, São Paulo, Brasil · Remoto"
   },
   "summary": "Como Data Platform Engineer com mais de 20 anos em tecnologia, dediquei os últimos dez a construir plataformas de dados em Python, na AWS, no Snowflake e no Databricks. Liderei arquitetura e um time de 8–9 engenheiros; entrego com agentes de IA, com testes como critério de aceite.",
   "experience": [
@@ -45,20 +45,11 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses exatos, para um cliente dos EUA, num time de 3, com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) traduzindo para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
+          "text": "Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses, para um cliente dos EUA, num time de 3, traduzindo-os com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
           "tags": [
             "architect",
             "analytics",
             "fde"
-          ]
-        },
-        {
-          "id": "production-fixes",
-          "text": "Resolveu problemas antigos de dados em produção em 3 clientes partindo da necessidade do negócio, e travou cada correção com Great Expectations e testes dbt.",
-          "tags": [
-            "analytics",
-            "fde",
-            "architect"
           ]
         }
       ]
@@ -111,7 +102,7 @@
       "bullets": [
         {
           "id": "b3-latency",
-          "text": "Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
+          "text": "Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
           "tags": [
             "backend",
             "architect"
@@ -141,7 +132,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Liderou como tech lead um time de plataforma de dados de 8–9 engenheiros: direção técnica, padrões de revisão de código e decisões de arquitetura.",
+          "text": "Liderou como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
           "tags": [
             "architect",
             "fde",
@@ -151,7 +142,7 @@
         },
         {
           "id": "platform",
-          "text": "Desenhou a plataforma com Airflow, Amazon S3, Databricks e Snowflake, integrando 80 fontes de dados (a maioria Oracle, algumas SQL Server) com checagens de qualidade entre todas as camadas.",
+          "text": "Integrou 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.",
           "tags": [
             "architect",
             "analytics"
@@ -178,7 +169,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construiu em Python um motor Spark num cluster Cloudera on-premise para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
+          "text": "Construiu em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -684,5 +675,5 @@
       }
     ]
   },
-  "linkedin_about": "O que mais importa são as pessoas: entender o que realmente precisam e entregar com excelência, sem perder o alvo. E se a sala está rindo, o trabalho costuma ir bem.\n\nMais de 20 anos em tecnologia, os últimos dez desenhando e liderando plataformas de dados em AWS, Snowflake e Databricks, principalmente em Python. Aprendo a stack que o problema pedir. Cuido do ciclo inteiro: o problema do negócio, a arquitetura, os testes que provam que funciona e a documentação que deixa outra pessoa operar.\n\nComo eu trabalho\nTestes são o critério de aceite. Toda decisão fica escrita. Hoje lidero agentes de IA como liderava engenheiros: escopo definido, padrões claros e toda mudança revisada.\n\nAlguns resultados\n• Liderei a migração de ~250 objetos de Db2 para o Snowflake com agentes de IA, para um cliente dos EUA: nota 10/10.\n• Tech lead de um time de plataforma de dados de 8–9 engenheiros, integrando 80 fontes.\n• Cotações da B3 em tempo real com Kafka/MSK: até 5 segundos em picos de milhões de mensagens por minuto.\n• Uma tabela de 1 bilhão de linhas no Presto com qualquer agregação ou filtro em menos de 10 segundos.\n\nOpen source, construído como produto\n• Dummy User Manager: a mesma API em Python ou Go, sobre PostgreSQL ou MySQL, com paridade comprovada por mais de 1.400 requisições gravadas.\n• Lotofácil: pipeline medallion em dbt, relatório estatístico em três línguas e servidor MCP somente leitura.\n• Chess Trainer: do primeiro commit à v1.0 em cinco semanas, em 27 línguas.\n\nFora do trabalho: astronomia, xadrez e power metal, em que canto, toco teclado e componho como Philosoverse. E sou cocriador do \"Tu tens dados em casa?\", um canal sobre dados com humor."
+  "linkedin_about": null
 }

@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.082115.BRT",
   "lang": "en",
   "size": "extended",
   "tags": [],
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in exactly 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.",
+          "text": "Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -54,7 +54,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Brought AI agents and skills (Claude, Snowflake Cortex Code) into day-to-day client delivery, from scaffolding new projects to maintaining dbt projects.",
+          "text": "Brought AI agents and skills (Claude, Snowflake Cortex Code) into day-to-day client delivery, from scaffolding new projects to maintaining dbt projects, for better documentation, smoother handoffs to other teams and faster bug fixes.",
           "tags": [
             "fde",
             "backend"
@@ -62,7 +62,7 @@
         },
         {
           "id": "production-fixes",
-          "text": "Fixed long-standing production data issues at 3 clients by starting from the business need, then locking each fix in with Great Expectations and dbt tests.",
+          "text": "Unblocked reports that had never been delivered at 3 clients by fixing how source data was read, starting from the business need, then locking each fix in with Great Expectations and dbt tests.",
           "tags": [
             "analytics",
             "fde",
@@ -79,7 +79,7 @@
         },
         {
           "id": "azure-projects",
-          "text": "Joined two 6-month Azure projects midway (Microsoft Fabric; Azure DevOps) to bring Spark and data governance practices, bridging client and analytics team.",
+          "text": "Joined two 6-month Azure projects midway (Microsoft Fabric; Azure DevOps), cut task run time from 45 to 15 minutes and delivered the data dictionary, bridging client and analytics team.",
           "tags": [
             "fde",
             "architect",
@@ -126,7 +126,7 @@
         },
         {
           "id": "ingestion",
-          "text": "Built Python ingestion pipelines on AWS into Snowflake, orchestrated with Airflow, with dbt models and tests on top.",
+          "text": "Built Python ingestion pipelines on AWS into Snowflake for 3 clients, orchestrated with Airflow, with dbt models and tests on top.",
           "tags": [
             "analytics",
             "backend"
@@ -225,7 +225,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.",
+          "text": "Led a team of 8–9 engineers as tech lead that built Ânima's cloud data platform from scratch, speeding up answers to business questions.",
           "tags": [
             "architect",
             "fde",
@@ -235,7 +235,7 @@
         },
         {
           "id": "platform",
-          "text": "Architected the platform on Airflow, Amazon S3, Databricks and Snowflake, integrating 80 data sources (mostly Oracle, some SQL Server) with quality checks between every layer.",
+          "text": "Integrated 80 data sources (mostly Oracle, some SQL Server) into a platform architected on Airflow, Amazon S3, Databricks and Snowflake, with quality checks between every layer.",
           "tags": [
             "architect",
             "analytics"
@@ -243,7 +243,7 @@
         },
         {
           "id": "catalog",
-          "text": "Built a Streamlit data catalog with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).",
+          "text": "Built a Streamlit data catalog covering the whole platform, with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -270,7 +270,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Built a Spark engine in Python on an on-premise Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
+          "text": "Built the first Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -278,7 +278,7 @@
         },
         {
           "id": "kafka",
-          "text": "Helped the team build event-driven integrations with Kafka and Python.",
+          "text": "Supported and maintained the team's event-driven integration mesh on Kafka and Python.",
           "tags": [
             "backend"
           ]
@@ -356,7 +356,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Started the company's big data practice on AWS and led its data intelligence team of 3.",
+          "text": "Started the company's big data practice on AWS and led its data intelligence team of 3, serving telecom clients in Brazil and the US, a credit card rewards company and a TV broadcaster.",
           "tags": [
             "architect",
             "fde"
@@ -400,7 +400,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Led deliveries for Claro's CRM serving SMB and enterprise accounts: hotfixes, migration planning, and development through release.",
+          "text": "Coordinated deliveries for the CRM platform serving all of Claro's SMB and enterprise accounts: hotfixes, migration planning, and development through release.",
           "tags": [
             "fde",
             "architect"
@@ -537,7 +537,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Went from first commit to v1.0.0 in five weeks and 314 commits (Nov 7 – Dec 12, 2026), leading AI coding agents with tests and pull-request review as the acceptance gate.",
+          "text": "Went from first commit to v1.0.0 in 5 weeks and 314 commits (Nov 7 – Dec 12, 2026), leading AI coding agents with tests and pull-request review as the acceptance gate.",
           "tags": [
             "fde",
             "backend"
@@ -751,7 +751,7 @@
     },
     {
       "id": "power-metal",
-      "name": "Power metal: singer and keyboardist; keyboardist of Visions, a Stratovarius tribute band in São Paulo, including a show for 500+ people at Manifesto Bar; composes as Philosoverse"
+      "name": "Power metal: singer and keyboardist; plays keys in Visions, a Stratovarius tribute band in São Paulo (a show for 500+ people at Manifesto Bar); composes as Philosoverse"
     }
   ],
   "topics": {
@@ -1015,5 +1015,5 @@
       }
     ]
   },
-  "linkedin_about": "What matters most is the people: understanding what they really need, and delivering excellence without losing sight of the target. And if the room is laughing, the work is usually going well.\n\n20+ years in technology, the last ten designing and leading data platforms on AWS, Snowflake and Databricks, mostly in Python. I pick up whatever stack the problem needs. I care about the whole lifecycle: the business problem, the architecture, the tests that prove it works, and the docs that let someone else run it.\n\nHow I work\nTests are the acceptance criteria. Every decision gets written down. Today I lead AI coding agents the way I led engineers: scoped work, clear standards, every change reviewed.\n\nSome results\n• Led the migration of ~250 Db2 objects to Snowflake with AI agents for a US enterprise client, rated 10/10.\n• Tech lead of a data platform team of 8–9 engineers, integrating 80 data sources.\n• Real-time B3 market data on Kafka/MSK: quotes within 5 seconds through bursts of millions of messages per minute.\n• Served a 1-billion-row table on Presto with any aggregation or filter in under 10 seconds.\n\nOpen source, built as products\n• Dummy User Manager: the same API in Python or Go, on PostgreSQL or MySQL, with parity proven by 1,400+ recorded requests.\n• Lotofácil: a dbt medallion pipeline, a trilingual statistics report and a read-only MCP server.\n• Chess Trainer: from first commit to v1.0 in five weeks, in 27 languages.\n\nOutside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create \"Tu tens dados em casa?\", a channel about data told with humor."
+  "linkedin_about": "What matters most is the people: understanding what they really need, and delivering exactly that. And if the room is laughing, the work is usually going well.\n\n20+ years in technology, the last ten designing and leading data platforms on AWS, Snowflake and Databricks, mostly in Python. I pick up whatever stack the problem needs. I care about the whole lifecycle: the business problem, the architecture, the tests that prove it works, and the docs that let someone else run it.\n\nHow I work\nTests are the acceptance criteria. Every decision gets written down. Today I lead AI coding agents the way I led engineers: scoped work, clear standards, every change reviewed.\n\nSome results\n• Led the migration of ~250 Db2 objects to Snowflake with AI agents for a US enterprise client, rated 10/10.\n• Tech lead of a data platform team of 8–9 engineers, integrating 80 data sources.\n• Real-time B3 market data on Kafka/MSK: quotes within 5 seconds through bursts of millions of messages per minute.\n• Served a 1-billion-row table on Presto with any aggregation or filter in under 10 seconds.\n\nOpen source, built as products\n• Dummy User Manager: the same API in Python or Go, on PostgreSQL or MySQL, with parity proven by 1,400+ recorded requests.\n• Lotofácil: a dbt medallion pipeline, a trilingual statistics report and a read-only MCP server.\n• Chess Trainer: from first commit to v1.0 in 5 weeks, in 27 languages.\n\nOutside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create \"Tu tens dados em casa?\", a channel about data told with humor."
 }

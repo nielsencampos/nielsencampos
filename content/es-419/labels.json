@@ -48,18 +48,18 @@
   "grade": "Calificación",
   "campus": "campus {name}",
   "groups": {
-    "languages": "Languages",
-    "secondary_languages": "Secondary Languages",
-    "data": "Data",
-    "cloud_infra": "Cloud Infra",
+    "languages": "Lenguajes",
+    "secondary_languages": "Lenguajes secundarios",
+    "data": "Datos",
+    "cloud_infra": "Nube e infraestructura",
     "backend": "Backend",
-    "ai": "AI",
-    "quality": "Quality",
-    "data_platform": "Data Platform",
-    "python_backend": "Python Backend",
-    "data_stack": "Data Stack",
-    "cloud_delivery": "Cloud Delivery",
-    "product_and_client": "Product And Client",
-    "leadership": "Leadership"
+    "ai": "IA",
+    "quality": "Calidad",
+    "data_platform": "Plataforma de datos",
+    "python_backend": "Backend en Python",
+    "data_stack": "Stack de datos",
+    "cloud_delivery": "Nube y entrega",
+    "product_and_client": "Producto y cliente",
+    "leadership": "Liderazgo"
   }
 }

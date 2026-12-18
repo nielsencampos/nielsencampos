@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from test_data import CONFIG, EXAMPLE, ROOT, Edit, bullet, write
+from test_data import CONFIG as REPOSITORY_CONFIG
+from test_data import EXAMPLE, ROOT, Edit, bullet, write
 
 from cv import leak, linkedin
 from cv.build import (
@@ -32,6 +33,10 @@ from cv.schema import PUBLIC_IDENTITY_FIELDS, SIZES
 from cv.select import Resume, Translator, select, years_before
 
 BUILD = date(2026, 12, 17)
+
+# The default of the template: LinkedIn texts in every language. This repository's cv.toml has
+# English only (linkedin_languages), tested on its own below.
+CONFIG = REPOSITORY_CONFIG.model_copy(update={"linkedin_languages": None})
 
 
 @pytest.fixture(scope="module")
@@ -165,7 +170,9 @@ def test_certification_expiry_at_build(src: Source) -> None:
 def test_translated_texts(src: Source) -> None:
     pt = resume(src, "extended", "pt-BR")
     assert pt.identity.headline.startswith("Engenheiro de Dados")
-    assert pt.identity.location == "Springfield, Illinois, United States · Remoto"
+    assert pt.identity.location == "Springfield, Illinois, Estados Unidos · Remoto"
+    es = resume(src, "extended", "es-419")
+    assert es.identity.location == "Springfield, Illinois, Estados Unidos · Remoto"
     assert pt.experience[0].title == "Engenheiro de Dados Sênior"
     assert pt.experience[0].company == "Acme Data"  # names are not translated
     assert pt.languages[0].name == "Inglês"
@@ -174,7 +181,7 @@ def test_translated_texts(src: Source) -> None:
     assert pt.education[0].degree == "Bacharelado em Ciência da Computação"
     assert pt.topics["data"][1].topic == "Data Quality"  # a name: the same in every language
     assert pt.topics["data"][1].slug == "data-quality"
-    assert pt.linkedin_about.startswith("Oito anos")
+    assert (pt.linkedin_about or "").startswith("Oito anos")
 
 
 def test_translator_errors(src: Source) -> None:
@@ -236,13 +243,22 @@ def built(src: Source, tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def test_content_files(src: Source, built: Path) -> None:
+    # The languages, in the order of cv.toml: the site reads them here, not in cv.toml.
+    languages = json.loads((built / "content" / "languages.json").read_text("utf-8"))
+    assert languages == CONFIG.languages == ["en", "pt-BR", "es-419"]
     for lang in CONFIG.languages:
         # The words of the generator, for the site.
         words = json.loads((built / "content" / lang / "labels.json").read_text("utf-8"))
         groups = words.pop("groups")
-        assert words == json.loads(json.dumps(asdict(LABELS[lang])))
-        assert groups == {"languages": "Languages", "data": "Data", "cloud_infra": "Cloud Infra",
-                          "delivery": "Delivery"}  # fmt: skip
+        expected = asdict(LABELS[lang])
+        del expected["groups"]  # replaced by the groups of the data, named in this language
+        assert words == json.loads(json.dumps(expected))
+        assert groups == {key: LABELS[lang].group(key)
+                          for key in ("languages", "data", "cloud_infra", "delivery")}  # fmt: skip
+        if lang == "es-419":
+            assert groups == {"languages": "Lenguajes", "data": "Datos",
+                              "cloud_infra": "Nube e infraestructura",
+                              "delivery": "Entrega"}  # fmt: skip
         for size in SIZES:
             payload = json.loads((built / "content" / lang / f"{size}.json").read_text("utf-8"))
             assert payload["format"] == CONTENT_FORMAT
@@ -253,7 +269,7 @@ def test_content_files(src: Source, built: Path) -> None:
             # Exactly the public fields, and the location derived from the address.
             assert set(payload["identity"]) == PUBLIC_IDENTITY_FIELDS | {"location"}
             assert payload["identity"]["location"].startswith(
-                "Springfield, Illinois, United States"
+                "Springfield, Illinois, " + ("United States" if lang == "en" else "Estados Unidos")
             )
             # Education without dates or grade: those are --show options.
             assert set(payload["education"][0]) == {
@@ -455,7 +471,11 @@ def test_linkedin_about_and_skills(built: Path, src: Source) -> None:
         "Python", "SQL", "Snowflake", "dbt", "Airflow", "Spark", "PostgreSQL", "AWS", "Docker",
         "Kubernetes",
     ]  # fmt: skip
-    assert files(built, "pt-BR")["about.txt"].splitlines()[-3] == "Tópicos"
+    pt = files(built, "pt-BR")["about.txt"].splitlines()
+    assert pt[-3] == "Tópicos"
+    # The group names are in the language of the text too.
+    assert pt[-2].startswith("Dados: ") and pt[-1].startswith("Entrega: ")
+    assert files(built, "es-419")["about.txt"].splitlines()[-2].startswith("Datos: ")
 
 
 def test_empty_topic_group_is_left_out(tmp_path: Path) -> None:
@@ -671,3 +691,38 @@ def test_labels_name_the_groups(built: Path) -> None:
     words = json.loads((built / "content" / "en" / "labels.json").read_text("utf-8"))
     assert words["groups"]["cloud_infra"] == "Cloud Infra"
     assert words["size_names"] and words["download"] and words["version"]
+
+
+# --- linkedin_languages ------------------------------------------------------------------------
+
+
+def test_linkedin_texts_only_in_linkedin_languages(tmp_path: Path) -> None:
+    """This repository's cv.toml: LinkedIn in English only. No LinkedIn folder in the other
+    languages (a stale one is removed), no About in their JSON, no LinkedIn selection."""
+    s = prepare(EXAMPLE, REPOSITORY_CONFIG, BUILD)
+    stale = tmp_path / "content" / "pt-BR" / "linkedin" / "about.txt"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("old\n", encoding="utf-8")
+    written = build_public(s, tmp_path)
+    content = tmp_path / "content"
+    assert (content / "en" / "linkedin" / "about.txt").is_file()
+    assert not (content / "pt-BR" / "linkedin").exists()
+    assert not (content / "es-419" / "linkedin").exists()
+    assert not [p for p in written if "linkedin" in p.parts and "en" not in p.parts]
+    for lang, about in (("en", True), ("pt-BR", False), ("es-419", False)):
+        payload = json.loads((content / lang / "extended.json").read_text("utf-8"))
+        assert (payload["linkedin_about"] is not None) is about
+    with pytest.raises(BuildError, match="pt-BR: no LinkedIn texts"):
+        resume(s, "extended", "pt-BR", channel="linkedin")
+
+
+def test_linkedin_limits_only_in_linkedin_languages(tmp_path: Path) -> None:
+    """An About over the limit in pt-BR stops the build only when pt-BR has LinkedIn texts."""
+
+    def long(t: dict[str, Any]) -> None:
+        t["linkedin"]["about"] = "x" * LIMITS["about"].max
+
+    path = write(tmp_path, translations={"pt-BR": long})
+    with pytest.raises(BuildError, match="over LinkedIn's limits"):
+        build_public(prepare(path, CONFIG, BUILD), tmp_path / "every")
+    build_public(prepare(path, REPOSITORY_CONFIG, BUILD), tmp_path / "en")

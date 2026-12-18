@@ -21,9 +21,10 @@ not a word-for-word copy of the English, and never a different fact.
 - Read `data.yml`, `data.pt-BR.yml` and `data.es-419.yml` only because the
   owner runs this skill in their own session. Never read backups or other
   copies (`data.old.yml`, `*.bak`).
-- The translated `identity` fields are only `headline`, `tagline`, `pitch` and
-  `work_mode`. Read from the line `summary:` on, plus those four. Never print,
-  quote or translate the other `identity` fields.
+- The translated `identity` fields are only `headline`, `tagline`, `pitch`,
+  `work_mode` and `address.country` (the public location's country). Read
+  from the line `summary:` on, plus those five. Never print, quote or
+  translate the other `identity` fields (the rest of the address is private).
 - Never write a `settings.forbidden_terms` entry in a translation
   (`cv validate` checks the translations too), and never print the list.
 - Never copy the data into a commit, an issue or a pull request: the
@@ -32,9 +33,9 @@ not a word-for-word copy of the English, and never a different fact.
 ## 1. Find what to translate
 
 The keys are those of `cv.i18n.source_texts` (`src/cv/i18n.py`): headline,
-tagline, pitch, work mode, summaries, titles, locations, bullets, degrees,
-languages, content roles and descriptions, interests and `linkedin.about`,
-by item id. The explanations of the topics are not data: `/cv-explain` writes
+tagline, pitch, work mode, the country of the address, summaries, titles, locations, bullets, degrees,
+languages, content roles and descriptions, interests and `linkedin.about`
+(only for the languages of `linkedin_languages` in `cv.toml`), by item id. The explanations of the topics are not data: `/cv-explain` writes
 them in `topics/`. The other languages are those of `cv.toml`
 after the first one. List the keys to work on, by name only (no text is
 printed):
@@ -48,9 +49,11 @@ from cv.config import load_config
 from cv.load import load_data, read_yaml
 main = Path("data.yml")
 data = load_data(main)
-source = i18n.source_texts(data)
+config = load_config(Path("cv.toml"))
 digits = lambda s: sorted(re.sub(r"\D", "", n) for n in re.findall(r"\d[\d.,]*", s))
-for lang in load_config(Path("cv.toml")).translations:
+for lang in config.translations:
+    # linkedin.about only for the languages of linkedin_languages.
+    source = i18n.source_texts(data, lang in config.linkedin)
     path = i18n.translation_file(main, lang)
     done = i18n.flatten(read_yaml(path)) if path.exists() else {}
     for key, text in source.items():
@@ -58,7 +61,7 @@ for lang in load_config(Path("cv.toml")).translations:
             print(f"{lang} MISSING  {i18n.dotted(key)}")
         elif digits(text) != digits(done[key]):
             print(f"{lang} NUMBERS  {i18n.dotted(key)}")
-    for key in sorted(done.keys() - source.keys()):
+    for key in sorted(done.keys() - source.keys() - set(i18n.LINKEDIN_ONLY)):
         print(f"{lang} LEFTOVER {i18n.dotted(key)}")
 EOF
 ```
@@ -98,8 +101,9 @@ owner may have chosen that wording.
 - **No machine-literal phrasing:** rebuild the sentence in the language
   instead of following the English word order; no false friends
   ("realizar" for "realize", "aplicar" for "apply to a job"), no "fez uso de".
-- Translated, not kept: `work_mode` (`Remoto`), language names (`Inglês`,
-  `Inglés`) and levels (`Nativo`).
+- Translated, not kept: `work_mode` (`Remoto`), the country (`Brasil`,
+  `Estados Unidos`), language names (`Inglês`, `Inglés`) and levels
+  (`Nativo`).
 
 Write the keys in the nesting of `src/cv/i18n.py` (item ids, then field), in
 the order of `data.yml`, keeping the comments and the YAML style of the file:

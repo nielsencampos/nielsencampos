@@ -25,9 +25,26 @@ export const base = repository.toLowerCase() === `${owner.toLowerCase()}.github.
 /** The public PDF of a size and language: an asset of the latest release (cv.build.public_pdf), never in git. */
 export const pdfUrl = (size, lang) => `${repositoryUrl}/releases/latest/download/cv-${size}.${lang}.pdf`;
 
-// The languages of cv.toml, in its order: the first one is the main language, at the root of the site.
-const toml = readFileSync(join(ROOT, 'cv.toml'), 'utf8');
-const languages = JSON.parse(toml.match(/^languages\s*=\s*(\[.*\])/m)[1]);
+// The resume comes only from the public content/ that `cv build` writes, never from data.yml. CV_CONTENT points at
+// another one, such as the one built from example_data.yml when the repository has none (a fresh clone, CI).
+export const CONTENT = resolve(ROOT, process.env.CV_CONTENT ?? 'content');
+
+// The shape of content/ this site reads: CONTENT_FORMAT in src/cv/build.py (a test keeps the two the same).
+export const CONTENT_FORMAT = 4;
+
+/** A file of content/, or a clear error when the build has not written it. */
+const built = (path) => {
+  if (!existsSync(path)) {
+    throw new Error(
+      `${path} not found: run \`uv run cv build\`, or \`npm run example\` to build the site from example_data.yml`,
+    );
+  }
+  return JSON.parse(readFileSync(path, 'utf8'));
+};
+
+// The languages of cv.toml, in its order, as `cv build` writes them: the first one is the main language, at the root
+// of the site.
+const languages = built(join(CONTENT, 'languages.json'));
 
 // Starlight has its own words in these languages; any other one is shown with its code as label.
 const KNOWN = {
@@ -45,22 +62,10 @@ export const locales = Object.fromEntries(
   ]),
 );
 
-// The resume comes only from the public content/ that `cv build` writes, never from data.yml. CV_CONTENT points at
-// another one, such as the one built from example_data.yml when the repository has none (a fresh clone, CI).
-export const CONTENT = resolve(ROOT, process.env.CV_CONTENT ?? 'content');
-
-// The shape of content/ this site reads: CONTENT_FORMAT in src/cv/build.py (a test keeps the two the same).
-export const CONTENT_FORMAT = 3;
-
 /** One resume of content/: content/<lang>/<size>.json. */
 export function resume(lang, size) {
   const path = join(CONTENT, lang, `${size}.json`);
-
-  if (!existsSync(path)) {
-    throw new Error(`${path} not found: run \`uv run cv build\`, or \`npm run example\` to build the site from example_data.yml`);
-  }
-
-  const data = JSON.parse(readFileSync(path, 'utf8'));
+  const data = built(path);
   if (data.format !== CONTENT_FORMAT) {
     throw new Error(`${path} has format ${data.format}, this site reads ${CONTENT_FORMAT}: build content/ again with \`uv run cv build\``);
   }

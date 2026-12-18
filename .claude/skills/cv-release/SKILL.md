@@ -104,6 +104,9 @@ Show the owner, in very simple English (or their language):
   only (never of a branch), `gh release create` with the nine PDFs as the
   latest release, and `gh release delete` of every older release with its
   tag (one release is kept).
+- Any `warning: the certification ...` of the dry run: a certification
+  expired since the version was built. Do not ask to release; tell the owner
+  to build again, open a pull request and merge it first.
 
 Then ask one question, in a paragraph of its own: "Release now? This tags
 the version, pushes the tag to origin, creates a public GitHub release and

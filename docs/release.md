@@ -28,6 +28,8 @@ Both read `data.yml` and `cv.toml` here (`--data`, `--config` to change; the exa
 3. **the same build**: `data.yml` built again at that version's moment, into a temporary folder.
    It must give the committed `content/` and READMEs byte for byte; if not, `data.yml` changed after
    that build: build again, open a pull request, merge, then release. Its PDFs are the assets.
+   A certification whose `valid_through` ended between that build and today would still read
+   "valid through": a warning names it, and says to build again before releasing.
 4. **leak test**: the whole `cv leak` test over every file of that build: the non-public values of
    `identity` (e-mail, phone in any format, street, postal code, birth date),
    `settings.forbidden_terms`, anything shaped like an e-mail, a phone or a postal code, and image

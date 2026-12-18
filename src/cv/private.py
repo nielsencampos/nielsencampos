@@ -92,9 +92,11 @@ def format_postal_code(code: str, country: str) -> str:
             return code.strip()
 
 
-def format_address(address: Address) -> str:
-    """The whole address, in the order of its country."""
+def format_address(address: Address, country: str | None = None) -> str:
+    """The whole address, in the order of its country. country: its name in the language of the
+    resume (Brasil); the format is chosen from the name in data.yml (Brazil)."""
     a = address
+    name = country or a.country
     postal = format_postal_code(a.postal_code, a.country)
     complement = f", {a.complement}" if a.complement else ""
     match country_code(a.country):
@@ -102,18 +104,18 @@ def format_address(address: Address) -> str:
             # Rua Exemplo, 100, apto 12 - Centro, Osasco - SP, 06000-000, Brazil
             return (
                 f"{a.street}, {a.number}{complement} {EN_DASH} {a.neighborhood}, "
-                f"{a.city} {EN_DASH} {a.state_code}, {postal}, {a.country}"
+                f"{a.city} {EN_DASH} {a.state_code}, {postal}, {name}"
             )
         case "US":
             # 100 Example Street, Apt 2, Downtown, Springfield, IL 62701, United States
             return (
                 f"{a.number} {a.street}{complement}, {a.neighborhood}, "
-                f"{a.city}, {a.state_code} {postal}, {a.country}"
+                f"{a.city}, {a.state_code} {postal}, {name}"
             )
         case _:
             return (
                 f"{a.street} {a.number}{complement}, {a.neighborhood}, "
-                f"{postal} {a.city}, {a.state}, {a.country}"
+                f"{postal} {a.city}, {a.state}, {name}"
             )
 
 
@@ -129,9 +131,11 @@ def shown(
     lang: str,
     build_date: date,
     base: Path,
+    country: str | None = None,
 ) -> Shown:
     """The fields asked for, and only those. base: the folder of data.yml, where the photo path
-    starts."""
+    starts. country: the country of the address in this language (identity.address.country of
+    its translation), as the public location writes it; None: as in data.yml."""
     unknown = set(show) - set(SHOW_OPTIONS)
     if unknown:
         raise BuildError(f"--show: unknown option(s) {', '.join(sorted(unknown))}")
@@ -144,9 +148,9 @@ def shown(
         fields["phone"] = format_phone(who.phone)
     if "address" in show:
         a = who.address
-        fields["address"] = f"{a.neighborhood}, {a.city}, {a.state}, {a.country}"
+        fields["address"] = f"{a.neighborhood}, {a.city}, {a.state}, {country or a.country}"
     if "address-full" in show:
-        fields["address_full"] = format_address(who.address)
+        fields["address_full"] = format_address(who.address, country)
     if "age" in show:
         fields["age"] = words.age.format(years=age_on(who.birth_date, build_date))
     if "nationality" in show:

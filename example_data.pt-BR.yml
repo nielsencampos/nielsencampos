@@ -4,6 +4,8 @@ identity:
   tagline: "Pipelines de dados em que as pessoas confiam"
   pitch: "Construo pipelines de dados que outras pessoas conseguem operar."
   work_mode: Remoto
+  address:
+    country: Estados Unidos
 summary:
   short: Engenheiro de Dados com 8 anos construindo pipelines em Python e SQL na AWS e no Snowflake.
   medium: >-

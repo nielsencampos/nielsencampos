@@ -18,13 +18,21 @@ from cv.schema import CVData
 KeyPath = tuple[str, ...]
 
 
-def source_texts(data: CVData) -> dict[KeyPath, str]:
+LINKEDIN_ONLY: tuple[KeyPath, ...] = (("linkedin", "about"),)
+
+
+def source_texts(data: CVData, linkedin: bool = True) -> dict[KeyPath, str]:
     """Every text that is translated, by its key path. Names (companies, schools, products,
-    technologies) are not: they are written the same in every language."""
+    technologies) are not: they are written the same in every language. linkedin: False for a
+    language without LinkedIn texts (cv.toml's linkedin_languages), which needs no LINKEDIN_ONLY
+    text."""
     texts: dict[KeyPath, str] = {}
     identity = data.identity
     for field in ("headline", "tagline", "pitch", "work_mode"):
         texts[("identity", field)] = getattr(identity, field)
+    # The country of the public location (Brazil, Brasil). City and state are names: never
+    # translated, like the rest of the address, which is private.
+    texts[("identity", "address", "country")] = identity.address.country
     for size in ("short", "medium", "extended"):
         texts[("summary", size)] = getattr(data.summary, size)
     for exp in data.experience:
@@ -47,7 +55,8 @@ def source_texts(data: CVData) -> dict[KeyPath, str]:
         texts[("content", item.id, "description")] = item.description
     for interest in data.interests:
         texts[("interests", interest.id, "name")] = interest.name
-    texts[("linkedin", "about")] = data.linkedin.about
+    if linkedin:
+        texts[("linkedin", "about")] = data.linkedin.about
     return texts
 
 

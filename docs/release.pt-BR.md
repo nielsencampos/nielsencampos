@@ -29,7 +29,9 @@ exemplo precisam de `--out`, o checkout de onde publicar). Os passos:
 3. **o mesmo build**: o `data.yml` construído de novo no momento daquela versão, numa pasta
    temporária. Ele precisa dar o `content/` e os READMEs commitados byte a byte; se não der, o
    `data.yml` mudou depois desse build: construa de novo, abra um pull request, faça o merge e
-   publique. Os PDFs dele são os anexos.
+   publique. Os PDFs dele são os anexos. Uma certificação cujo `valid_through` terminou depois
+   do build da versão ainda apareceria como válida: um aviso dá o nome dela e diz para construir
+   de novo antes de publicar.
 4. **teste de vazamento**: o teste inteiro do `cv leak` sobre cada arquivo que o build gerou: os
    valores não públicos do `identity` (e-mail, telefone em qualquer formato, rua, CEP, data de
    nascimento), os `settings.forbidden_terms`, qualquer coisa com cara de e-mail, telefone ou CEP,

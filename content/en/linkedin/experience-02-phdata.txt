@@ -7,4 +7,4 @@ Skills: Python, AWS, Amazon S3, Airflow, Snowflake, dbt, SQL
 
 Description:
 • Rolled out the phData Toolkit at 3 clients: SQL translation to Snowflake, source-to-target data checks, Snowflake config checks.
-• Built Python ingestion pipelines on AWS into Snowflake, orchestrated with Airflow, with dbt models and tests on top.
+• Built Python ingestion pipelines on AWS into Snowflake for 3 clients, orchestrated with Airflow, with dbt models and tests on top.

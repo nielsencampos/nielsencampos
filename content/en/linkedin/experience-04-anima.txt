@@ -6,6 +6,6 @@ End: Nov 2022
 Skills: Python, Airflow, AWS, Amazon S3, Databricks, Snowflake, Streamlit, REST
 
 Description:
-• Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.
-• Architected the platform on Airflow, Amazon S3, Databricks and Snowflake, integrating 80 data sources (mostly Oracle, some SQL Server) with quality checks between every layer.
-• Built a Streamlit data catalog with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).
+• Led a team of 8–9 engineers as tech lead that built Ânima's cloud data platform from scratch, speeding up answers to business questions.
+• Integrated 80 data sources (mostly Oracle, some SQL Server) into a platform architected on Airflow, Amazon S3, Databricks and Snowflake, with quality checks between every layer.
+• Built a Streamlit data catalog covering the whole platform, with data quality checks that fed Snowflake and Databricks, plus REST APIs moving data between the group's companies (Ânima, Vertex, Inspirali).

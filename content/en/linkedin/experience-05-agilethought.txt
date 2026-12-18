@@ -7,5 +7,5 @@ Skills: Python, Spark, Kafka, Cloudera, Control-M
 
 Description:
 Client: Santander
-• Built a Spark engine in Python on an on-premise Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
-• Helped the team build event-driven integrations with Kafka and Python.
+• Built the first Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
+• Supported and maintained the team's event-driven integration mesh on Kafka and Python.

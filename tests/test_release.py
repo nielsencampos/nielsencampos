@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import subprocess
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
@@ -311,3 +312,36 @@ def test_run_calls_the_program(tmp_path: Path) -> None:
         ).returncode
         != 0
     )
+
+
+@pytest.mark.parametrize(
+    ("on", "warned"),
+    [
+        (date(2027, 5, 31), False),  # the last day of valid_through: still valid
+        (date(2027, 6, 1), True),
+        (date(2030, 1, 1), True),
+    ],
+)
+def test_a_certification_expired_since_the_build_warns(
+    git: Git, repo: Path, on: date, warned: bool
+) -> None:
+    """The example's certification is valid through 2027-05; the version was built in 2026-12."""
+    said: list[str] = []
+    release.release(EXAMPLE, CONFIG, repo, dry_run=True, say=said.append, on=on)
+    warnings = [line for line in said if "warning" in line]
+    if warned:
+        assert warnings == [
+            "dry run: warning: the certification 'Example Cloud Data Engineer' (valid through "
+            f"2027-05) expired after the build of {TAG}: the release would still say it is "
+            "valid. Run cv build again, open a pull request, merge it, then release."
+        ]
+    else:
+        assert warnings == []
+    assert said[-1].startswith("   gh release delete")  # a warning, never a stop
+
+
+def test_a_certification_expired_at_the_build_does_not_warn() -> None:
+    """The build already wrote it as expired: nothing changed since."""
+    src = prepare(EXAMPLE, CONFIG, MOMENT)
+    assert release.expired_since(src, date(2027, 6, 1)) != []
+    assert release.expired_since(replace(src, build_date=date(2027, 6, 1)), date(2030, 1, 1)) == []

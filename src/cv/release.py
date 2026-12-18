@@ -9,6 +9,8 @@ change. A release only tags what main has and attaches the PDFs of that very ver
 3. The same build again, at that version's moment, into a temporary folder. It must give the
    committed content/ and READMEs byte for byte: if not, data.yml changed after that build, so
    build, open a pull request, merge, then release. Its PDFs are the assets.
+   A certification whose valid_through ended between that build and today is still "valid
+   through" in it: a warning says to build again first.
 4. The leak test over all of it (cv leak's rules: identity, forbidden terms, the generic e-mail,
    phone and postal code shapes, image metadata): any finding stops the release.
 5. After a yes: tag, push the tag, create the release with the PDFs as the latest, then delete
@@ -24,10 +26,11 @@ import json
 import subprocess
 import tempfile
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 
 from cv import leak, version
-from cv.build import RELEASE, Source, build_public, prepare, readme_name
+from cv.build import RELEASE, Source, build_public, prepare, readme_name, today
 from cv.config import Config
 from cv.load import load_data
 
@@ -116,6 +119,18 @@ def check_same(src: Source, out: Path, repo: Path) -> None:
         )
 
 
+def expired_since(src: Source, on: date) -> list[str]:
+    """A warning for each certification valid at the build of the version and expired on `on`:
+    the release would publish it as still valid."""
+    return [
+        f"warning: the certification {cert.name!r} (valid through {cert.valid_through}) expired "
+        f"after the build of {src.version}: the release would still say it is valid. Run cv "
+        "build again, open a pull request, merge it, then release."
+        for cert in src.data.certifications
+        if not cert.expired(src.build_date) and cert.expired(on)
+    ]
+
+
 def check_leaks(data: Path, out: Path) -> int:
     """The number of public files, after the whole leak test (data.yml's values and forbidden
     terms, the generic e-mail, phone and postal code rules, image metadata) found nothing."""
@@ -156,8 +171,10 @@ def release(
     dry_run: bool,
     ask: Ask | None = None,
     say: Callable[[str], None] = print,
+    on: date | None = None,
 ) -> str:
-    """The tag released (or that would be). Raises ReleaseError when a check fails."""
+    """The tag released (or that would be). Raises ReleaseError when a check fails. on: today,
+    in the timezone of the data (None: the clock), for the certifications that expired since."""
     prefix = "dry run: " if dry_run else ""
     branch = check_git(repo)
     say(f"{prefix}1. git: on {branch}, clean, the same as origin/{branch}")
@@ -171,6 +188,8 @@ def release(
         build_public(src, out)
         check_same(src, out, repo)
         say(f"{prefix}3. the build of {tag} gives the committed content/ and READMEs")
+        for warning in expired_since(src, today(src.data) if on is None else on):
+            say(f"{prefix}{warning}")
         count = check_leaks(data, out)
         say(f"{prefix}4. leak test: {count} file(s), no finding")
         older = older_releases(repo, tag)

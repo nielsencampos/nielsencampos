@@ -68,9 +68,18 @@ def tag(moment: datetime, timezone: str, config: Config) -> str:
 
 def moment(tag_: str, timezone: str) -> datetime:
     """The build moment a tag was made from: 20261217.081100.BRT -> 2026-12-17 08:11:00 in the
-    timezone of data.yml (the suffix only names it)."""
+    timezone of data.yml.
+
+    The hour repeated when daylight saving time ends happens twice: the suffix says which one
+    (CEST or CET, +0200 or +0100). A suffix that cannot tell them apart (the zone's name) gives
+    the first, which makes the same tag."""
     try:
         local = datetime.strptime(tag_[:15], FORMAT)
     except ValueError:
         raise ValueError(f"{tag_!r} is not a version tag (YYYYMMDD.HHMMSS.TZ)") from None
-    return local.replace(tzinfo=ZoneInfo(timezone))
+    zone = ZoneInfo(timezone)
+    first, second = (local.replace(tzinfo=zone, fold=fold) for fold in (0, 1))
+    written = tag_[16:]
+    if written in (abbreviation(first), offset(first)):
+        return first
+    return second if written in (abbreviation(second), offset(second)) else first

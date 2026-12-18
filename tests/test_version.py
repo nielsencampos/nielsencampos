@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -80,6 +80,26 @@ def test_tags_are_safe_for_git_and_urls() -> None:
     ):
         for suffix in ("abbr", "name", "offset"):
             assert set(version.tag(MOMENT, zone, config(suffix))) <= allowed
+
+
+@pytest.mark.parametrize("suffix", ["abbr", "name", "offset"])
+def test_the_repeated_hour_comes_back_from_its_tag(suffix: str) -> None:
+    """Berlin, 2026-10-25: 02:30 happens twice, in CEST (+0200) and then in CET (+0100). The tag
+    gives back the moment it was made from, so a release in that hour builds the same tag."""
+    berlin = "Europe/Berlin"
+    for moment in (
+        datetime(2026, 10, 25, 0, 30, tzinfo=UTC),
+        datetime(2026, 10, 25, 1, 30, tzinfo=UTC),
+        datetime(2026, 7, 1, 12, tzinfo=UTC),
+    ):
+        tag = version.tag(moment, berlin, config(suffix))
+        back = version.moment(tag, berlin)
+        assert version.tag(back, berlin, config(suffix)) == tag
+        if suffix != "name":  # the name does not tell the two hours apart: same tag either way
+            assert back.timestamp() == moment.timestamp()  # == is False for a repeated hour
+    assert version.tag(datetime(2026, 10, 25, 1, 30, tzinfo=UTC), berlin, CONFIG).endswith(".CET")
+    # A suffix that names neither hour: the first one.
+    assert version.moment("20261025.023000.XYZ", berlin).utcoffset() == timedelta(hours=2)
 
 
 def test_a_naive_moment_is_refused() -> None:

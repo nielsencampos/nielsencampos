@@ -6,7 +6,7 @@ the generator adds around it. A language in cv.toml without an entry here stops 
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from cv.errors import BuildError
 
@@ -53,6 +53,29 @@ class Labels:
     grade: str
     # Education: "{name}" is replaced by the campus, in the word order of the language.
     campus: str
+    # The names of the groups of skills and topics (their keys in data.yml), in this language. A
+    # key not listed here is named by its words: cloud_infra -> Cloud Infra (see group()).
+    groups: dict[str, str] = field(default_factory=dict[str, str])
+
+    def group(self, key: str) -> str:
+        """The name of a group of skills or topics: from groups, or made from the key's words."""
+        return self.groups.get(key) or group_name(key)
+
+
+# Words of a group key written in capitals, not capitalized: ai -> AI, not Ai.
+ACRONYMS = frozenset({"ai", "api", "bi", "ci", "cd", "ml", "sql", "ui", "ux"})
+# Small words of a group key left in lowercase, except the first: product_and_client -> Product and
+# Client.
+MINOR = frozenset({"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
+
+
+def group_name(key: str) -> str:
+    """cloud_infra -> Cloud Infra, ai -> AI, product_and_client -> Product and Client."""
+    words = key.split("_")
+    return " ".join(
+        w.upper() if w in ACRONYMS else w if n and w in MINOR else w.capitalize()
+        for n, w in enumerate(words)
+    )
 
 
 LABELS: dict[str, Labels] = {
@@ -127,6 +150,27 @@ LABELS: dict[str, Labels] = {
         nationality="Nacionalidade",
         grade="Nota",
         campus="campus {name}",
+        groups={
+            "ai": "IA",
+            "analytics": "Análise de dados",
+            "backend": "Backend",
+            "cloud": "Nuvem",
+            "cloud_delivery": "Nuvem e entrega",
+            "cloud_infra": "Nuvem e infraestrutura",
+            "data": "Dados",
+            "data_platform": "Plataforma de dados",
+            "data_stack": "Stack de dados",
+            "databases": "Bancos de dados",
+            "delivery": "Entrega",
+            "frontend": "Frontend",
+            "languages": "Linguagens",
+            "leadership": "Liderança",
+            "product_and_client": "Produto e cliente",
+            "python_backend": "Backend em Python",
+            "quality": "Qualidade",
+            "secondary_languages": "Linguagens secundárias",
+            "tools": "Ferramentas",
+        },
     ),
     "es-419": Labels(
         self_name="Español (Latinoamérica)",
@@ -165,6 +209,27 @@ LABELS: dict[str, Labels] = {
         nationality="Nacionalidad",
         grade="Calificación",
         campus="campus {name}",
+        groups={
+            "ai": "IA",
+            "analytics": "Análisis de datos",
+            "backend": "Backend",
+            "cloud": "Nube",
+            "cloud_delivery": "Nube y entrega",
+            "cloud_infra": "Nube e infraestructura",
+            "data": "Datos",
+            "data_platform": "Plataforma de datos",
+            "data_stack": "Stack de datos",
+            "databases": "Bases de datos",
+            "delivery": "Entrega",
+            "frontend": "Frontend",
+            "languages": "Lenguajes",
+            "leadership": "Liderazgo",
+            "product_and_client": "Producto y cliente",
+            "python_backend": "Backend en Python",
+            "quality": "Calidad",
+            "secondary_languages": "Lenguajes secundarios",
+            "tools": "Herramientas",
+        },
     ),
 }
 

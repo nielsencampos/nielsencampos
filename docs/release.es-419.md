@@ -30,7 +30,9 @@ ejemplo necesitan `--out`, el checkout desde donde publicar). Los pasos:
 3. **el mismo build**: `data.yml` construido otra vez en el momento de esa versión, en una carpeta
    temporal. Tiene que dar el `content/` y los README con commit byte a byte; si no, `data.yml`
    cambió después de ese build: construye otra vez, abre un pull request, haz el merge y crea la release.
-   Sus PDF son los adjuntos.
+   Sus PDF son los adjuntos. Una certificación cuyo `valid_through` terminó entre ese build y hoy
+   todavía aparecería como vigente: un aviso la nombra y dice que hay que construir otra vez antes
+   de crear la release.
 4. **Prueba de filtración**: la prueba completa de `cv leak` sobre cada archivo de ese build: los
    valores no públicos de `identity` (correo, teléfono en cualquier formato, calle, código postal,
    fecha de nacimiento), los `settings.forbidden_terms`, cualquier cosa con forma de correo,

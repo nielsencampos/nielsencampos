@@ -293,3 +293,29 @@ def test_image_metadata_fails_the_test(repo: Path, capsys: pytest.CaptureFixture
     assert "assets/photo.webp: image metadata (.webp not read, convert to PNG)" in out
     assert "clean" not in out
     assert "3 finding(s) in 5 file(s)" in out
+
+
+def test_pdf_text_reads_the_xmp_metadata(tmp_path: Path) -> None:
+    """The Info dictionary is not the only metadata: the XMP packets of the catalog and of a page
+    are read too, with their XML entities."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, NameObject
+
+    def packet(text: str) -> DecodedStreamObject:
+        stream = DecodedStreamObject()
+        stream.set_data(f"<x:xmpmeta><dc:creator>{text}</dc:creator></x:xmpmeta>".encode())
+        return stream
+
+    writer = PdfWriter()
+    page = writer.add_blank_page(100, 100)
+    writer.root_object[NameObject("/Metadata")] = writer._add_object(packet("Initech &amp; Co"))  # pyright: ignore[reportPrivateUsage]
+    page[NameObject("/Metadata")] = writer._add_object(packet("Umbrella Corp"))  # pyright: ignore[reportPrivateUsage]
+    path = tmp_path / "x.pdf"
+    writer.write(path)
+    text = leak.pdf_text(path)
+    assert "Initech & Co" in text and "Umbrella Corp" in text
+    plain = tmp_path / "plain.pdf"
+    blank = PdfWriter()
+    blank.add_blank_page(100, 100)
+    blank.write(plain)
+    assert "xmpmeta" not in leak.pdf_text(plain)

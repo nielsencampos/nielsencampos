@@ -14,7 +14,8 @@ content/
     medium.json
     extended.json
     labels.json            the words of the generator in this language (src/cv/labels.py), for the site
-    linkedin/              the LinkedIn texts, an exact mirror of extended
+    linkedin/              the LinkedIn texts, an exact mirror of extended; only in the
+                           languages of linkedin_languages (cv.toml)
       headline.txt
       about.txt            pitch + linkedin.about + generated Topics block
       experience-NN-<id>.txt
@@ -27,6 +28,7 @@ content/
       interests.txt
     topics/<slug>.json     the explanation of each topic of the data, copied from topics/ (cv.topics)
   logos/<file>.svg         the logos of those topics, from topics/logos/
+  languages.json           the languages of cv.toml, in its order (the first is the main one), for the site
 README.md                  short, main language, links to the others and to the public PDFs
 README.<lang>.md           short, one per other language
 ```
@@ -40,7 +42,7 @@ mais o `"format"`, que sobe quando o formato muda:
 
 | Chave | O quê |
 |---|---|
-| `format` | versão do formato (3) |
+| `format` | versão do formato (4) |
 | `version` | a tag de versão do build (`cv.version.tag()`), mostrada no rodapé do site |
 | `lang`, `size`, `tags`, `channel`, `build_date` | como ele foi selecionado |
 | `identity` | exatamente os campos públicos: `name`, `headline`, `tagline`, `pitch`, `work_mode`, `photo`, `links` e `location` ("Cidade, Estado, País · Remoto", derivado do endereço) |
@@ -50,7 +52,7 @@ mais o `"format"`, que sobe quando o formato muda:
 | `education` | sem datas nem nota (essas são opções `--show` do PDF) |
 | `certifications` | com `expired`, calculado na `build_date` |
 | `languages`, `skills`, `content`, `interests`, `topics` | `topics` mantêm o `tier` e ganham o `slug` da sua explicação |
-| `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos |
+| `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos; `null` numa língua fora de `linkedin_languages` |
 
 Nada mais da `identity` chega a esses arquivos: o `PublicIdentity` não tem campo para isso.
 

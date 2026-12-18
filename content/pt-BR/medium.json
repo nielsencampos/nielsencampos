@@ -1,6 +1,6 @@
 {
-  "format": 3,
-  "version": "20261218.065328.BRT",
+  "format": 4,
+  "version": "20261218.082115.BRT",
   "lang": "pt-BR",
   "size": "medium",
   "tags": [],
@@ -8,7 +8,7 @@
   "build_date": "2026-12-18",
   "identity": {
     "name": "Nielsen Mendes Campos",
-    "headline": "Data Platform Engineer · Mentalidade de produto, perto do cliente, documentação em primeiro lugar",
+    "headline": "Data Platform Engineer · Mentalidade de produto, atuação junto ao cliente, documentação em primeiro lugar",
     "tagline": "Produtos de dados construídos com o cliente, documentados para durar",
     "pitch": "Transformo necessidades do cliente em produtos de dados documentados e testados.",
     "work_mode": "Remoto",
@@ -17,7 +17,7 @@
       "linkedin": "https://www.linkedin.com/in/nielsenmendescampos/",
       "github": "https://github.com/nielsencampos"
     },
-    "location": "Osasco, São Paulo, Brazil · Remoto"
+    "location": "Osasco, São Paulo, Brasil · Remoto"
   },
   "summary": "Sou Data Platform Engineer com mais de 20 anos em tecnologia, dos quais uma década em telecom. Nos últimos dez anos, desenhei e construí plataformas de dados, principalmente em Python, na AWS, no Snowflake e no Databricks, liderei um time de 8–9 engenheiros como tech lead e entreguei uma migração de Db2 para Snowflake com agentes de IA que o cliente avaliou com nota 10/10.",
   "experience": [
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses exatos, para um cliente dos EUA, num time de 3, com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) traduzindo para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
+          "text": "Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses, para um cliente dos EUA, num time de 3, traduzindo-os com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -54,20 +54,11 @@
         },
         {
           "id": "production-fixes",
-          "text": "Resolveu problemas antigos de dados em produção em 3 clientes partindo da necessidade do negócio, e travou cada correção com Great Expectations e testes dbt.",
+          "text": "Destravou relatórios que nunca tinham sido entregues em 3 clientes, corrigindo a leitura dos dados de origem a partir da necessidade do negócio, e garantiu cada correção com Great Expectations e testes dbt.",
           "tags": [
             "analytics",
             "fde",
             "architect"
-          ]
-        },
-        {
-          "id": "azure-projects",
-          "text": "Entrou no meio de dois projetos Azure de 6 meses (Microsoft Fabric; Azure DevOps) para trazer boas práticas de Spark e de governança de dados, fazendo a ponte entre o cliente e o time de analytics.",
-          "tags": [
-            "fde",
-            "architect",
-            "analytics"
           ]
         }
       ]
@@ -90,17 +81,7 @@
         "dbt",
         "SQL"
       ],
-      "bullets": [
-        {
-          "id": "toolkit",
-          "text": "Implantou o phData Toolkit em 3 clientes: tradução de SQL para o Snowflake, checagem dos dados entre origem e destino e checagem da configuração do Snowflake.",
-          "tags": [
-            "backend",
-            "fde",
-            "analytics"
-          ]
-        }
-      ]
+      "bullets": []
     },
     {
       "id": "easy-big-data",
@@ -139,19 +120,10 @@
         },
         {
           "id": "b3-latency",
-          "text": "Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
+          "text": "Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
           "tags": [
             "backend",
             "architect"
-          ]
-        },
-        {
-          "id": "sem-parar",
-          "text": "Operou a plataforma Databricks da Sem Parar na AWS: governança com Unity Catalog, novas fontes (APIs de vendas, dados geográficos, bancos de dados) via CDC com Debezium, AWS DMS e Delta Live Tables, e apoio à ciência de dados no ajuste de modelos.",
-          "tags": [
-            "architect",
-            "analytics",
-            "fde"
           ]
         }
       ]
@@ -178,7 +150,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Liderou como tech lead um time de plataforma de dados de 8–9 engenheiros: direção técnica, padrões de revisão de código e decisões de arquitetura.",
+          "text": "Liderou como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
           "tags": [
             "architect",
             "fde",
@@ -188,7 +160,7 @@
         },
         {
           "id": "platform",
-          "text": "Desenhou a plataforma com Airflow, Amazon S3, Databricks e Snowflake, integrando 80 fontes de dados (a maioria Oracle, algumas SQL Server) com checagens de qualidade entre todas as camadas.",
+          "text": "Integrou 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.",
           "tags": [
             "architect",
             "analytics"
@@ -196,7 +168,7 @@
         },
         {
           "id": "catalog",
-          "text": "Construiu um catálogo de dados em Streamlit com checagens de qualidade de dados que alimentavam o Snowflake e o Databricks, além de APIs REST que levavam dados entre as empresas do grupo (Ânima, Vertex, Inspirali).",
+          "text": "Construiu um catálogo de dados em Streamlit cobrindo toda a plataforma, com checagens de qualidade que alimentavam o Snowflake e o Databricks, além de APIs REST que moviam dados entre as empresas do grupo (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -223,7 +195,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construiu em Python um motor Spark num cluster Cloudera on-premise para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
+          "text": "Construiu em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -286,7 +258,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Criou a prática de big data da empresa na AWS e liderou o time de inteligência de dados, de 3 pessoas.",
+          "text": "Criou a prática de big data da empresa na AWS e liderou o time de inteligência de dados de 3 pessoas, atendendo clientes de telecom no Brasil e nos EUA, uma empresa de pontos de cartão de crédito e uma emissora de TV.",
           "tags": [
             "architect",
             "fde"
@@ -322,7 +294,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Liderou as entregas do CRM da Claro para contas PME e corporativas: hotfixes, planejamento de migrações e desenvolvimento até o release.",
+          "text": "Coordenou as entregas da plataforma de CRM que atendia todas as contas de pequenas, médias e grandes empresas da Claro: hotfixes, planejamento de migração e desenvolvimento até o release.",
           "tags": [
             "fde",
             "architect"
@@ -355,7 +327,7 @@
       "bullets": [
         {
           "id": "parity",
-          "text": "Entregue como produto: uma API de gestão de usuários em Python ou Go, sobre PostgreSQL ou MySQL, local ou externo, escolhidos na instalação; a paridade é comprovada por mais de 1.400 requisições gravadas contra um único contrato OpenAPI.",
+          "text": "Entregue como produto: uma API de gestão de usuários em Python ou Go, sobre PostgreSQL ou MySQL, local ou externo, escolhidos na instalação; paridade comprovada por mais de 1.400 requisições gravadas contra um único contrato OpenAPI.",
           "tags": [
             "backend",
             "architect"
@@ -437,7 +409,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Do primeiro commit à v1.0.0 em cinco semanas e 314 commits (7 de nov. a 12 de dez. de 2026), liderando agentes de IA de programação com testes e revisão de pull requests como critério de aceite.",
+          "text": "Do primeiro commit à v1.0.0 em 5 semanas e 314 commits (7 de nov. a 12 de dez. de 2026), liderando agentes de IA de programação com testes e revisão de pull requests como critério de aceite.",
           "tags": [
             "fde",
             "backend"
@@ -888,5 +860,5 @@
       }
     ]
   },
-  "linkedin_about": "O que mais importa são as pessoas: entender o que realmente precisam e entregar com excelência, sem perder o alvo. E se a sala está rindo, o trabalho costuma ir bem.\n\nMais de 20 anos em tecnologia, os últimos dez desenhando e liderando plataformas de dados em AWS, Snowflake e Databricks, principalmente em Python. Aprendo a stack que o problema pedir. Cuido do ciclo inteiro: o problema do negócio, a arquitetura, os testes que provam que funciona e a documentação que deixa outra pessoa operar.\n\nComo eu trabalho\nTestes são o critério de aceite. Toda decisão fica escrita. Hoje lidero agentes de IA como liderava engenheiros: escopo definido, padrões claros e toda mudança revisada.\n\nAlguns resultados\n• Liderei a migração de ~250 objetos de Db2 para o Snowflake com agentes de IA, para um cliente dos EUA: nota 10/10.\n• Tech lead de um time de plataforma de dados de 8–9 engenheiros, integrando 80 fontes.\n• Cotações da B3 em tempo real com Kafka/MSK: até 5 segundos em picos de milhões de mensagens por minuto.\n• Uma tabela de 1 bilhão de linhas no Presto com qualquer agregação ou filtro em menos de 10 segundos.\n\nOpen source, construído como produto\n• Dummy User Manager: a mesma API em Python ou Go, sobre PostgreSQL ou MySQL, com paridade comprovada por mais de 1.400 requisições gravadas.\n• Lotofácil: pipeline medallion em dbt, relatório estatístico em três línguas e servidor MCP somente leitura.\n• Chess Trainer: do primeiro commit à v1.0 em cinco semanas, em 27 línguas.\n\nFora do trabalho: astronomia, xadrez e power metal, em que canto, toco teclado e componho como Philosoverse. E sou cocriador do \"Tu tens dados em casa?\", um canal sobre dados com humor."
+  "linkedin_about": null
 }

@@ -1,9 +1,0 @@
-Name: Lotofácil Data Pipeline
-Start: sep 2026
-End: actualidad
-URL: https://nielsencampos.github.io/lotofacil/
-Skills: Python, dbt, PostgreSQL, MCP, Docker
-
-Description:
-• Pipeline medallion (JSON en bruto, bronze, silver en star schema, gold) sobre 3.854 sorteos, reconstruible desde los archivos en bruto, con pruebas dbt en todas las capas y un reporte estadístico en tres idiomas generado offline.
-• Servidor MCP de solo lectura para asistentes de IA, mediante un rol dedicado en la base de datos, distribuido en Docker.

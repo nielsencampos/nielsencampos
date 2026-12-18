@@ -16,7 +16,7 @@ import yaml
 
 from cv.cli import main
 from cv.config import Config, load_config
-from cv.i18n import flatten, translation_file
+from cv.i18n import flatten, source_texts, translation_file
 from cv.load import DataError, Report, load_data, validate
 from cv.schema import YearMonth
 
@@ -82,6 +82,33 @@ def test_config() -> None:
     assert CONFIG.lookback_years == 10
     with pytest.raises(ValueError, match="listed twice"):
         Config(languages=["en", "en"])
+
+
+def test_linkedin_languages() -> None:
+    assert CONFIG.linkedin == ["en"]  # this repository's profile is in English only
+    everything = ["en", "pt-BR", "es-419"]
+    assert Config(languages=everything).linkedin == everything  # the default: every language
+    # In the order of languages, whatever the order written.
+    assert Config(languages=everything, linkedin_languages=["es-419", "en"]).linkedin == [
+        "en",
+        "es-419",
+    ]
+    with pytest.raises(ValueError, match="fr not in languages"):
+        Config(languages=everything, linkedin_languages=["fr"])
+    with pytest.raises(ValueError, match="listed twice"):
+        Config(languages=everything, linkedin_languages=["en", "en"])
+
+
+def test_a_language_without_linkedin_needs_no_linkedin_about(tmp_path: Path) -> None:
+    def edit(t: dict[str, Any]) -> None:
+        del t["linkedin"]
+
+    path = write(tmp_path, translations={"pt-BR": edit})
+    assert validate(path, CONFIG, strict=True).problems == []
+    every = CONFIG.model_copy(update={"linkedin_languages": None})
+    assert messages(validate(path, every, strict=True)) == [
+        "error: data.pt-BR.yml: linkedin.about: not translated"
+    ]
 
 
 # --- schema ------------------------------------------------------------------------------------
@@ -255,6 +282,23 @@ def test_translation_missing_and_unknown_keys(tmp_path: Path) -> None:
     ]
     loose = run(tmp_path, translations={"pt-BR": edit}, strict=False)
     assert [p.level for p in loose.problems] == ["error", "warning"]
+
+
+def test_the_country_of_the_location_is_translated(tmp_path: Path) -> None:
+    """The country of the public location is a text like the headline; the rest of the address
+    (city, state and the private fields) is not."""
+    sources = source_texts(load_data(EXAMPLE))
+    assert sources[("identity", "address", "country")] == "United States"
+    assert [k for k in sources if k[:2] == ("identity", "address")] == [
+        ("identity", "address", "country")
+    ]
+
+    def edit(t: dict[str, Any]) -> None:
+        del t["identity"]["address"]
+
+    assert messages(run(tmp_path, translations={"es-419": edit})) == [
+        "error: data.es-419.yml: identity.address.country: not translated"
+    ]
 
 
 def test_translation_file_missing_or_malformed(tmp_path: Path) -> None:
