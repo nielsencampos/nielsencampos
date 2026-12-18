@@ -21,6 +21,7 @@ a generic one only its first characters, so the output itself leaks nothing.
 from __future__ import annotations
 
 import fnmatch
+import html
 import re
 import subprocess
 from collections.abc import Callable, Iterable
@@ -84,14 +85,26 @@ def forbidden(terms: list[str]) -> dict[str, re.Pattern[str]]:
     }
 
 
+def xmp(holder: DictionaryObject) -> list[str]:
+    """The XMP packet of a PDF object (the catalog or a page), with its XML entities read."""
+    stream = holder.get("/Metadata")
+    if stream is None:
+        return []
+    data = cast(StreamObject, stream.get_object()).get_data()
+    return [html.unescape(data.decode("utf-8", errors="replace"))]
+
+
 def pdf_text(path: Path) -> str:
-    """Everything a reader of the PDF can get at: the text of every page, the metadata and the
-    targets of the links (a mailto: would not show in the text)."""
+    """Everything a reader of the PDF can get at: the text of every page, the metadata (the Info
+    dictionary and the XMP packets) and the targets of the links (a mailto: would not show in the
+    text)."""
     reader = PdfReader(path)
     parts = [page.extract_text() for page in reader.pages]
     metadata = cast(dict[str, Any], reader.metadata or {})
     parts += [str(value) for value in metadata.values()]
+    parts += xmp(reader.root_object)
     for page in reader.pages:
+        parts += xmp(page)
         for ref in cast(list[Any], page.annotations or []):
             annotation = cast(DictionaryObject, ref.get_object())
             action = cast(DictionaryObject | None, annotation.get("/A"))
