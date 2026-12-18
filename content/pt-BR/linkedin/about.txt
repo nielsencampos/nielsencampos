@@ -1,6 +1,6 @@
 Transformo necessidades do cliente em produtos de dados documentados e testados.
 
-O que mais importa são as pessoas: entender o que realmente precisam e entregar com excelência, sem perder o alvo. E se a sala está rindo, o trabalho costuma ir bem.
+O que mais importa são as pessoas: entender o que realmente precisam e entregar exatamente isso. E se a sala está rindo, o trabalho costuma ir bem.
 
 Mais de 20 anos em tecnologia, os últimos dez desenhando e liderando plataformas de dados em AWS, Snowflake e Databricks, principalmente em Python. Aprendo a stack que o problema pedir. Cuido do ciclo inteiro: o problema do negócio, a arquitetura, os testes que provam que funciona e a documentação que deixa outra pessoa operar.
 
@@ -16,7 +16,7 @@ Alguns resultados
 Open source, construído como produto
 • Dummy User Manager: a mesma API em Python ou Go, sobre PostgreSQL ou MySQL, com paridade comprovada por mais de 1.400 requisições gravadas.
 • Lotofácil: pipeline medallion em dbt, relatório estatístico em três línguas e servidor MCP somente leitura.
-• Chess Trainer: do primeiro commit à v1.0 em cinco semanas, em 27 línguas.
+• Chess Trainer: do primeiro commit à v1.0 em 5 semanas, em 27 línguas.
 
 Fora do trabalho: astronomia, xadrez e power metal, em que canto, toco teclado e componho como Philosoverse. E sou cocriador do "Tu tens dados em casa?", um canal sobre dados com humor.
 

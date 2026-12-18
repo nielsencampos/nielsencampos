@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075217.BRT",
+  "version": "20261218.075758.BRT",
   "lang": "es-419",
   "size": "short",
   "tags": [],
@@ -8,7 +8,7 @@
   "build_date": "2026-12-18",
   "identity": {
     "name": "Nielsen Mendes Campos",
-    "headline": "Data Platform Engineer · Mentalidad de producto, cerca del cliente, documentación primero",
+    "headline": "Data Platform Engineer · Mentalidad de producto, trato directo con el cliente, documentación primero",
     "tagline": "Productos de datos construidos con el cliente, documentados para durar",
     "pitch": "Convierto las necesidades del cliente en productos de datos documentados y probados.",
     "work_mode": "Remoto",
@@ -24,7 +24,7 @@
     {
       "id": "phdata-senior",
       "company": "phData",
-      "title": "Ingeniero de Datos Sénior",
+      "title": "Ingeniero de Datos Senior",
       "client": null,
       "location": "Remoto (clientes en EE. UU.)",
       "start": "feb 2025",
@@ -142,7 +142,7 @@
         },
         {
           "id": "platform",
-          "text": "Diseñó la plataforma con Airflow, Amazon S3, Databricks y Snowflake, integrando 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) con controles de calidad entre todas las capas.",
+          "text": "Integró 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.",
           "tags": [
             "architect",
             "analytics"
@@ -675,5 +675,5 @@
       }
     ]
   },
-  "linkedin_about": "Lo que más importa son las personas: entender lo que realmente necesitan y entregar con excelencia, sin perder el objetivo. Y si la sala se ríe, el trabajo suele ir bien.\n\nMás de 20 años en tecnología, los últimos diez diseñando y liderando plataformas de datos en AWS, Snowflake y Databricks, sobre todo en Python. Aprendo el stack que el problema necesite. Cuido el ciclo completo: el problema del negocio, la arquitectura, las pruebas que lo demuestran y la documentación para que otro lo opere.\n\nCómo trabajo\nLas pruebas son el criterio de aceptación. Cada decisión queda escrita. Hoy lidero agentes de IA como lideraba ingenieros: alcance definido, estándares claros y cada cambio revisado.\n\nAlgunos resultados\n• Lideré la migración de ~250 objetos de Db2 a Snowflake con agentes de IA, para un cliente de EE. UU.: calificación 10/10.\n• Tech lead de un equipo de plataforma de datos de 8–9 ingenieros, integrando 80 fuentes.\n• Cotizaciones de B3 en tiempo real con Kafka/MSK: menos de 5 segundos en picos de millones de mensajes por minuto.\n• Una tabla de 1 mil millones de filas en Presto con cualquier agregación o filtro en menos de 10 segundos.\n\nOpen source, construido como producto\n• Dummy User Manager: la misma API en Python o Go, sobre PostgreSQL o MySQL, con paridad probada por más de 1.400 solicitudes grabadas.\n• Lotofácil: pipeline medallion en dbt, reporte estadístico en tres idiomas y servidor MCP de solo lectura.\n• Chess Trainer: del primer commit a la v1.0 en cinco semanas, en 27 idiomas.\n\nFuera del trabajo: astronomía, ajedrez y power metal, donde canto, toco teclados y compongo como Philosoverse. Y soy cocreador de \"Tu tens dados em casa?\", canal sobre datos con humor."
+  "linkedin_about": "Lo que más importa son las personas: entender lo que realmente necesitan y entregar exactamente eso. Y si la sala se ríe, el trabajo suele ir bien.\n\nMás de 20 años en tecnología, los últimos diez diseñando y liderando plataformas de datos en AWS, Snowflake y Databricks, sobre todo en Python. Aprendo el stack que el problema necesite. Cuido el ciclo completo: el problema del negocio, la arquitectura, las pruebas que lo demuestran y la documentación para que otro lo opere.\n\nCómo trabajo\nLas pruebas son el criterio de aceptación. Cada decisión queda escrita. Hoy lidero agentes de IA como lideraba ingenieros: alcance definido, estándares claros y cada cambio revisado.\n\nAlgunos resultados\n• Lideré la migración de ~250 objetos de Db2 a Snowflake con agentes de IA, para un cliente de EE. UU.: calificación 10/10.\n• Tech lead de un equipo de plataforma de datos de 8–9 ingenieros, integrando 80 fuentes.\n• Cotizaciones de B3 en tiempo real con Kafka/MSK: menos de 5 segundos en picos de millones de mensajes por minuto.\n• Una tabla de mil millones de filas en Presto con cualquier agregación o filtro en menos de 10 segundos.\n\nOpen source, construido como producto\n• Dummy User Manager: la misma API en Python o Go, sobre PostgreSQL o MySQL, con paridad probada por más de 1.400 solicitudes grabadas.\n• Lotofácil: pipeline medallion en dbt, reporte estadístico en tres idiomas y servidor MCP de solo lectura.\n• Chess Trainer: del primer commit a la v1.0 en 5 semanas, en 27 idiomas.\n\nFuera del trabajo: astronomía, ajedrez y power metal, donde canto, toco teclados y compongo como Philosoverse. Y soy cocreador de \"Tu tens dados em casa?\", canal sobre datos con humor."
 }

@@ -5,7 +5,7 @@ URL: https://nielsencampos.github.io/dummy-user-manager/
 Skills: Python, FastAPI, Go, PostgreSQL, MySQL, Docker, Kubernetes, Helm, Terraform, MCP
 
 Description:
-• Entregue como produto: uma API de gestão de usuários em Python ou Go, sobre PostgreSQL ou MySQL, local ou externo, escolhidos na instalação; a paridade é comprovada por mais de 1.400 requisições gravadas contra um único contrato OpenAPI.
+• Entregue como produto: uma API de gestão de usuários em Python ou Go, sobre PostgreSQL ou MySQL, local ou externo, escolhidos na instalação; paridade comprovada por mais de 1.400 requisições gravadas contra um único contrato OpenAPI.
 • Segurança testada de ponta a ponta: checagem de senhas vazadas via k-anonymity, nenhuma credencial vazando em logs ou respostas, e network policies do Kubernetes testadas de dentro do cluster.
 • Cobertura exigida no CI de 97%+ (Python) e 95%+ (Go) em bancos de dados reais, além de QA com Playwright.
 • Liderou agentes de IA de programação em sessões com escopo definido, com testes como critério de aceite; 14 ADRs e um site de documentação em três línguas.

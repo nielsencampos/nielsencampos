@@ -7,5 +7,5 @@ Skills: AWS, Oracle, PL/SQL, SQL Server, PHP, Oracle WebLogic
 
 Description:
 • Liderou as entregas do CRM da Claro para contas PME e corporativas: hotfixes, planejamento de migrações e desenvolvimento até o release.
-• Rodou sanity tests e validações antes de cada release num ambiente espelho da produção com até 20% dos dados de produção, e configurou os servidores Oracle WebLogic dele.
+• Rodou sanity tests e validações antes de cada release num ambiente espelho da produção com até 20% dos dados de produção, e configurou os servidores Oracle WebLogic desse ambiente.
 • Escreveu e revisou PL/SQL e hotfixes de produção para contas PME e corporativas.

@@ -18,7 +18,7 @@ As a Data Platform Engineer with 20+ years in technology, I have spent the last 
 
 Feb 2025 – Nov 2026 · Remote (US clients)
 
-- Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in exactly 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.
+- Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.
 
 ### Data Engineer · phData
 
@@ -35,7 +35,7 @@ Dec 2022 – Jan 2024 · Remote, Brazil
 Dec 2021 – Nov 2022 · Brazil
 
 - Led a data platform team of 8–9 engineers as tech lead, owning technical direction, code review standards and architecture decisions.
-- Architected the platform on Airflow, Amazon S3, Databricks and Snowflake, integrating 80 data sources (mostly Oracle, some SQL Server) with quality checks between every layer.
+- Integrated 80 data sources (mostly Oracle, some SQL Server) into a platform architected on Airflow, Amazon S3, Databricks and Snowflake, with quality checks between every layer.
 
 ### Software Engineer · AgileThought
 
@@ -43,7 +43,7 @@ Nov 2020 – Oct 2021 · Brazil
 
 Client: Santander
 
-- Built a Spark engine in Python on an on-premise Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
+- Built a Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.
 
 ### Big Data Engineer (freelance) · Independent
 
@@ -83,4 +83,4 @@ Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
 
 <sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
 
-<sub>Version 20261218.075217.BRT</sub>
+<sub>Version 20261218.075758.BRT</sub>

@@ -7,5 +7,5 @@ Skills: Python, Airflow, AWS, Amazon S3, Databricks, Snowflake, Streamlit, REST
 
 Description:
 • Lideró como tech lead un equipo de plataforma de datos de 8–9 ingenieros: dirección técnica, estándares de revisión de código y decisiones de arquitectura.
-• Diseñó la plataforma con Airflow, Amazon S3, Databricks y Snowflake, integrando 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) con controles de calidad entre todas las capas.
+• Integró 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.
 • Construyó un catálogo de datos en Streamlit con controles de calidad que alimentaban Snowflake y Databricks, y API REST que movían datos entre las empresas del grupo (Ânima, Vertex, Inspirali).

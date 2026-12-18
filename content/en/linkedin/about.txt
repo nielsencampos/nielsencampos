@@ -1,6 +1,6 @@
 I turn client needs into documented, tested data products.
 
-What matters most is the people: understanding what they really need, and delivering excellence without losing sight of the target. And if the room is laughing, the work is usually going well.
+What matters most is the people: understanding what they really need, and delivering exactly that. And if the room is laughing, the work is usually going well.
 
 20+ years in technology, the last ten designing and leading data platforms on AWS, Snowflake and Databricks, mostly in Python. I pick up whatever stack the problem needs. I care about the whole lifecycle: the business problem, the architecture, the tests that prove it works, and the docs that let someone else run it.
 
@@ -16,7 +16,7 @@ Some results
 Open source, built as products
 • Dummy User Manager: the same API in Python or Go, on PostgreSQL or MySQL, with parity proven by 1,400+ recorded requests.
 • Lotofácil: a dbt medallion pipeline, a trilingual statistics report and a read-only MCP server.
-• Chess Trainer: from first commit to v1.0 in five weeks, in 27 languages.
+• Chess Trainer: from first commit to v1.0 in 5 weeks, in 27 languages.
 
 Outside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create "Tu tens dados em casa?", a channel about data told with humor.
 

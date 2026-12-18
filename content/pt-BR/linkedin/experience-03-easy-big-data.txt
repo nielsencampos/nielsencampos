@@ -7,7 +7,7 @@ Skills: Python, Kafka, Amazon MSK, Amazon S3, Amazon API Gateway, Databricks, Un
 
 Description:
 • Desenhou e entregou em 4 meses um pipeline de dados de mercado da B3 em tempo real: feed handlers em Python publicando no Kafka do Amazon MSK, consumidores que validavam e deduplicavam, e o último preço de cada ticker no Amazon S3.
-• Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.
+• Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.
 • Operou a plataforma Databricks da Sem Parar na AWS: governança com Unity Catalog, novas fontes (APIs de vendas, dados geográficos, bancos de dados) via CDC com Debezium, AWS DMS e Delta Live Tables, e apoio à ciência de dados no ajuste de modelos.
 • Entregou em 3 meses uma API de dados toda em Python no Amazon API Gateway, servindo dados de consumo de energia elétrica para um cliente público do setor de energia.
 • Construiu pipelines de dados e checagens de qualidade de dados no Teradata para um cliente do setor financeiro.

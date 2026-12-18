@@ -1,6 +1,6 @@
 # Nielsen Mendes Campos
 
-**Data Platform Engineer · Mentalidad de producto, cerca del cliente, documentación primero**
+**Data Platform Engineer · Mentalidad de producto, trato directo con el cliente, documentación primero**
 
 Osasco, São Paulo, Brasil · Remoto · [LinkedIn](https://www.linkedin.com/in/nielsenmendescampos/) · [GitHub](https://github.com/nielsencampos)
 
@@ -14,7 +14,7 @@ Como Data Platform Engineer con más de 20 años en tecnología, he dedicado los
 
 ## Experiencia
 
-### Ingeniero de Datos Sénior · phData
+### Ingeniero de Datos Senior · phData
 
 feb 2025 – nov 2026 · Remoto (clientes en EE. UU.)
 
@@ -35,7 +35,7 @@ dic 2022 – ene 2024 · Remoto, Brasil
 dic 2021 – nov 2022 · Brasil
 
 - Lideró como tech lead un equipo de plataforma de datos de 8–9 ingenieros: dirección técnica, estándares de revisión de código y decisiones de arquitectura.
-- Diseñó la plataforma con Airflow, Amazon S3, Databricks y Snowflake, integrando 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) con controles de calidad entre todas las capas.
+- Integró 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.
 
 ### Ingeniero de Software · AgileThought
 
@@ -83,4 +83,4 @@ Portugués (Nativo) · Inglés (C1) · Español (Básico) · Japonés (Elemental
 
 <sub>Este currículum está hecho como código. [Haz el tuyo a partir de este repositorio](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.es-419.md).</sub>
 
-<sub>Versión 20261218.075217.BRT</sub>
+<sub>Versión 20261218.075758.BRT</sub>

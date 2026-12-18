@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261218.075217.BRT",
+  "version": "20261218.075758.BRT",
   "lang": "en",
   "size": "medium",
   "tags": [],
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in exactly 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.",
+          "text": "Led the migration of ~250 IBM Db2 and Fortra Sequel ViewPoint objects to Snowflake in 4 months for a US enterprise client, in a team of 3, translating them with AI agents (Snowflake Cortex Code on Anthropic models) into the client's existing models; first reports by week 3, delivery rated 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -170,7 +170,7 @@
         },
         {
           "id": "platform",
-          "text": "Architected the platform on Airflow, Amazon S3, Databricks and Snowflake, integrating 80 data sources (mostly Oracle, some SQL Server) with quality checks between every layer.",
+          "text": "Integrated 80 data sources (mostly Oracle, some SQL Server) into a platform architected on Airflow, Amazon S3, Databricks and Snowflake, with quality checks between every layer.",
           "tags": [
             "architect",
             "analytics"
@@ -205,7 +205,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Built a Spark engine in Python on an on-premise Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
+          "text": "Built a Spark engine in Python on an on-premises Cloudera cluster for a confidential Santander product, running all of its data transformations in 10 minutes in a restricted banking environment, scheduled with Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -419,7 +419,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Went from first commit to v1.0.0 in five weeks and 314 commits (Nov 7 – Dec 12, 2026), leading AI coding agents with tests and pull-request review as the acceptance gate.",
+          "text": "Went from first commit to v1.0.0 in 5 weeks and 314 commits (Nov 7 – Dec 12, 2026), leading AI coding agents with tests and pull-request review as the acceptance gate.",
           "tags": [
             "fde",
             "backend"
@@ -870,5 +870,5 @@
       }
     ]
   },
-  "linkedin_about": "What matters most is the people: understanding what they really need, and delivering excellence without losing sight of the target. And if the room is laughing, the work is usually going well.\n\n20+ years in technology, the last ten designing and leading data platforms on AWS, Snowflake and Databricks, mostly in Python. I pick up whatever stack the problem needs. I care about the whole lifecycle: the business problem, the architecture, the tests that prove it works, and the docs that let someone else run it.\n\nHow I work\nTests are the acceptance criteria. Every decision gets written down. Today I lead AI coding agents the way I led engineers: scoped work, clear standards, every change reviewed.\n\nSome results\n• Led the migration of ~250 Db2 objects to Snowflake with AI agents for a US enterprise client, rated 10/10.\n• Tech lead of a data platform team of 8–9 engineers, integrating 80 data sources.\n• Real-time B3 market data on Kafka/MSK: quotes within 5 seconds through bursts of millions of messages per minute.\n• Served a 1-billion-row table on Presto with any aggregation or filter in under 10 seconds.\n\nOpen source, built as products\n• Dummy User Manager: the same API in Python or Go, on PostgreSQL or MySQL, with parity proven by 1,400+ recorded requests.\n• Lotofácil: a dbt medallion pipeline, a trilingual statistics report and a read-only MCP server.\n• Chess Trainer: from first commit to v1.0 in five weeks, in 27 languages.\n\nOutside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create \"Tu tens dados em casa?\", a channel about data told with humor."
+  "linkedin_about": "What matters most is the people: understanding what they really need, and delivering exactly that. And if the room is laughing, the work is usually going well.\n\n20+ years in technology, the last ten designing and leading data platforms on AWS, Snowflake and Databricks, mostly in Python. I pick up whatever stack the problem needs. I care about the whole lifecycle: the business problem, the architecture, the tests that prove it works, and the docs that let someone else run it.\n\nHow I work\nTests are the acceptance criteria. Every decision gets written down. Today I lead AI coding agents the way I led engineers: scoped work, clear standards, every change reviewed.\n\nSome results\n• Led the migration of ~250 Db2 objects to Snowflake with AI agents for a US enterprise client, rated 10/10.\n• Tech lead of a data platform team of 8–9 engineers, integrating 80 data sources.\n• Real-time B3 market data on Kafka/MSK: quotes within 5 seconds through bursts of millions of messages per minute.\n• Served a 1-billion-row table on Presto with any aggregation or filter in under 10 seconds.\n\nOpen source, built as products\n• Dummy User Manager: the same API in Python or Go, on PostgreSQL or MySQL, with parity proven by 1,400+ recorded requests.\n• Lotofácil: a dbt medallion pipeline, a trilingual statistics report and a read-only MCP server.\n• Chess Trainer: from first commit to v1.0 in 5 weeks, in 27 languages.\n\nOutside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create \"Tu tens dados em casa?\", a channel about data told with humor."
 }

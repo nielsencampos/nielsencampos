@@ -6,5 +6,5 @@ Skills: Python, FastAPI, DuckDB, Docker, PyInstaller
 
 Description:
 • Local-first chess opening trainer: 3,865 book lines, Stockfish hand-off, Docker image and desktop app for Windows, macOS and Linux (amd64 and arm64).
-• Went from first commit to v1.0.0 in five weeks and 314 commits (Nov 7 – Dec 12, 2026), leading AI coding agents with tests and pull-request review as the acceptance gate.
+• Went from first commit to v1.0.0 in 5 weeks and 314 commits (Nov 7 – Dec 12, 2026), leading AI coding agents with tests and pull-request review as the acceptance gate.
 • UI in 27 languages (3 reviewed by hand), with docs generated from the app's strings and checked in CI.
