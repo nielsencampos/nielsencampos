@@ -9,7 +9,8 @@ change. A release only tags what main has and attaches the PDFs of that very ver
 3. The same build again, at that version's moment, into a temporary folder. It must give the
    committed content/ and READMEs byte for byte: if not, data.yml changed after that build, so
    build, open a pull request, merge, then release. Its PDFs are the assets.
-4. The leak test over all of it (identity and forbidden terms): any finding stops the release.
+4. The leak test over all of it (cv leak's rules: identity, forbidden terms, the generic e-mail,
+   phone and postal code shapes, image metadata): any finding stops the release.
 5. After a yes: tag, push the tag, create the release with the PDFs as the latest, then delete
    every older release with its tag. One release is kept: the site and the README link
    releases/latest, and an old PDF is only an outdated resume.
@@ -115,19 +116,16 @@ def check_same(src: Source, out: Path, repo: Path) -> None:
         )
 
 
-def check_leaks(src: Source, out: Path) -> int:
-    """The number of public files, after checking that none has a private value."""
+def check_leaks(data: Path, out: Path) -> int:
+    """The number of public files, after the whole leak test (data.yml's values and forbidden
+    terms, the generic e-mail, phone and postal code rules, image metadata) found nothing."""
     if not pdfs(out):
         raise ReleaseError(f"no PDF in {out / RELEASE}")
-    files = [out / name for name in committed_files(src, out)] + pdfs(out)
-    identity, terms = src.data.identity, src.data.settings.forbidden_terms
-    findings = leak.scan(
-        ((p.relative_to(out).as_posix(), leak.read(p)) for p in files), identity, terms
-    )
-    if findings:
-        found = "\n  ".join(findings)
+    paths = leak.tree(out)
+    if findings := leak.check(out, paths, data):
+        found = "\n  ".join(map(str, findings))
         raise ReleaseError(f"leak test: private values found, nothing released\n  {found}")
-    return len(files)
+    return len(paths)
 
 
 def older_releases(repo: Path, tag: str) -> list[str]:
@@ -173,7 +171,7 @@ def release(
         build_public(src, out)
         check_same(src, out, repo)
         say(f"{prefix}3. the build of {tag} gives the committed content/ and READMEs")
-        count = check_leaks(src, out)
+        count = check_leaks(data, out)
         say(f"{prefix}4. leak test: {count} file(s), no finding")
         older = older_releases(repo, tag)
         steps = commands(tag, pdfs(out), older)

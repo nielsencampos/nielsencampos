@@ -29,6 +29,14 @@
   {%- endif %}
 </header>
 
+{#- The school with its link, acronym and campus: "Springfield University (SU), Riverside campus".
+    The one-line background of short and medium says only the acronym ("SU, Riverside campus"),
+    so the line fits the page budget. #}
+{%- macro school(e, brief=false) -%}
+{% set name = e.school_short if brief and e.school_short else e.school %}
+{%- if e.school_url %}<a href="{{ e.school_url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% if e.school_short and name != e.school_short %} ({{ e.school_short }}){% endif %}{% if e.campus %}, {{ w.campus.format(name=e.campus) }}{% endif %}
+{%- endmacro %}
+
 <section>
 <h2>{{ w.summary }}</h2>
 <p>{{ r.identity.pitch }} {{ r.summary }}</p>
@@ -95,7 +103,7 @@
 <section>
 <h2>{{ w.background }}</h2>
 {%- for e in r.education %}
-<div class="line"><span class="k">{{ e.degree_short }}</span> · {% if e.school_url %}<a href="{{ e.school_url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %} · {{ e.location }}{% if s.grade.get(e.id) %} · {{ w.grade }}: {{ s.grade[e.id] }}{% endif %}{% if s.education_dates.get(e.id) %} · <span class="nowrap">{{ s.education_dates[e.id] }}</span>{% endif %}</div>
+<div class="line"><span class="k">{{ e.degree_short }}</span> · {{ school(e, brief=true) }} · {{ e.location }}{% if s.grade.get(e.id) %} · <span class="nowrap">{{ w.grade }}: {{ s.grade[e.id] }}</span>{% endif %}{% if s.education_dates.get(e.id) %} · <span class="nowrap">{{ s.education_dates[e.id] }}</span>{% endif %}</div>
 {%- endfor %}
 {%- for c in r.certifications %}
 <div class="line"><span class="k">{{ c.name }}</span> · {{ c.issuer }} · <span class="nowrap">{{ c.issued }}{% if c.valid_through %} ({% if c.expired %}{{ w.expired }}{% else %}{{ w.valid_through }}{% endif %} {{ c.valid_through }}){% endif %}</span></div>
@@ -111,7 +119,7 @@
 {%- for e in r.education %}
 <div class="entry">
   <div class="row">
-    <div><span class="title">{{ e.degree }}</span> · <span class="org">{% if e.school_url %}<a href="{{ e.school_url }}">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}{% if e.campus %} ({{ e.campus }}){% endif %}</span> · <span class="where">{{ e.location }}</span>{% if s.grade.get(e.id) %} · {{ w.grade }}: {{ s.grade[e.id] }}{% endif %}</div>
+    <div><span class="title">{{ e.degree }}</span> · <span class="org">{{ school(e) }}</span> · <span class="where">{{ e.location }}</span>{% if s.grade.get(e.id) %} · <span class="nowrap">{{ w.grade }}: {{ s.grade[e.id] }}</span>{% endif %}</div>
     {%- if s.education_dates.get(e.id) %}
     <div class="when">{{ s.education_dates[e.id] }}</div>
     {%- endif %}

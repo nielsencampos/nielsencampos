@@ -64,7 +64,7 @@ function resumePage(locale, size) {
     items.forEach((item) => out.push(...render(item)));
   };
 
-  out.push(`## ${md(label.summary)}`, '', md(cv.summary), '');
+  out.push(`## ${md(label.summary)}`, '', `${md(cv.identity.pitch)} ${md(cv.summary)}`, '');
 
   section(label.experience, cv.experience, (exp) => [
     `### ${md(exp.title)} · ${md(exp.company)}`,
@@ -88,15 +88,18 @@ function resumePage(locale, size) {
 
   section(label.education, cv.education, (degree) => [
     `- **${md(degree.degree)}** — ${degree.school_url ? `[${md(degree.school)}](${href(degree.school_url)})` : md(degree.school)}` +
-      `${degree.campus ? `, ${md(degree.campus)}` : ''} · ${md(degree.location)}`,
+      `${degree.school_short ? ` (${md(degree.school_short)})` : ''}` +
+      `${degree.campus ? `, ${md(label.campus.replace('{name}', degree.campus))}` : ''} · ${md(degree.location)}`,
   ]);
   if (cv.education.length) out.push('');
 
-  section(label.certifications, cv.certifications, (cert) => [
-    `- **${md(cert.name)}** — ${md(cert.issuer)} · ${md(cert.issued)}` +
-      `${cert.valid_through ? ` · ${md(label.valid_through)} ${md(cert.valid_through)}` : ''}` +
-      `${cert.expired ? ` ${badge(label.expired, 'expired')}` : ''}`,
-  ]);
+  section(label.certifications, cv.certifications, (cert) => {
+    // Expired: the date is the badge, "expired May 2025", as the PDF and the README write it.
+    const until = cert.valid_through && (cert.expired
+      ? ` · ${badge(`${label.expired} ${cert.valid_through}`, 'expired')}`
+      : ` · ${md(label.valid_through)} ${md(cert.valid_through)}`);
+    return [`- **${md(cert.name)}** — ${md(cert.issuer)} · ${md(cert.issued)}${until || ''}`];
+  });
   if (cv.certifications.length) out.push('');
 
   section(label.languages, cv.languages, (language) => [`- **${md(language.name)}** — ${md(language.level)}`]);

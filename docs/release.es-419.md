@@ -31,11 +31,12 @@ ejemplo necesitan `--out`, el checkout desde donde publicar). Los pasos:
    temporal. Tiene que dar el `content/` y los README con commit byte a byte; si no, `data.yml`
    cambió después de ese build: construye otra vez, abre un pull request, haz el merge y crea la release.
    Sus PDF son los adjuntos.
-4. **Prueba de filtración**: los valores no públicos de `identity` (correo, teléfono en cualquier
-   formato, calle, código postal, fecha de nacimiento) y los `settings.forbidden_terms` contra cada
-   uno de esos archivos, incluidos el texto, los metadatos y los enlaces de los PDF. Cualquier
-   hallazgo se detiene aquí, con el archivo y lo que se encontró (nunca el valor en sí). `cv leak`
-   corre la misma prueba, y más, en cada commit: consulta [leak.md](leak.es-419.md).
+4. **Prueba de filtración**: la prueba completa de `cv leak` sobre cada archivo de ese build: los
+   valores no públicos de `identity` (correo, teléfono en cualquier formato, calle, código postal,
+   fecha de nacimiento), los `settings.forbidden_terms`, cualquier cosa con forma de correo,
+   teléfono o código postal, y los metadatos de imágenes; incluidos el texto, los metadatos, los
+   enlaces y las imágenes incrustadas de los PDF. Cualquier hallazgo se detiene aquí, con el
+   archivo y lo que se encontró (nunca el valor en sí). Consulta [leak.md](leak.es-419.md).
 5. **publicación**, después de `Release <tag>, and delete <older>? [y/N]` (cualquier respuesta que
    no sea `y`/`yes` lo detiene; `--dry-run` solo muestra estos comandos):
 

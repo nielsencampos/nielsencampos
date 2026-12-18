@@ -3,13 +3,16 @@ values of data.yml where it exists. Repositories made in tmp_path; the real one 
 
 from __future__ import annotations
 
+import io
 import re
 import shutil
 import subprocess
+import zlib
 from pathlib import Path
 
 import pytest
 import yaml
+from PIL import Image
 from test_data import EXAMPLE, ROOT
 
 from cv import leak
@@ -219,3 +222,74 @@ def test_this_repository(capsys: pytest.CaptureFixture[str]) -> None:
     code = main(["leak", "--root", str(ROOT), "--data", str(ROOT / "no-such-data.yml")])
     out = capsys.readouterr()
     assert code == 0, out.err
+
+
+# --- Images --------------------------------------------------------------------------------
+
+
+def chunk(kind: bytes, data: bytes = b"") -> bytes:
+    return len(data).to_bytes(4) + kind + data + zlib.crc32(kind + data).to_bytes(4)
+
+
+def png(*extra: bytes) -> bytes:
+    """A 1x1 PNG with the given chunks before its pixels."""
+    header = chunk(b"IHDR", (1).to_bytes(4) * 2 + bytes((8, 2, 0, 0, 0)))
+    pixels = chunk(b"IDAT", zlib.compress(b"\0\0\0\0"))
+    return leak.PNG + header + b"".join(extra) + pixels + chunk(b"IEND")
+
+
+def jpeg(**options: object) -> bytes:
+    out = io.BytesIO()
+    Image.new("RGB", (8, 8), "blue").save(out, "JPEG", **options)
+    return out.getvalue()
+
+
+def exif() -> Image.Exif:
+    tags = Image.Exif()
+    tags[0x010E] = "a photo"  # ImageDescription
+    return tags
+
+
+def test_png_chunks() -> None:
+    drawing = (chunk(b"gAMA", (45455).to_bytes(4)), chunk(b"pHYs", bytes(9)), chunk(b"sRGB", b"\0"))
+    assert leak.png_metadata(png(*drawing)) == []
+    text = chunk(b"tEXt", b"Author\0someone")
+    assert leak.png_metadata(png(text, chunk(b"caBX", b"c2pa"), chunk(b"iCCP"))) == [
+        "tEXt", "caBX", "iCCP",
+    ]  # fmt: skip
+    # Pillow, as a photo editor would write one.
+    out = io.BytesIO()
+    Image.new("RGB", (1, 1)).save(out, "PNG", exif=exif())
+    assert leak.png_metadata(out.getvalue()) == ["eXIf"]
+
+
+def test_jpeg_segments() -> None:
+    assert leak.jpeg_metadata(jpeg()) == []  # Pillow writes APP0 JFIF: allowed
+    assert leak.jpeg_metadata(jpeg(exif=exif(), comment=b"hi")) == ["APP1", "COM"]
+    # By hand: a fill byte, a JFXX APP0, a restart marker and APP13 after a scan, no EOI.
+    segment = b"\xff\xe0" + (7).to_bytes(2) + b"JFXX\0"
+    scan = b"\xff\xda" + (2).to_bytes(2) + b"\x12\xff\x00\x34\xff\xd0\x56"
+    late = b"\xff\xed" + (6).to_bytes(2) + b"IPTC"
+    assert leak.jpeg_metadata(b"\xff\xd8\xff" + segment + scan + late) == ["APP0", "APP13"]
+    # Nothing after EOI is read.
+    assert leak.jpeg_metadata(jpeg() + b"\xff\xe1\0\x04ab") == []
+
+
+def test_image_metadata_fails_the_test(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    commit(
+        repo,
+        {
+            "assets/photo.png": png(chunk(b"caBX", b"c2pa")),
+            "assets/clean.png": png(),
+            "assets/photo.jpg": jpeg(exif=exif()),
+            "assets/clean.jpg": jpeg(),
+            "assets/photo.webp": b"RIFF",
+        },
+    )
+    code, out = run(repo, capsys)
+    assert code == 1
+    assert "assets/photo.png: image metadata (caBX)" in out
+    assert "assets/photo.jpg: image metadata (APP1)" in out
+    assert "assets/photo.webp: image metadata (.webp not read, convert to PNG)" in out
+    assert "clean" not in out
+    assert "3 finding(s) in 5 file(s)" in out

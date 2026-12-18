@@ -88,7 +88,11 @@ def render(
 
     if resume.education:
         lines += [f"## {words.education}", ""]
-        lines += [f"- {e.degree} · {e.school}" for e in resume.education]
+        for e in resume.education:
+            school = f"{e.school} ({e.school_short})" if e.school_short else e.school
+            if e.campus:
+                school += ", " + words.campus.format(name=e.campus)
+            lines.append(f"- {e.degree} · {school}")
         lines.append("")
 
     if resume.certifications:

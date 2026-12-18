@@ -3,7 +3,7 @@
 [English](leak.md) · **Português (Brasil)** · [Español (Latinoamérica)](leak.es-419.md)
 
 O `cv leak` confere que nada privado está no que o repositório torna público. Ele roda como hook do
-pre-commit, como passo do CI e, na sua primeira forma, dentro do `cv release` (veja o
+pre-commit, como passo do CI e dentro do `cv release` (veja o
 [release.pt-BR.md](release.pt-BR.md)). O código fica em `src/cv/leak.py`.
 
 ```bash
@@ -18,8 +18,15 @@ uv run cv leak --tree --root /tmp/cv --data example_data.yml   # uma pasta de bu
   feito.
 - Os PDFs públicos em `build/release/`, quando eles são gerados: o texto, os metadados e os
   destinos dos links (um `mailto:` não aparece no texto).
-- Arquivos binários (fontes, imagens) são pulados. Um achado cita o arquivo, a linha e o tipo de
-  valor, nunca o valor: num genérico, aparecem só os três primeiros caracteres.
+- Nas imagens, os metadados que nenhum visualizador mostra (EXIF com GPS, XMP, blocos de texto,
+  manifestos C2PA). Um PNG commitado só passa com os blocos que desenham a imagem (`IHDR`, `PLTE`,
+  `IDAT`, `IEND`, `tRNS`, `gAMA`, `cHRM`, `sRGB`, `sBIT`, `bKGD`, `pHYs`: números, sem espaço para
+  um nome ou uma data); um JPEG, inclusive um que um PDF público embute, só sem `APP1` a `APP15`,
+  `COM` ou um `APP0` que não seja JFIF. GIF, WebP, TIFF, HEIC, AVIF e JPEG XL são um achado:
+  converta para PNG. Os outros arquivos binários (fontes) são pulados.
+
+Um achado cita o arquivo, a linha e o tipo de valor, nunca o valor: num genérico, aparecem só os
+três primeiros caracteres.
 
 ## As regras
 

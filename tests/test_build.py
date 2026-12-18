@@ -265,16 +265,17 @@ def test_content_files(src: Source, built: Path) -> None:
 def test_content_does_not_leak(built: Path, src: Source) -> None:
     """The first leak test: none of the example's non-public identity values in content/ or the
     READMEs."""
-    assert leak.scan_files(built, src.data.identity) == []
+    paths = leak.tree(built)
+    assert leak.check(built, paths, EXAMPLE) == []
     identity = src.data.identity
-    text = "\n".join(leak.read(p) for p in built.rglob("*") if p.is_file())
+    text = "\n".join(leak.text_of(built / p) or "" for p in paths)
     for private in ("alex@example.com", "Example Street", "62701", "1990-01-15", "Downtown"):
         assert private not in text
     assert identity.email not in text
 
 
-def test_leak_patterns_catch_every_format(src: Source) -> None:
-    identity = src.data.identity  # +15555550123, 62701, 1990-01-15, Example Street
+def test_leak_patterns_catch_every_format() -> None:
+    # The example's: +15555550123, 62701, 1990-01-15, Example Street.
     leaks = [
         "write to ALEX@example.com",
         "+1 (555) 555-0123",
@@ -289,10 +290,11 @@ def test_leak_patterns_catch_every_format(src: Source) -> None:
         "01/15/1990",
         "15.1.1990",
     ]
-    found = leak.scan(((str(n), text) for n, text in enumerate(leaks)), identity)
-    assert [f.split(": ")[0] for f in found] == [str(n) for n in range(len(leaks))]
+    rules = leak.personal_rules(EXAMPLE)
+    found = {f.path for n, text in enumerate(leaks) for f in leak.find(str(n), text, rules)}
+    assert found == {str(n) for n in range(len(leaks))}
     clean = ["5550123456", "627010", "Example Streets", "1990", "2023-03", "Since 1990, 15 years"]
-    assert leak.scan(((t, t) for t in clean), identity) == []
+    assert [f for t in clean for f in leak.find(t, t, rules)] == []
 
 
 def test_content_is_emptied_first(src: Source, tmp_path: Path) -> None:
@@ -316,12 +318,17 @@ def test_readmes(built: Path) -> None:
     assert "Client: Initech" in en
     assert "- **Cloud Infra:** AWS, Docker, Kubernetes\n" in en
     assert "(valid through May 2027)" in en
+    assert (
+        "- Bachelor's Degree in Computer Science · Springfield University (SU), Riverside campus\n"
+        in en
+    )
     assert "---\n\n<sub>This resume is built as code. [Make yours from this" in en
     assert en.endswith(".md).</sub>\n\n<sub>Version 20261217.000000.BRT</sub>\n")
     pt = (built / "README.pt-BR.md").read_text("utf-8")
     assert "Leia em: [English](README.md) · [Español (Latinoamérica)](README.es-419.md)" in pt
     assert "## Experiência" in pt
     assert "<sub>Versão 20261217.000000.BRT</sub>" in pt
+    assert "Springfield University (SU), campus Riverside\n" in pt
     es = (built / "README.es-419.md").read_text("utf-8")
     assert "Leer en: [English](README.md) · [Português (Brasil)](README.pt-BR.md)" in es
     assert "<sub>Versión 20261217.000000.BRT</sub>" in es
@@ -336,12 +343,15 @@ def test_readme_variants(tmp_path: Path) -> None:
         )
         d["projects"][0]["version"] = None
         d["projects"][0]["stack"] = []
+        d["education"][0].pop("school_short")
+        d["education"][0].pop("campus")
 
     s = source(tmp_path, edit)
     build_public(s, tmp_path)
     en = (tmp_path / "README.md").read_text("utf-8")
     assert "(expired Jan 2025)" in en
     assert "- Forever · X · Jan 2020\n" in en
+    assert "· Springfield University\n" in en  # no acronym, no campus
     assert "### [Weather Pipeline](https://alex-example.github.io/weather-pipeline/)\n" in en
 
     only_en = Source(s.data, CONFIG.model_copy(update={"languages": ["en"]}), {}, BUILD)
@@ -455,6 +465,35 @@ def test_empty_topic_group_is_left_out(tmp_path: Path) -> None:
     s = source(tmp_path, edit)
     build_public(s, tmp_path)
     assert "Delivery" not in files(tmp_path, "en")["about.txt"]
+
+
+def test_linkedin_leaves_out_a_topic_proved_only_off_linkedin(tmp_path: Path) -> None:
+    """Mentoring's only evidence ("Mentored") is in globex: with globex off LinkedIn, the About
+    does not claim it, while the site, which shows globex, still does."""
+
+    def edit(d: dict[str, Any]) -> None:
+        next(e for e in d["experience"] if e["id"] == "globex")["linkedin"] = False
+
+    s = source(tmp_path, edit)
+    build_public(s, tmp_path)
+    for lang in CONFIG.languages:
+        about = files(tmp_path, lang)["about.txt"]
+        assert "Mentoring" not in about
+        assert "Kubernetes" in about  # the rest of its group stays
+        mirror = resume(s, "extended", lang, channel="linkedin")
+        assert "Mentoring" not in [t.topic for t in mirror.topics["delivery"]]
+        site = resume(s, "extended", lang)
+        assert "Mentoring" in [t.topic for t in site.topics["delivery"]]
+
+
+def test_linkedin_leaves_out_a_topic_proved_only_by_a_hidden_bullet(tmp_path: Path) -> None:
+    def edit(d: dict[str, Any]) -> None:
+        globex = next(e for e in d["experience"] if e["id"] == "globex")
+        next(b for b in globex["bullets"] if "Mentored" in b["text"])["linkedin"] = False
+
+    s = source(tmp_path, edit)
+    mirror = resume(s, "extended", "en", channel="linkedin")
+    assert "Mentoring" not in [t.topic for t in mirror.topics["delivery"]]
 
 
 def test_linkedin_mirrors_extended(src: Source, built: Path) -> None:

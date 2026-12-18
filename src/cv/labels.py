@@ -51,6 +51,8 @@ class Labels:
     age: str  # "{years}" is replaced by the age
     nationality: str
     grade: str
+    # Education: "{name}" is replaced by the campus, in the word order of the language.
+    campus: str
 
 
 LABELS: dict[str, Labels] = {
@@ -87,6 +89,7 @@ LABELS: dict[str, Labels] = {
         age="{years} years old",
         nationality="Nationality",
         grade="Grade",
+        campus="{name} campus",
     ),
     "pt-BR": Labels(
         self_name="Português (Brasil)",
@@ -123,6 +126,7 @@ LABELS: dict[str, Labels] = {
         age="{years} anos",
         nationality="Nacionalidade",
         grade="Nota",
+        campus="campus {name}",
     ),
     "es-419": Labels(
         self_name="Español (Latinoamérica)",
@@ -160,6 +164,7 @@ LABELS: dict[str, Labels] = {
         age="{years} años",
         nationality="Nacionalidad",
         grade="Calificación",
+        campus="campus {name}",
     ),
 }
 

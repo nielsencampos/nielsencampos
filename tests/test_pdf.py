@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from pypdf import PdfReader
 from test_data import CONFIG, EXAMPLE, ROOT, write
+from test_leak import chunk, jpeg, png
 from weasyprint import HTML
 
 from cv import leak, pdf, version
@@ -106,6 +107,8 @@ def test_public_pdf(built: Path, src: Source) -> None:
         assert line in text
     assert "Springfield, Illinois, United States · Remote" in text
     assert "Migrated 120 reports to Snowflake" in text
+    assert "· SU, Riverside campus ·" in text  # the one-line background: acronym and campus
+    assert "Springfield University" not in text
     assert f"{VERSION} · 1/1" in text  # the footer: version tag and page/pages
     # Clickable links.
     links = leak.pdf_text(path)
@@ -120,12 +123,21 @@ def test_public_pdf(built: Path, src: Source) -> None:
     # Translated.
     pt = leak.pdf_text(built / RELEASE / "cv-medium.pt-BR.pdf")
     assert "EXPERIÊNCIA" in pt and "mar 2023 – atual" in pt and "INTERESSES" in pt
+    assert "SU, campus Riverside" in pt
+    extended = leak.pdf_text(built / RELEASE / "cv-extended.en.pdf")
+    assert "Springfield University (SU), Riverside campus" in extended
 
 
 def test_public_pdfs_do_not_leak(built: Path, src: Source) -> None:
     pdfs = sorted(built.rglob("*.pdf"))
     assert len(pdfs) == len(CONFIG.languages) * len(SIZES)
-    assert leak.scan_files(built, src.data.identity) == []
+    assert leak.check(built, leak.tree(built), EXAMPLE) == []
+
+
+def personal(root: Path) -> list[tuple[str, str]]:
+    """The files and kinds of the personal findings of the leak test under root, once each."""
+    found = leak.check(root, leak.tree(root), EXAMPLE)
+    return list(dict.fromkeys((f.path, f.kind) for f in found if not f.sample))
 
 
 def test_leak_test_reads_pdfs(src: Source, tmp_path: Path) -> None:
@@ -134,10 +146,8 @@ def test_leak_test_reads_pdfs(src: Source, tmp_path: Path) -> None:
     selected = resume(src, "short", "en")
     everything = shown(src.data, set(SHOW_OPTIONS), lang="en", build_date=BUILD, base=ROOT)
     (tmp_path / "private.pdf").write_bytes(pdf.render(selected, everything, VERSION).pdf)
-    found = leak.scan_files(tmp_path, src.data.identity)
-    assert found == [
-        f"{tmp_path / 'private.pdf'}: {name}"
-        for name in ("email", "phone", "street", "postal code")
+    assert personal(tmp_path) == [
+        ("private.pdf", name) for name in ("email", "phone", "street", "postal code")
     ]
     # Only the link: a page whose text never says the address.
     (tmp_path / "private.pdf").unlink()
@@ -146,7 +156,7 @@ def test_leak_test_reads_pdfs(src: Source, tmp_path: Path) -> None:
     assert data is not None
     (tmp_path / "link.pdf").write_bytes(data)
     assert "alex@example.com" not in text_of((tmp_path / "link.pdf").read_bytes())
-    assert leak.scan_files(tmp_path, src.data.identity) == [f"{tmp_path / 'link.pdf'}: email"]
+    assert personal(tmp_path) == [("link.pdf", "email")]
 
 
 # --- --show ------------------------------------------------------------------------------------
@@ -494,3 +504,18 @@ def test_a_failed_private_build_writes_nothing(tmp_path: Path) -> None:
     )  # fmt: skip
     assert code == 1
     assert not out.exists()
+
+
+def test_pdf_images(tmp_path: Path) -> None:
+    """A JPEG keeps its segments in a PDF; also inside a form (opacity), read once."""
+    (tmp_path / "photo.jpg").write_bytes(jpeg(comment=b"hi"))
+    html = '<img src="photo.jpg"><div style="opacity: .5"><img src="photo.jpg"></div>'
+    data = HTML(string=html, base_url=str(tmp_path)).write_pdf()
+    assert data is not None
+    (tmp_path / "cv.pdf").write_bytes(data)
+    assert leak.pdf_image_metadata(tmp_path / "cv.pdf") == ["COM"]
+    (tmp_path / "photo.png").write_bytes(png(chunk(b"tEXt", b"Author\0someone")))
+    data = HTML(string='<img src="photo.png">', base_url=str(tmp_path)).write_pdf()
+    assert data is not None
+    (tmp_path / "png.pdf").write_bytes(data)
+    assert leak.pdf_image_metadata(tmp_path / "png.pdf") == []  # decoded to bare pixels

@@ -135,8 +135,8 @@ fonte menor. Veja o [pdf.pt-BR.md](pdf.pt-BR.md).
 O `cv build` escreve os textos do LinkedIn em `content/<lang>/linkedin/`, um arquivo por campo
 (headline, seção Sobre, cada experiência, projeto, item em destaque, formação, certificação, habilidades,
 idiomas e interesses), dentro dos limites do LinkedIn. Eles são um espelho exato do currículo
-`extended`: cole-os como estão. Um item com `linkedin: false` fica de fora. Veja o
-[content.pt-BR.md](content.pt-BR.md).
+`extended`: cole-os como estão. Um item com `linkedin: false` fica de fora, assim como um tópico
+cuja única evidência está num item desses. Veja o [content.pt-BR.md](content.pt-BR.md).
 
 Para o visual do perfil, o `uv run python scripts/brand.py` cria, só com os campos públicos, a capa
 do LinkedIn (1584 × 396), uma imagem de 1280 × 640 para a prévia de compartilhamento do GitHub e de

@@ -131,8 +131,8 @@ two: a longer one is not written, and the fix is fewer words, never a smaller fo
 `cv build` writes the texts of LinkedIn in `content/<lang>/linkedin/`, one file per field
 (headline, About, each experience, project, featured item, education, certification, skills,
 languages and interests), within LinkedIn's limits. They are an exact mirror of the `extended`
-resume: paste them as they are. An item with `linkedin: false` stays off. See
-[content.md](content.md).
+resume: paste them as they are. An item with `linkedin: false` stays off, and so does a topic
+whose only evidence is in such an item. See [content.md](content.md).
 
 For the profile's look, `uv run python scripts/brand.py` makes, from the public fields only, the
 LinkedIn background (1584 × 396), a 1280 × 640 card for GitHub's social preview and other networks, and

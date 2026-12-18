@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from cv.schema import CVData, Experience
+from cv.schema import CVData, Experience, Project, Sized, Topic
 
 
 @dataclass(frozen=True)
@@ -25,21 +25,38 @@ def mentions(text: str, term: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, re.IGNORECASE) is not None
 
 
-def evidence_corpus(data: CVData, experience: list[Experience] | None = None) -> str:
+def evidence_corpus(
+    data: CVData, experience: list[Experience] | None = None, *, linkedin: bool = False
+) -> str:
     """What may prove a topic: the work itself. Not the topics, and not the About, which would
-    prove itself. experience: only these roles (the ones a build shows), by default all."""
+    prove itself. experience: only these roles (the ones a build shows), by default all.
+    linkedin: only what goes to LinkedIn (no item or bullet with linkedin: false)."""
+
+    def shown(item: Sized | Experience | Project) -> bool:
+        return item.linkedin or not linkedin
+
     parts: list[str] = [data.summary.short, data.summary.medium, data.summary.extended]
     for exp in data.experience if experience is None else experience:
-        parts += [exp.title, exp.company, *exp.stack, *(b.text for b in exp.bullets)]
+        if shown(exp):
+            parts += [exp.title, exp.company, *exp.stack]
+            parts += [b.text for b in exp.bullets if shown(b)]
     for project in data.projects:
-        parts += [project.name, *project.stack, *(b.text for b in project.bullets)]
+        if shown(project):
+            parts += [project.name, *project.stack]
+            parts += [b.text for b in project.bullets if shown(b)]
     for item in data.content:
-        parts += [item.description, *item.stack]
+        if shown(item):
+            parts += [item.description, *item.stack]
     for edu in data.education:
         parts.append(edu.degree)
     parts += [c.name for c in data.certifications]
     parts += [s.name for group in data.skills.values() for s in group]
     return "\n".join(parts)
+
+
+def proved(topic: Topic, corpus: str) -> bool:
+    """Its evidence phrase, or the topic itself, is in the corpus."""
+    return mentions(corpus, topic.evidence or topic.topic)
 
 
 def topic_evidence(data: CVData, experience: list[Experience] | None = None) -> list[Problem]:
@@ -50,8 +67,8 @@ def topic_evidence(data: CVData, experience: list[Experience] | None = None) -> 
     problems: list[Problem] = []
     for group, topics in data.topics.items():
         for topic in topics:
-            proof = topic.evidence or topic.topic
-            if not mentions(corpus, proof):
+            if not proved(topic, corpus):
+                proof = topic.evidence or topic.topic
                 kind = "its evidence" if topic.evidence else "the topic"
                 problems.append(
                     Problem(
