@@ -8,7 +8,8 @@ fields chosen with --show come in Phase 3, next to the Resume, never inside it.
 
 Rules:
 - bullets, content and interests by sizes; bullets also by tags (any tag in common);
-- the LinkedIn channel leaves out every item with linkedin: false;
+- the LinkedIn channel leaves out every item with linkedin: false, and every topic whose only
+  proof is in such an item (nothing is claimed there without proof there);
 - dated experience only if it ends within lookback_years of the build date ("present" always
   does); older experience is dropped from the dated list, the summary tells it without dates;
 - an experience in the window is kept even when no bullet matches, so the dated history has no
@@ -23,6 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from cv.checks import evidence_corpus, proved
 from cv.config import Config
 from cv.errors import BuildError
 from cv.i18n import KeyPath
@@ -329,6 +331,15 @@ def select(
     def keep(sizes: list[Size], on_linkedin: bool) -> bool:
         return size in sizes and (on_linkedin or not linkedin)
 
+    # The build has checked that every topic is proved by the roles in the window; LinkedIn shows
+    # fewer items, so there a topic stays only if what goes to LinkedIn proves it.
+    if linkedin:
+        roles = [e for e in data.experience if in_window(e, build_date, config.lookback_years)]
+        corpus = evidence_corpus(data, roles, linkedin=True)
+        topics = {g: [x for x in group if proved(x, corpus)] for g, group in data.topics.items()}
+    else:
+        topics = data.topics
+
     return Resume(
         lang=lang,
         size=size,
@@ -371,9 +382,9 @@ def select(
         topics={
             group: [
                 TopicView(topic=topic.topic, slug=slug(topic.topic), tier=topic.tier)
-                for topic in topics
+                for topic in chosen
             ]
-            for group, topics in data.topics.items()
+            for group, chosen in topics.items()
         },
         linkedin_about=t(("linkedin", "about"), data.linkedin.about),
     )

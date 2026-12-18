@@ -467,6 +467,35 @@ def test_empty_topic_group_is_left_out(tmp_path: Path) -> None:
     assert "Delivery" not in files(tmp_path, "en")["about.txt"]
 
 
+def test_linkedin_leaves_out_a_topic_proved_only_off_linkedin(tmp_path: Path) -> None:
+    """Mentoring's only evidence ("Mentored") is in globex: with globex off LinkedIn, the About
+    does not claim it, while the site, which shows globex, still does."""
+
+    def edit(d: dict[str, Any]) -> None:
+        next(e for e in d["experience"] if e["id"] == "globex")["linkedin"] = False
+
+    s = source(tmp_path, edit)
+    build_public(s, tmp_path)
+    for lang in CONFIG.languages:
+        about = files(tmp_path, lang)["about.txt"]
+        assert "Mentoring" not in about
+        assert "Kubernetes" in about  # the rest of its group stays
+        mirror = resume(s, "extended", lang, channel="linkedin")
+        assert "Mentoring" not in [t.topic for t in mirror.topics["delivery"]]
+        site = resume(s, "extended", lang)
+        assert "Mentoring" in [t.topic for t in site.topics["delivery"]]
+
+
+def test_linkedin_leaves_out_a_topic_proved_only_by_a_hidden_bullet(tmp_path: Path) -> None:
+    def edit(d: dict[str, Any]) -> None:
+        globex = next(e for e in d["experience"] if e["id"] == "globex")
+        next(b for b in globex["bullets"] if "Mentored" in b["text"])["linkedin"] = False
+
+    s = source(tmp_path, edit)
+    mirror = resume(s, "extended", "en", channel="linkedin")
+    assert "Mentoring" not in [t.topic for t in mirror.topics["delivery"]]
+
+
 def test_linkedin_mirrors_extended(src: Source, built: Path) -> None:
     """LinkedIn is the extended version: same items (only linkedin: false differs), and every
     text of it is in the files."""

@@ -137,8 +137,9 @@ nunca una fuente más pequeña. Consulta [pdf.es-419.md](pdf.es-419.md).
 `cv build` escribe los textos de LinkedIn en `content/<lang>/linkedin/`, un archivo por campo
 (titular, Acerca de, cada experiencia, proyecto, elemento destacado, formación, certificación,
 aptitudes, idiomas e intereses), dentro de los límites de LinkedIn. Son un reflejo exacto del
-currículum `extended`: pégalos tal como están. Un elemento con `linkedin: false` queda fuera.
-Consulta [content.es-419.md](content.es-419.md).
+currículum `extended`: pégalos tal como están. Un elemento con `linkedin: false` queda fuera, igual
+que un tema cuya única evidencia está en un elemento así. Consulta
+[content.es-419.md](content.es-419.md).
 
 Para el aspecto del perfil, `uv run python scripts/brand.py` crea, solo con los campos públicos, la
 portada de LinkedIn (1584 × 396), una imagen de 1280 × 640 para la vista previa al compartir en GitHub y
