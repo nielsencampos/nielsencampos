@@ -127,7 +127,13 @@ def test_public_pdf(built: Path, src: Source) -> None:
 def test_public_pdfs_do_not_leak(built: Path, src: Source) -> None:
     pdfs = sorted(built.rglob("*.pdf"))
     assert len(pdfs) == len(CONFIG.languages) * len(SIZES)
-    assert leak.scan_files(built, src.data.identity) == []
+    assert leak.check(built, leak.tree(built), EXAMPLE) == []
+
+
+def personal(root: Path) -> list[tuple[str, str]]:
+    """The files and kinds of the personal findings of the leak test under root, once each."""
+    found = leak.check(root, leak.tree(root), EXAMPLE)
+    return list(dict.fromkeys((f.path, f.kind) for f in found if not f.sample))
 
 
 def test_leak_test_reads_pdfs(src: Source, tmp_path: Path) -> None:
@@ -136,10 +142,8 @@ def test_leak_test_reads_pdfs(src: Source, tmp_path: Path) -> None:
     selected = resume(src, "short", "en")
     everything = shown(src.data, set(SHOW_OPTIONS), lang="en", build_date=BUILD, base=ROOT)
     (tmp_path / "private.pdf").write_bytes(pdf.render(selected, everything, VERSION).pdf)
-    found = leak.scan_files(tmp_path, src.data.identity)
-    assert found == [
-        f"{tmp_path / 'private.pdf'}: {name}"
-        for name in ("email", "phone", "street", "postal code")
+    assert personal(tmp_path) == [
+        ("private.pdf", name) for name in ("email", "phone", "street", "postal code")
     ]
     # Only the link: a page whose text never says the address.
     (tmp_path / "private.pdf").unlink()
@@ -148,7 +152,7 @@ def test_leak_test_reads_pdfs(src: Source, tmp_path: Path) -> None:
     assert data is not None
     (tmp_path / "link.pdf").write_bytes(data)
     assert "alex@example.com" not in text_of((tmp_path / "link.pdf").read_bytes())
-    assert leak.scan_files(tmp_path, src.data.identity) == [f"{tmp_path / 'link.pdf'}: email"]
+    assert personal(tmp_path) == [("link.pdf", "email")]
 
 
 # --- --show ------------------------------------------------------------------------------------

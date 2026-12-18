@@ -211,7 +211,7 @@ def test_release_stops_on_a_leak_before_asking(
     git: Git, repo: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     leaky(monkeypatch, repo)
-    with pytest.raises(ReleaseError, match=r"README\.md: email"):
+    with pytest.raises(ReleaseError, match=r"README\.md:\d+: email"):
         release.release(EXAMPLE, CONFIG, repo, dry_run=False, ask=never)
     assert git.writes == []
 
@@ -220,7 +220,7 @@ def test_release_stops_on_a_forbidden_term(
     git: Git, repo: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     leaky(monkeypatch, repo, "term")
-    with pytest.raises(ReleaseError, match=r"README\.md: forbidden term #1"):
+    with pytest.raises(ReleaseError, match=r"README\.md:\d+: forbidden term #1"):
         release.release(EXAMPLE, CONFIG, repo, dry_run=False, ask=never)
     assert git.writes == []
 

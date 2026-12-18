@@ -265,16 +265,17 @@ def test_content_files(src: Source, built: Path) -> None:
 def test_content_does_not_leak(built: Path, src: Source) -> None:
     """The first leak test: none of the example's non-public identity values in content/ or the
     READMEs."""
-    assert leak.scan_files(built, src.data.identity) == []
+    paths = leak.tree(built)
+    assert leak.check(built, paths, EXAMPLE) == []
     identity = src.data.identity
-    text = "\n".join(leak.read(p) for p in built.rglob("*") if p.is_file())
+    text = "\n".join(leak.text_of(built / p) or "" for p in paths)
     for private in ("alex@example.com", "Example Street", "62701", "1990-01-15", "Downtown"):
         assert private not in text
     assert identity.email not in text
 
 
-def test_leak_patterns_catch_every_format(src: Source) -> None:
-    identity = src.data.identity  # +15555550123, 62701, 1990-01-15, Example Street
+def test_leak_patterns_catch_every_format() -> None:
+    # The example's: +15555550123, 62701, 1990-01-15, Example Street.
     leaks = [
         "write to ALEX@example.com",
         "+1 (555) 555-0123",
@@ -289,10 +290,11 @@ def test_leak_patterns_catch_every_format(src: Source) -> None:
         "01/15/1990",
         "15.1.1990",
     ]
-    found = leak.scan(((str(n), text) for n, text in enumerate(leaks)), identity)
-    assert [f.split(": ")[0] for f in found] == [str(n) for n in range(len(leaks))]
+    rules = leak.personal_rules(EXAMPLE)
+    found = {f.path for n, text in enumerate(leaks) for f in leak.find(str(n), text, rules)}
+    assert found == {str(n) for n in range(len(leaks))}
     clean = ["5550123456", "627010", "Example Streets", "1990", "2023-03", "Since 1990, 15 years"]
-    assert leak.scan(((t, t) for t in clean), identity) == []
+    assert [f for t in clean for f in leak.find(t, t, rules)] == []
 
 
 def test_content_is_emptied_first(src: Source, tmp_path: Path) -> None:

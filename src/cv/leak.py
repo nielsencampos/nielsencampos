@@ -80,16 +80,6 @@ def forbidden(terms: list[str]) -> dict[str, re.Pattern[str]]:
     }
 
 
-def scan(
-    texts: Iterable[tuple[str, str]], identity: Identity, terms: list[str] | None = None
-) -> list[str]:
-    """(where, text) pairs -> one finding per private value found."""
-    found = patterns(identity) | forbidden(terms or [])
-    return [
-        f"{where}: {name}" for where, text in texts for name, rx in found.items() if rx.search(text)
-    ]
-
-
 def pdf_text(path: Path) -> str:
     """Everything a reader of the PDF can get at: the text of every page, the metadata and the
     targets of the links (a mailto: would not show in the text)."""
@@ -104,15 +94,6 @@ def pdf_text(path: Path) -> str:
             if action is not None and "/URI" in action:
                 parts.append(str(action["/URI"]))
     return "\n".join(parts)
-
-
-def read(path: Path) -> str:
-    return pdf_text(path) if path.suffix == ".pdf" else path.read_text(encoding="utf-8")
-
-
-def scan_files(root: Path, identity: Identity) -> list[str]:
-    files = sorted(p for p in root.rglob("*") if p.is_file())
-    return scan(((str(p), read(p)) for p in files), identity)
 
 
 # --- The whole repository: cv leak -----------------------------------------------------------
