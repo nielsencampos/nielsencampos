@@ -457,11 +457,20 @@ def test_compact_layout_of_short_and_medium(src: Source) -> None:
 
 
 def test_group_names() -> None:
-    from cv.readme import group_name
+    from cv.labels import LABELS, group_name, labels
 
     assert group_name("ai") == "AI"
     assert group_name("cloud_infra") == "Cloud Infra"
-    assert group_name("sql_and_bi") == "SQL And BI"
+    assert group_name("sql_and_bi") == "SQL and BI"
+    assert group_name("and_more") == "And More"
+    assert labels("en").group("product_and_client") == "Product and Client"
+    assert labels("pt-BR").group("product_and_client") == "Produto e cliente"
+    assert labels("es-419").group("cloud_infra") == "Nube e infraestructura"
+    # A key without a name in a language is named by its words.
+    assert labels("pt-BR").group("observability") == "Observability"
+    # Every translated language names the same groups.
+    named = {lang: set(words.groups) for lang, words in LABELS.items() if words.groups}
+    assert len(set(map(frozenset, named.values()))) == 1
 
 
 def test_a_failed_build_leaves_the_previous_output(

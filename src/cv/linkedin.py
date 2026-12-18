@@ -12,7 +12,6 @@ from pathlib import Path
 
 from cv.errors import BuildError
 from cv.labels import labels
-from cv.readme import group_name
 from cv.select import BulletView, Resume
 
 
@@ -87,7 +86,7 @@ def topics_block(resume: Resume) -> str:
     lines = [words.topics]
     for key, topics in resume.topics.items():
         if topics:
-            lines.append(f"{group_name(key)}: {' | '.join(t.topic for t in topics)}")
+            lines.append(f"{words.group(key)}: {' | '.join(t.topic for t in topics)}")
     return "\n".join(lines)
 
 

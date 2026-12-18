@@ -11,15 +11,6 @@ from cv.select import Resume
 LINK_NAMES = {"linkedin": "LinkedIn", "github": "GitHub", "website": "Website"}
 
 
-# Words of a group key written in capitals, not capitalized: ai -> AI, not Ai.
-ACRONYMS = frozenset({"ai", "api", "bi", "ci", "cd", "ml", "sql", "ui", "ux"})
-
-
-def group_name(key: str) -> str:
-    """cloud_infra -> Cloud Infra, ai -> AI. Group keys are not translated yet."""
-    return " ".join(w.upper() if w in ACRONYMS else w.capitalize() for w in key.split("_"))
-
-
 def render(
     resume: Resume,
     readmes: dict[str, str],
@@ -83,7 +74,7 @@ def render(
         lines += [f"## {words.skills}", ""]
         for key, skills in resume.skills.items():
             names = ", ".join(s.name for s in skills)
-            lines.append(f"- **{group_name(key)}:** {names}")
+            lines.append(f"- **{words.group(key)}:** {names}")
         lines.append("")
 
     if resume.education:

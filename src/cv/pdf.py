@@ -23,7 +23,6 @@ from weasyprint.text.fonts import (  # pyright: ignore[reportMissingTypeStubs]
 from cv.errors import BuildError
 from cv.labels import labels
 from cv.private import Shown
-from cv.readme import group_name
 from cv.schema import Size
 from cv.select import Resume
 
@@ -147,7 +146,6 @@ def html(resume: Resume, shown: Shown, version: str, about: About | None = None)
         "details": details(shown, resume.lang),
         "colophon": colophon(about, resume.lang),
         "link_text": link_text,
-        "group_name": group_name,
     }
     return template.render(context)
 

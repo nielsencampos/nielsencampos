@@ -113,8 +113,9 @@ is a report the user asked for, so give it in full.
   assets, never in git; the lookback window applies to experience, and
   projects are a showcase; an experience in the window stays even when no
   bullet matches; any `todo` blocks the build; LinkedIn limits marked
-  unverified; skill group names not translated yet; the fictitious values
-  that `cv leak` allows in example files, tests, code and docs.
+  unverified; a group key missing from `groups` in `labels.py` named by its
+  own words; the fictitious values that `cv leak` allows in example files,
+  tests, code and docs.
 - Propose the smallest fix that works. Prefer fixes that delete code. Never
   add layers, frameworks or config the problem does not need.
 - No style taste (Ruff, Pyright and codespell already cover style; LanguageTool

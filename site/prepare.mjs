@@ -33,7 +33,7 @@ const html = (text) =>
 const href = (url) => (/^(https?:|mailto:)/i.test(url) ? url.replaceAll(' ', '%20').replaceAll(')', '%29') : '#');
 
 /** A group of skills or topics as the PDF and the README write it (cloud_infra → Cloud Infra, ai → AI): the build
- * writes the names into labels.json (cv.readme.group_name), so there is one rule. */
+ * writes the names into labels.json (cv.labels.Labels.group), so there is one rule. */
 const groupName = (label, key) => label.groups?.[key] ?? key;
 
 const LINK_NAMES = { linkedin: 'LinkedIn', github: 'GitHub', website: 'Website' };

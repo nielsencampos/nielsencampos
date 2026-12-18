@@ -240,9 +240,15 @@ def test_content_files(src: Source, built: Path) -> None:
         # The words of the generator, for the site.
         words = json.loads((built / "content" / lang / "labels.json").read_text("utf-8"))
         groups = words.pop("groups")
-        assert words == json.loads(json.dumps(asdict(LABELS[lang])))
-        assert groups == {"languages": "Languages", "data": "Data", "cloud_infra": "Cloud Infra",
-                          "delivery": "Delivery"}  # fmt: skip
+        expected = asdict(LABELS[lang])
+        del expected["groups"]  # replaced by the groups of the data, named in this language
+        assert words == json.loads(json.dumps(expected))
+        assert groups == {key: LABELS[lang].group(key)
+                          for key in ("languages", "data", "cloud_infra", "delivery")}  # fmt: skip
+        if lang == "es-419":
+            assert groups == {"languages": "Lenguajes", "data": "Datos",
+                              "cloud_infra": "Nube e infraestructura",
+                              "delivery": "Entrega"}  # fmt: skip
         for size in SIZES:
             payload = json.loads((built / "content" / lang / f"{size}.json").read_text("utf-8"))
             assert payload["format"] == CONTENT_FORMAT
@@ -455,7 +461,11 @@ def test_linkedin_about_and_skills(built: Path, src: Source) -> None:
         "Python", "SQL", "Snowflake", "dbt", "Airflow", "Spark", "PostgreSQL", "AWS", "Docker",
         "Kubernetes",
     ]  # fmt: skip
-    assert files(built, "pt-BR")["about.txt"].splitlines()[-3] == "Tópicos"
+    pt = files(built, "pt-BR")["about.txt"].splitlines()
+    assert pt[-3] == "Tópicos"
+    # The group names are in the language of the text too.
+    assert pt[-2].startswith("Dados: ") and pt[-1].startswith("Entrega: ")
+    assert files(built, "es-419")["about.txt"].splitlines()[-2].startswith("Datos: ")
 
 
 def test_empty_topic_group_is_left_out(tmp_path: Path) -> None:

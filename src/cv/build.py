@@ -195,9 +195,12 @@ def build_public(src: Source, out: Path) -> list[Path]:
         # The words of the generator (section titles, "expired", the group names...), so the site
         # uses the same.
         path = content / lang / "labels.json"
-        groups = {key: readme.group_name(key) for key in [*src.data.skills, *src.data.topics]}
-        words = {**asdict(labels(lang)), "groups": groups}
-        path.write_text(json.dumps(words, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        words = labels(lang)
+        groups = {key: words.group(key) for key in [*src.data.skills, *src.data.topics]}
+        path.write_text(
+            json.dumps({**asdict(words), "groups": groups}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         written.append(path)
         mirror = resume(src, size="extended", lang=lang, channel="linkedin")
         written += linkedin.write(mirror, content / lang / "linkedin")
