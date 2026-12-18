@@ -92,11 +92,13 @@ function resumePage(locale, size) {
   ]);
   if (cv.education.length) out.push('');
 
-  section(label.certifications, cv.certifications, (cert) => [
-    `- **${md(cert.name)}** — ${md(cert.issuer)} · ${md(cert.issued)}` +
-      `${cert.valid_through ? ` · ${md(label.valid_through)} ${md(cert.valid_through)}` : ''}` +
-      `${cert.expired ? ` ${badge(label.expired, 'expired')}` : ''}`,
-  ]);
+  section(label.certifications, cv.certifications, (cert) => {
+    // Expired: the date is the badge, "expired May 2025", as the PDF and the README write it.
+    const until = cert.valid_through && (cert.expired
+      ? ` · ${badge(`${label.expired} ${cert.valid_through}`, 'expired')}`
+      : ` · ${md(label.valid_through)} ${md(cert.valid_through)}`);
+    return [`- **${md(cert.name)}** — ${md(cert.issuer)} · ${md(cert.issued)}${until || ''}`];
+  });
   if (cv.certifications.length) out.push('');
 
   section(label.languages, cv.languages, (language) => [`- **${md(language.name)}** — ${md(language.level)}`]);
