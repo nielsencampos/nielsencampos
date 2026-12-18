@@ -10,6 +10,10 @@ build/release/ (their text, metadata and link targets):
   everywhere, CI included (it has no data.yml). ALLOWED lists the few that may appear, each in
   the files it belongs to only.
 
+Images get a third: the metadata a viewer never shows (EXIF with GPS and the camera's owner, XMP,
+text chunks, C2PA manifests) in a committed PNG or JPEG and in the JPEGs embedded in the public
+PDFs. Only the chunks and segments that say how to draw the pixels pass; strip the rest.
+
 A finding names the file, the line and the kind of value; a personal one never shows the value,
 a generic one only its first characters, so the output itself leaks nothing.
 """
@@ -26,7 +30,7 @@ from typing import Any, cast
 
 from pydantic import ValidationError
 from pypdf import PdfReader
-from pypdf.generic import DictionaryObject
+from pypdf.generic import DictionaryObject, StreamObject
 
 from cv.load import read_yaml
 from cv.schema import Identity
@@ -94,6 +98,103 @@ def pdf_text(path: Path) -> str:
             if action is not None and "/URI" in action:
                 parts.append(str(action["/URI"]))
     return "\n".join(parts)
+
+
+# --- Images: what a viewer never shows ------------------------------------------------------
+
+PNG = b"\x89PNG\r\n\x1a\n"
+JPEG = b"\xff\xd8\xff"
+# The PNG chunks that only say how to draw the pixels: fixed fields of numbers, with no room for a
+# name, a place or a date. Everything else is a finding: tEXt, zTXt and iTXt (free text: author,
+# comment, software), eXIf (camera, GPS, date), tIME (a date), iCCP (an ICC profile carries free
+# text, its description and copyright), caBX (a C2PA manifest), and any chunk not known here.
+PNG_CHUNKS = frozenset(
+    (b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS", b"gAMA", b"cHRM", b"sRGB", b"sBIT", b"bKGD",
+     b"pHYs")
+)  # fmt: skip
+# Images that cv leak cannot look inside, all able to carry EXIF or XMP: convert them to PNG.
+UNREAD_IMAGES = frozenset((".gif", ".webp", ".tif", ".tiff", ".heic", ".heif", ".avif", ".jxl"))
+
+
+def png_metadata(data: bytes) -> list[str]:
+    """The chunks of a PNG that are not in PNG_CHUNKS, by type."""
+    found: list[str] = []
+    at = len(PNG)
+    while at + 8 <= len(data):
+        size, kind = int.from_bytes(data[at : at + 4]), data[at + 4 : at + 8]
+        if kind not in PNG_CHUNKS:
+            found.append(kind.decode("latin-1"))
+        at += 12 + size  # length, type, data, CRC
+    return found
+
+
+def jpeg_metadata(data: bytes) -> list[str]:
+    """The segments of a JPEG that hold metadata: APP1 to APP15 (EXIF, XMP, ICC, IPTC, ...), COM
+    (a comment) and an APP0 that is not JFIF. The compressed scans between them are skipped."""
+    found: list[str] = []
+    at = 2  # after SOI
+    while (at := data.find(b"\xff", at)) != -1 and at + 1 < len(data):
+        marker = data[at + 1]
+        # Fill bytes, a stuffed 0xFF in a scan, restart markers: no segment, no length.
+        if marker in (0x00, 0x01, 0xFF) or 0xD0 <= marker <= 0xD7:
+            at += 1 if marker == 0xFF else 2
+            continue
+        if marker == 0xD9:  # EOI
+            break
+        length = int.from_bytes(data[at + 2 : at + 4])
+        body = data[at + 4 : at + 2 + length]
+        if marker == 0xFE:
+            found.append("COM")
+        elif 0xE1 <= marker <= 0xEF or (marker == 0xE0 and not body.startswith(b"JFIF\0")):
+            found.append(f"APP{marker - 0xE0}")
+        at += 2 + length
+    return found
+
+
+def _filters(stream: DictionaryObject) -> list[str]:
+    names = stream.get("/Filter")
+    return [str(n) for n in cast(list[Any], names)] if isinstance(names, list) else [str(names)]
+
+
+def pdf_image_metadata(path: Path) -> list[str]:
+    """The metadata of the JPEGs a PDF embeds as they are (DCTDecode): a PNG is decoded to bare
+    pixels on the way in, a JPEG keeps its every segment."""
+    found: list[str] = []
+    seen: set[int] = set()
+
+    def walk(resources: DictionaryObject | None) -> None:
+        if resources is None:
+            return
+        xobjects = cast(DictionaryObject, resources.get("/XObject") or DictionaryObject())
+        for ref in xobjects.values():
+            obj = cast(StreamObject, ref.get_object())
+            if id(obj) in seen:
+                continue
+            seen.add(id(obj))
+            if obj.get("/Subtype") == "/Form":
+                walk(cast(DictionaryObject | None, obj.get("/Resources")))
+            elif "/DCTDecode" in _filters(obj):
+                found.extend(jpeg_metadata(obj.get_data()))
+
+    for page in PdfReader(path).pages:
+        walk(cast(DictionaryObject | None, page.get("/Resources")))
+    return found
+
+
+def image_metadata(path: Path) -> list[str]:
+    """What an image (or the images of a PDF) carries besides its pixels; one name each."""
+    suffix = path.suffix.lower()
+    if suffix == ".pdf":
+        return pdf_image_metadata(path)
+    if suffix in UNREAD_IMAGES:
+        return [f"{suffix} not read, convert to PNG"]
+    with path.open("rb") as file:
+        head = file.read(len(PNG))
+    if head.startswith(PNG):
+        return png_metadata(path.read_bytes())
+    if head.startswith(JPEG):
+        return jpeg_metadata(path.read_bytes())
+    return []
 
 
 # --- The whole repository: cv leak -----------------------------------------------------------
@@ -219,7 +320,8 @@ class Finding:
 
     def __str__(self) -> str:
         shown = f" ({self.sample})" if self.sample else ""
-        return f"{self.path}:{self.line}: {self.kind}{shown}"
+        where = f"{self.path}:{self.line}" if self.line else self.path  # an image has no line
+        return f"{where}: {self.kind}{shown}"
 
 
 def personal_rules(data: Path) -> list[Rule]:
@@ -306,7 +408,9 @@ def check(root: Path, paths: Iterable[Path], data: Path | None) -> list[Finding]
     rules = [*GENERIC, *(personal_rules(data) if data is not None else [])]
     found: list[Finding] = []
     for path in paths:
+        name = path.as_posix()
+        found += [Finding(name, 0, "image metadata", m) for m in image_metadata(root / path)]
         text = text_of(root / path)
         if text is not None:
-            found += find(path.as_posix(), text, rules)
+            found += find(name, text, rules)
     return found

@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from pypdf import PdfReader
 from test_data import CONFIG, EXAMPLE, ROOT, write
+from test_leak import chunk, jpeg, png
 from weasyprint import HTML
 
 from cv import leak, pdf, version
@@ -500,3 +501,18 @@ def test_a_failed_private_build_writes_nothing(tmp_path: Path) -> None:
     )  # fmt: skip
     assert code == 1
     assert not out.exists()
+
+
+def test_pdf_images(tmp_path: Path) -> None:
+    """A JPEG keeps its segments in a PDF; also inside a form (opacity), read once."""
+    (tmp_path / "photo.jpg").write_bytes(jpeg(comment=b"hi"))
+    html = '<img src="photo.jpg"><div style="opacity: .5"><img src="photo.jpg"></div>'
+    data = HTML(string=html, base_url=str(tmp_path)).write_pdf()
+    assert data is not None
+    (tmp_path / "cv.pdf").write_bytes(data)
+    assert leak.pdf_image_metadata(tmp_path / "cv.pdf") == ["COM"]
+    (tmp_path / "photo.png").write_bytes(png(chunk(b"tEXt", b"Author\0someone")))
+    data = HTML(string='<img src="photo.png">', base_url=str(tmp_path)).write_pdf()
+    assert data is not None
+    (tmp_path / "png.pdf").write_bytes(data)
+    assert leak.pdf_image_metadata(tmp_path / "png.pdf") == []  # decoded to bare pixels
