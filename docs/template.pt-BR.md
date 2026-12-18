@@ -104,6 +104,7 @@ O `cv.toml` vai para o commit: ele guarda as escolhas do projeto, não os seus d
 | Configuração | O quê |
 |---|---|
 | `languages` | as línguas de todas as saídas; a primeira é a língua principal e a raiz do site. Cada língua precisa das suas palavras no `src/cv/labels.py` |
+| `linkedin_languages` | as línguas dos textos do LinkedIn, entre as de `languages` (`["en"]` para um perfil só em inglês); sem ela, todas |
 | `lookback_years` | experiência com data só se ela termina dentro desse número de anos antes do build |
 | `tz_suffix` | como é escrito o fuso horário da tag de versão (`YYYYMMDD.HHMMSS.TZ`): `abbr` (BRT), `name` ou `offset` |
 
@@ -137,6 +138,10 @@ O `cv build` escreve os textos do LinkedIn em `content/<lang>/linkedin/`, um arq
 idiomas e interesses), dentro dos limites do LinkedIn. Eles são um espelho exato do currículo
 `extended`: cole-os como estão. Um item com `linkedin: false` fica de fora, assim como um tópico
 cuja única evidência está num item desses. Veja o [content.pt-BR.md](content.pt-BR.md).
+
+Eles são escritos, e seus limites conferidos, só nas línguas de `linkedin_languages` no `cv.toml`
+(em todas, quando ela não está lá). Uma língua sem textos do LinkedIn não precisa da tradução do
+`linkedin.about`.
 
 Para o visual do perfil, o `uv run python scripts/brand.py` cria, só com os campos públicos, a capa
 do LinkedIn (1584 × 396), uma imagem de 1280 × 640 para a prévia de compartilhamento do GitHub e de

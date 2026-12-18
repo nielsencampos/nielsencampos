@@ -12,7 +12,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from test_data import CONFIG, EXAMPLE, ROOT, Edit, bullet, write
+from test_data import CONFIG as REPOSITORY_CONFIG
+from test_data import EXAMPLE, ROOT, Edit, bullet, write
 
 from cv import leak, linkedin
 from cv.build import (
@@ -32,6 +33,10 @@ from cv.schema import PUBLIC_IDENTITY_FIELDS, SIZES
 from cv.select import Resume, Translator, select, years_before
 
 BUILD = date(2026, 12, 17)
+
+# The default of the template: LinkedIn texts in every language. This repository's cv.toml has
+# English only (linkedin_languages), tested on its own below.
+CONFIG = REPOSITORY_CONFIG.model_copy(update={"linkedin_languages": None})
 
 
 @pytest.fixture(scope="module")
@@ -176,7 +181,7 @@ def test_translated_texts(src: Source) -> None:
     assert pt.education[0].degree == "Bacharelado em Ciência da Computação"
     assert pt.topics["data"][1].topic == "Data Quality"  # a name: the same in every language
     assert pt.topics["data"][1].slug == "data-quality"
-    assert pt.linkedin_about.startswith("Oito anos")
+    assert (pt.linkedin_about or "").startswith("Oito anos")
 
 
 def test_translator_errors(src: Source) -> None:
@@ -686,3 +691,38 @@ def test_labels_name_the_groups(built: Path) -> None:
     words = json.loads((built / "content" / "en" / "labels.json").read_text("utf-8"))
     assert words["groups"]["cloud_infra"] == "Cloud Infra"
     assert words["size_names"] and words["download"] and words["version"]
+
+
+# --- linkedin_languages ------------------------------------------------------------------------
+
+
+def test_linkedin_texts_only_in_linkedin_languages(tmp_path: Path) -> None:
+    """This repository's cv.toml: LinkedIn in English only. No LinkedIn folder in the other
+    languages (a stale one is removed), no About in their JSON, no LinkedIn selection."""
+    s = prepare(EXAMPLE, REPOSITORY_CONFIG, BUILD)
+    stale = tmp_path / "content" / "pt-BR" / "linkedin" / "about.txt"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("old\n", encoding="utf-8")
+    written = build_public(s, tmp_path)
+    content = tmp_path / "content"
+    assert (content / "en" / "linkedin" / "about.txt").is_file()
+    assert not (content / "pt-BR" / "linkedin").exists()
+    assert not (content / "es-419" / "linkedin").exists()
+    assert not [p for p in written if "linkedin" in p.parts and "en" not in p.parts]
+    for lang, about in (("en", True), ("pt-BR", False), ("es-419", False)):
+        payload = json.loads((content / lang / "extended.json").read_text("utf-8"))
+        assert (payload["linkedin_about"] is not None) is about
+    with pytest.raises(BuildError, match="pt-BR: no LinkedIn texts"):
+        resume(s, "extended", "pt-BR", channel="linkedin")
+
+
+def test_linkedin_limits_only_in_linkedin_languages(tmp_path: Path) -> None:
+    """An About over the limit in pt-BR stops the build only when pt-BR has LinkedIn texts."""
+
+    def long(t: dict[str, Any]) -> None:
+        t["linkedin"]["about"] = "x" * LIMITS["about"].max
+
+    path = write(tmp_path, translations={"pt-BR": long})
+    with pytest.raises(BuildError, match="over LinkedIn's limits"):
+        build_public(prepare(path, CONFIG, BUILD), tmp_path / "every")
+    build_public(prepare(path, REPOSITORY_CONFIG, BUILD), tmp_path / "en")

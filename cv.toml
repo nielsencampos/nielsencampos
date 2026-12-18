@@ -5,5 +5,8 @@
 tz_suffix = "abbr"
 # The first one is the main language; the others come from data.<lang>.yml.
 languages = ["en", "pt-BR", "es-419"]
+# The languages of the LinkedIn texts (content/<lang>/linkedin/), among those above; without this
+# line, every one. This profile is in English only.
+linkedin_languages = ["en"]
 # Dated experience only if it ends within this many years of the build.
 lookback_years = 10

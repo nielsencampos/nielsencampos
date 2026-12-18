@@ -105,6 +105,7 @@ experience:
 | Opción | Qué |
 |---|---|
 | `languages` | los idiomas de todas las salidas; el primero es el idioma principal y la raíz del sitio; cada idioma necesita sus palabras en `src/cv/labels.py` |
+| `linkedin_languages` | los idiomas de los textos de LinkedIn, entre los de `languages` (`["en"]` para un perfil solo en inglés); sin ella, todos |
 | `lookback_years` | la experiencia con fechas entra solo si termina dentro de esta cantidad de años antes del build |
 | `tz_suffix` | cómo se escribe la zona horaria del tag de versión (`YYYYMMDD.HHMMSS.TZ`): `abbr` (BRT), `name` u `offset` |
 
@@ -140,6 +141,10 @@ aptitudes, idiomas e intereses), dentro de los límites de LinkedIn. Son un refl
 currículum `extended`: pégalos tal como están. Un elemento con `linkedin: false` queda fuera, igual
 que un tema cuya única evidencia está en un elemento así. Consulta
 [content.es-419.md](content.es-419.md).
+
+Se escriben, y se revisan sus límites, solo en los idiomas de `linkedin_languages` en `cv.toml`
+(en todos, cuando no está). Un idioma sin textos de LinkedIn no necesita la traducción de
+`linkedin.about`.
 
 Para el aspecto del perfil, `uv run python scripts/brand.py` crea, solo con los campos públicos, la
 portada de LinkedIn (1584 × 396), una imagen de 1280 × 640 para la vista previa al compartir en GitHub y

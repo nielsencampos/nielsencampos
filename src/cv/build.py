@@ -157,7 +157,8 @@ def public_pdf(lang: str, size: Size) -> str:
 
 
 def build_public(src: Source, out: Path) -> list[Path]:
-    """content/<lang>/<size>.json, content/<lang>/labels.json, content/<lang>/linkedin/*.txt,
+    """content/<lang>/<size>.json, content/<lang>/labels.json, content/<lang>/linkedin/*.txt (the
+    languages of linkedin_languages),
     content/<lang>/topics/<slug>.json with content/logos/ (cv.topics), content/languages.json,
     README[.<lang>].md and
     build/release/cv-<size>.<lang>.pdf (no tags, no --show).
@@ -174,6 +175,7 @@ def build_public(src: Source, out: Path) -> list[Path]:
             done = pdf.render(selected, Shown(), src.version, about)
             pdf.check_budget(selected, done.pages)
             rendered[lang, size] = (selected, done)
+    for lang in src.config.linkedin:
         mirror = mirrors[lang] = resume(src, size="extended", lang=lang, channel="linkedin")
         if errors := linkedin.problems(mirror, linkedin.sections(mirror)):
             raise BuildError("over LinkedIn's limits:\n  " + "\n  ".join(errors))
@@ -205,7 +207,8 @@ def build_public(src: Source, out: Path) -> list[Path]:
             encoding="utf-8",
         )
         written.append(path)
-        written += linkedin.write(mirrors[lang], content / lang / "linkedin")
+        if lang in mirrors:
+            written += linkedin.write(mirrors[lang], content / lang / "linkedin")
         short = resume(src, size="short", lang=lang)
         links = {other: readme_name(other, src.config) for other in src.config.languages}
         path = out / readme_name(lang, src.config)

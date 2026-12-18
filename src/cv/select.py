@@ -162,7 +162,8 @@ class Resume(View):
     content: list[ContentView]
     interests: list[InterestView]
     topics: dict[str, list[TopicView]]
-    linkedin_about: str
+    # None in a language without LinkedIn texts (cv.toml's linkedin_languages).
+    linkedin_about: str | None
 
 
 def years_before(day: date, years: int) -> date:
@@ -251,6 +252,8 @@ def select(
     t = Translator(lang, config, translations)
     wanted = set(tags or [])
     linkedin = channel == "linkedin"
+    if linkedin and lang not in config.linkedin:
+        raise BuildError(f"{lang}: no LinkedIn texts in this language (linkedin_languages)")
 
     def pick_bullets(section: str, item_id: str, source: list[Bullet]) -> list[BulletView]:
         out: list[BulletView] = []
@@ -391,5 +394,7 @@ def select(
             ]
             for group, chosen in topics.items()
         },
-        linkedin_about=t(("linkedin", "about"), data.linkedin.about),
+        linkedin_about=(
+            t(("linkedin", "about"), data.linkedin.about) if lang in config.linkedin else None
+        ),
     )

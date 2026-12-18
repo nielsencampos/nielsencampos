@@ -82,8 +82,11 @@ class Report:
         return [p for p in self.problems if p.level == "warning"]
 
 
-def check_translation(data: CVData, path: Path, strict: bool) -> list[Problem]:
-    """Every key of the main file translated, and nothing the main file does not have."""
+def check_translation(
+    data: CVData, path: Path, strict: bool, linkedin: bool = True
+) -> list[Problem]:
+    """Every key of the main file translated, and nothing the main file does not have. linkedin:
+    False for a language without LinkedIn texts, which needs no LinkedIn-only text."""
     level = "error" if strict else "warning"
     if not path.exists():
         return [Problem(level, path.name, "no translation file")]
@@ -92,14 +95,15 @@ def check_translation(data: CVData, path: Path, strict: bool) -> list[Problem]:
         translated = i18n.flatten(raw)
     except ValueError as error:
         return [Problem("error", path.name, str(error))]
-    source = i18n.source_texts(data)
+    source = i18n.source_texts(data, linkedin)
+    # A LinkedIn-only text may stay in a language without LinkedIn texts: it is only not used.
     problems = [
         Problem(
             "error",
             f"{path.name}: {i18n.dotted(key)}",
             "not in the main file (renamed or removed?)",
         )
-        for key in translated.keys() - source.keys()
+        for key in translated.keys() - source.keys() - set(i18n.LINKEDIN_ONLY)
     ]
     problems += [
         Problem(level, f"{path.name}: {i18n.dotted(key)}", "not translated")
@@ -118,6 +122,8 @@ def validate(path: Path, config: Config, strict: bool = False) -> Report:
     data = load_data(path)
     report = Report(data, checks.check(data))
     for lang in config.translations:
-        report.problems += check_translation(data, i18n.translation_file(path, lang), strict)
+        report.problems += check_translation(
+            data, i18n.translation_file(path, lang), strict, lang in config.linkedin
+        )
     report.problems += topics.check(data, config, strict)
     return report

@@ -14,7 +14,8 @@ content/
     medium.json
     extended.json
     labels.json            the words of the generator in this language (src/cv/labels.py), for the site
-    linkedin/              the LinkedIn texts, an exact mirror of extended
+    linkedin/              the LinkedIn texts, an exact mirror of extended; only in the
+                           languages of linkedin_languages (cv.toml)
       headline.txt
       about.txt            pitch + linkedin.about + generated Topics block
       experience-NN-<id>.txt
@@ -51,7 +52,7 @@ mais o `"format"`, que sobe quando o formato muda:
 | `education` | sem datas nem nota (essas são opções `--show` do PDF) |
 | `certifications` | com `expired`, calculado na `build_date` |
 | `languages`, `skills`, `content`, `interests`, `topics` | `topics` mantêm o `tier` e ganham o `slug` da sua explicação |
-| `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos |
+| `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos; `null` numa língua fora de `linkedin_languages` |
 
 Nada mais da `identity` chega a esses arquivos: o `PublicIdentity` não tem campo para isso.
 

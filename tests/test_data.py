@@ -84,6 +84,33 @@ def test_config() -> None:
         Config(languages=["en", "en"])
 
 
+def test_linkedin_languages() -> None:
+    assert CONFIG.linkedin == ["en"]  # this repository's profile is in English only
+    everything = ["en", "pt-BR", "es-419"]
+    assert Config(languages=everything).linkedin == everything  # the default: every language
+    # In the order of languages, whatever the order written.
+    assert Config(languages=everything, linkedin_languages=["es-419", "en"]).linkedin == [
+        "en",
+        "es-419",
+    ]
+    with pytest.raises(ValueError, match="fr not in languages"):
+        Config(languages=everything, linkedin_languages=["fr"])
+    with pytest.raises(ValueError, match="listed twice"):
+        Config(languages=everything, linkedin_languages=["en", "en"])
+
+
+def test_a_language_without_linkedin_needs_no_linkedin_about(tmp_path: Path) -> None:
+    def edit(t: dict[str, Any]) -> None:
+        del t["linkedin"]
+
+    path = write(tmp_path, translations={"pt-BR": edit})
+    assert validate(path, CONFIG, strict=True).problems == []
+    every = CONFIG.model_copy(update={"linkedin_languages": None})
+    assert messages(validate(path, every, strict=True)) == [
+        "error: data.pt-BR.yml: linkedin.about: not translated"
+    ]
+
+
 # --- schema ------------------------------------------------------------------------------------
 
 
