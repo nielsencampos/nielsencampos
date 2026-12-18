@@ -106,7 +106,8 @@ def test_public_pdf(built: Path, src: Source) -> None:
         assert line in text
     assert "Springfield, Illinois, United States · Remote" in text
     assert "Migrated 120 reports to Snowflake" in text
-    assert "Springfield University (SU), Riverside campus" in text  # acronym and campus
+    assert "· SU, Riverside campus ·" in text  # the one-line background: acronym and campus
+    assert "Springfield University" not in text
     assert f"{VERSION} · 1/1" in text  # the footer: version tag and page/pages
     # Clickable links.
     links = leak.pdf_text(path)
@@ -121,7 +122,9 @@ def test_public_pdf(built: Path, src: Source) -> None:
     # Translated.
     pt = leak.pdf_text(built / RELEASE / "cv-medium.pt-BR.pdf")
     assert "EXPERIÊNCIA" in pt and "mar 2023 – atual" in pt and "INTERESSES" in pt
-    assert "Springfield University (SU), campus Riverside" in pt
+    assert "SU, campus Riverside" in pt
+    extended = leak.pdf_text(built / RELEASE / "cv-extended.en.pdf")
+    assert "Springfield University (SU), Riverside campus" in extended
 
 
 def test_public_pdfs_do_not_leak(built: Path, src: Source) -> None:
