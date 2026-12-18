@@ -64,7 +64,7 @@ function resumePage(locale, size) {
     items.forEach((item) => out.push(...render(item)));
   };
 
-  out.push(`## ${md(label.summary)}`, '', md(cv.summary), '');
+  out.push(`## ${md(label.summary)}`, '', `${md(cv.identity.pitch)} ${md(cv.summary)}`, '');
 
   section(label.experience, cv.experience, (exp) => [
     `### ${md(exp.title)} · ${md(exp.company)}`,
