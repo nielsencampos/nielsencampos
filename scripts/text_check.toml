@@ -67,6 +67,8 @@ en-US = [
     "tens", "em", "casa", "Sem", "Parar",
     # Technical terms of the explanations in topics/.
     "agentic", "cacheable", "multiversion", "subprocesses", "templating",
+    # The sessions an original session opens, in the session prompt.
+    "subsession", "subsessions",
 ]
 pt-BR = [
     # The Portuguese resume: words of the trade and "3ª semana".
@@ -103,6 +105,8 @@ pt-BR = [
     "RPC", "scheduler", "schemas", "SDK", "SDKs", "serialização", "session", "SHA", "shared",
     "Simple", "Skills", "stage", "state", "storage", "Storage", "string", "subtarefas",
     "Tables", "tool", "trackers", "tree", "type", "Type", "URIs", "write",
+    # The sessions an original session opens, in the session prompt.
+    "subsessão", "subsessões",
 ]
 es-419 = [
     # The Spanish resume: Portuguese names (the channel, Sem Parar) and words of the trade.
@@ -129,6 +133,8 @@ es-419 = [
     "offsets", "particionado", "particionamiento", "PATCH", "proxies", "reejecutables", "ref",
     "Server", "skills", "stream", "streams", "Streams", "Structured", "tables", "timestamp",
     "tipado", "tokens", "v2", "view", "workflow", "workflows",
+    # The sessions an original session opens, in the session prompt.
+    "subsesión", "subsesiones",
 ]
 
 [ignore]

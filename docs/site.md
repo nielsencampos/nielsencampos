@@ -24,9 +24,9 @@ In each language:
 Expired certifications carry an `expired` mark, and primary and secondary topics their tier. The
 logos of products are trademarks of their owners and only identify the product; the pages with
 logos say so in a short note.
-Section titles and those marks are the words of the build (`content/<lang>/labels.json`, from
-`src/cv/labels.py`); the few words only the site writes ("Download PDF", the size names) are in
-`site/words.mjs`.
+Section titles, the `expired` mark, "Download PDF" and the size names are the words of the build
+(`content/<lang>/labels.json`, from `src/cv/labels.py`); the few words only the site writes ("Other
+sizes", "Learn more", the names of the tiers) are in `site/words.mjs`.
 
 The languages are those of `cv.toml`, in its order, which `cv build` writes in `content/languages.json`: the
 first one is the root of the site.

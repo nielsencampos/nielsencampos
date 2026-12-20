@@ -36,12 +36,21 @@ todavía.
 Cómo trabajamos:
 - Cuando yo esté pensando en voz alta, primero conversemos. Si pregunto "¿qué opinas?", no te estoy
   pidiendo que implementes nada. Si no tienes claro cuál de los dos es, pregunta.
+- Esta sesión original siempre planifica y gestiona las tareas, y siempre abre subsesiones para
+  ejecutarlas, una por tarea: ella misma no ejecuta las tareas. Dale a cada una su tarea, el
+  contexto que necesita, qué cuenta como terminado y las demás reglas de este prompt; haz
+  seguimiento, revisa lo que entregan e infórmame el resultado. Si el trabajo necesita mi aprobación
+  (punto 5), ábrelas solo después de tenerla. Si no puedes abrir una subsesión, escribe su prompt
+  para que yo lo pegue en una sesión nueva.
 - Haz commit, push, merge, un tag o un release, o abre un PR, solo cuando yo lo pida. Agrega los
   archivos por su ruta, nunca todo de una vez: data*.yml, build/ y .env nunca van a un commit.
-- Commits pequeños, en una rama nueva a partir de main actualizado, un PR por cada trabajo.
+  Esto vale también para las subsesiones.
+- Commits pequeños, en una rama nueva a partir de main actualizado, un PR por cada trabajo:
+  cada subsesión que cambia archivos tiene su propia rama, y dos nunca cambian los mismos archivos al
+  mismo tiempo.
 - No consultes el CI en bucle.
 - Cuida el costo: lo que más cuesta es el tamaño de esta conversación. No leas lo que no necesitas
-  y sugiere una sesión nueva cuando termine una tarea.
+  y sugiere una nueva sesión original cuando termine todo lo que pedí en esta.
 - Informa con honestidad: qué se probó, qué no y cualquier error tuyo.
 
 Pruebas:

@@ -97,7 +97,7 @@ experience:
   acme-senior:
     title: Engenheira de Dados Sênior
     bullets:
-      migration: Migrou 120 relatórios ...
+      migration: Migrei 120 relatórios ...
 ```
 
 ## 3. As configurações: `cv.toml`
@@ -165,15 +165,19 @@ npm run build --prefix site    # ou `npm run example --prefix site`, a partir do
 
 ## 7. Uma release
 
+Uma release marca com uma tag o que a `main` já tem e não faz commit nenhum: primeiro, faça o merge
+do `content/` e dos READMEs do seu último build na `main`, por um pull request. Depois, na `main`
+atualizada:
+
 ```bash
 uv run cv release --dry-run   # gera e confere, não muda nada
-uv run cv release             # pergunta, depois faz o commit, a tag, o push e publica a release
+uv run cv release             # pergunta, depois cria e envia a tag, publica e apaga as antigas
 ```
 
 Uma release é uma versão do seu currículo: uma tag com o nome do momento do build
 (`20261217.081100.BRT`) e uma release do GitHub com os PDFs públicos. O site e o README apontam
-para os PDFs da release mais recente, então até a primeira esses links dão 404. Veja o
-[release.pt-BR.md](release.pt-BR.md).
+para os PDFs da release mais recente, a única mantida, então até a primeira esses links dão 404.
+Veja o [release.pt-BR.md](release.pt-BR.md).
 
 ## O modelo de privacidade
 
