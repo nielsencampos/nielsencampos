@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261218.082115.BRT",
+  "version": "20261219.213502.BRT",
   "lang": "pt-BR",
   "size": "extended",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-18",
+  "build_date": "2026-12-19",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidade de produto, atuação junto ao cliente, documentação em primeiro lugar",
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses, para um cliente dos EUA, num time de 3, traduzindo-os com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
+          "text": "Liderei a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses, para um cliente dos EUA, num time de 3, traduzindo-os com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -54,7 +54,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Levou agentes e skills de IA (Claude, Snowflake Cortex Code) para o dia a dia das entregas aos clientes, da criação de projetos novos à manutenção de projetos dbt, com documentação melhor, passagem de bastão mais fácil para outros times e correção de bugs mais rápida.",
+          "text": "Levei agentes e skills de IA (Claude, Snowflake Cortex Code) para o dia a dia das entregas aos clientes, da criação de projetos novos à manutenção de projetos dbt, com documentação melhor, passagem de bastão mais fácil para outros times e correção de bugs mais rápida.",
           "tags": [
             "fde",
             "backend"
@@ -62,7 +62,7 @@
         },
         {
           "id": "production-fixes",
-          "text": "Destravou relatórios que nunca tinham sido entregues em 3 clientes, corrigindo a leitura dos dados de origem a partir da necessidade do negócio, e garantiu cada correção com Great Expectations e testes dbt.",
+          "text": "Destravei relatórios que nunca tinham sido entregues em 3 clientes, corrigindo a leitura dos dados de origem a partir da necessidade do negócio, e garanti cada correção com Great Expectations e testes dbt.",
           "tags": [
             "analytics",
             "fde",
@@ -71,7 +71,7 @@
         },
         {
           "id": "mentoring",
-          "text": "Mentorou engenheiros plenos e associates em 2025–2026, com revisão de código e pareamento.",
+          "text": "Mentorei engenheiros plenos e associates em 2025–2026, com revisão de código e pareamento.",
           "tags": [
             "architect",
             "fde"
@@ -79,7 +79,7 @@
         },
         {
           "id": "azure-projects",
-          "text": "Entrou no meio de dois projetos Azure de 6 meses (Microsoft Fabric; Azure DevOps), reduziu o tempo de execução das tarefas de 45 para 15 minutos e entregou o dicionário de dados, fazendo a ponte entre o cliente e o time de analytics.",
+          "text": "Entrei no meio de dois projetos Azure de 6 meses (Microsoft Fabric; Azure DevOps), reduzi o tempo de execução das tarefas de 45 para 15 minutos e entreguei o dicionário de dados, fazendo a ponte entre o cliente e o time de analytics.",
           "tags": [
             "fde",
             "architect",
@@ -88,7 +88,7 @@
         },
         {
           "id": "mwaa",
-          "text": "Orquestrou ETL em Python com Airflow no Amazon MWAA para um cliente da área de saúde, carregando dados do Amazon S3 no Snowflake.",
+          "text": "Orquestrei ETL em Python com Airflow no Amazon MWAA para um cliente da área de saúde, carregando dados do Amazon S3 no Snowflake.",
           "tags": [
             "backend",
             "analytics"
@@ -117,7 +117,7 @@
       "bullets": [
         {
           "id": "toolkit",
-          "text": "Implantou o phData Toolkit em 3 clientes: tradução de SQL para o Snowflake, checagem dos dados entre origem e destino e checagem da configuração do Snowflake.",
+          "text": "Implantei o phData Toolkit em 3 clientes: tradução de SQL para o Snowflake, checagem dos dados entre origem e destino e checagem da configuração do Snowflake.",
           "tags": [
             "backend",
             "fde",
@@ -126,7 +126,7 @@
         },
         {
           "id": "ingestion",
-          "text": "Construiu pipelines de ingestão em Python na AWS para o Snowflake em 3 clientes, orquestrados com Airflow, com modelos e testes dbt por cima.",
+          "text": "Construí pipelines de ingestão em Python na AWS para o Snowflake em 3 clientes, orquestrados com Airflow, com modelos e testes dbt por cima.",
           "tags": [
             "analytics",
             "backend"
@@ -162,7 +162,7 @@
       "bullets": [
         {
           "id": "b3-pipeline",
-          "text": "Desenhou e entregou em 4 meses um pipeline de dados de mercado da B3 em tempo real: feed handlers em Python publicando no Kafka do Amazon MSK, consumidores que validavam e deduplicavam, e o último preço de cada ticker no Amazon S3.",
+          "text": "Desenhei e entreguei em 4 meses um pipeline de dados de mercado da B3 em tempo real: feed handlers em Python publicando no Kafka do Amazon MSK, consumidores que validavam e deduplicavam, e o último preço de cada ticker no Amazon S3.",
           "tags": [
             "architect",
             "backend",
@@ -171,7 +171,7 @@
         },
         {
           "id": "b3-latency",
-          "text": "Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
+          "text": "Mantive as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
           "tags": [
             "backend",
             "architect"
@@ -179,7 +179,7 @@
         },
         {
           "id": "sem-parar",
-          "text": "Operou a plataforma Databricks da Sem Parar na AWS: governança com Unity Catalog, novas fontes (APIs de vendas, dados geográficos, bancos de dados) via CDC com Debezium, AWS DMS e Delta Live Tables, e apoio à ciência de dados no ajuste de modelos.",
+          "text": "Operei a plataforma Databricks da Sem Parar na AWS: governança com Unity Catalog, novas fontes (APIs de vendas, dados geográficos, bancos de dados) via CDC com Debezium, AWS DMS e Delta Live Tables, e apoio à ciência de dados no ajuste de modelos.",
           "tags": [
             "architect",
             "analytics",
@@ -188,7 +188,7 @@
         },
         {
           "id": "energy-api",
-          "text": "Entregou em 3 meses uma API de dados toda em Python no Amazon API Gateway, servindo dados de consumo de energia elétrica para um cliente público do setor de energia.",
+          "text": "Entreguei em 3 meses uma API de dados toda em Python no Amazon API Gateway, servindo dados de consumo de energia elétrica para um cliente público do setor de energia.",
           "tags": [
             "backend",
             "fde"
@@ -196,7 +196,7 @@
         },
         {
           "id": "teradata",
-          "text": "Construiu pipelines de dados e checagens de qualidade de dados no Teradata para um cliente do setor financeiro.",
+          "text": "Construí pipelines de dados e checagens de qualidade de dados no Teradata para um cliente do setor financeiro.",
           "tags": [
             "analytics"
           ]
@@ -225,7 +225,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Liderou como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
+          "text": "Liderei como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
           "tags": [
             "architect",
             "fde",
@@ -235,7 +235,7 @@
         },
         {
           "id": "platform",
-          "text": "Integrou 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.",
+          "text": "Integrei 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.",
           "tags": [
             "architect",
             "analytics"
@@ -243,7 +243,7 @@
         },
         {
           "id": "catalog",
-          "text": "Construiu um catálogo de dados em Streamlit cobrindo toda a plataforma, com checagens de qualidade que alimentavam o Snowflake e o Databricks, além de APIs REST que moviam dados entre as empresas do grupo (Ânima, Vertex, Inspirali).",
+          "text": "Construí um catálogo de dados em Streamlit cobrindo toda a plataforma, com checagens de qualidade que alimentavam o Snowflake e o Databricks, além de APIs REST que moviam dados entre as empresas do grupo (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -270,7 +270,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construiu em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
+          "text": "Construí em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -278,7 +278,7 @@
         },
         {
           "id": "kafka",
-          "text": "Deu suporte e manutenção à malha de integrações orientadas a eventos do time, em Kafka e Python.",
+          "text": "Dei suporte e manutenção à malha de integrações orientadas a eventos do time, em Kafka e Python.",
           "tags": [
             "backend"
           ]
@@ -307,7 +307,7 @@
       "bullets": [
         {
           "id": "emr",
-          "text": "Reduziu de até 15 dias para 2 dias um pipeline pesado em R de uma empresa de viagens, em 3 meses, trocando um servidor sempre ligado por um cluster Amazon EMR que só subia quando o job rodava.",
+          "text": "Reduzi de até 15 dias para 2 dias um pipeline pesado em R de uma empresa de viagens, em 3 meses, trocando um servidor sempre ligado por um cluster Amazon EMR que só subia quando o job rodava.",
           "tags": [
             "architect",
             "backend",
@@ -316,7 +316,7 @@
         },
         {
           "id": "quality-validator",
-          "text": "Entregou um validador de qualidade de dados em stored procedures no Teradata, com checagens por limites que sinalizavam cargas fora da faixa esperada.",
+          "text": "Entreguei um validador de qualidade de dados em stored procedures no Teradata, com checagens por limites que sinalizavam cargas fora da faixa esperada.",
           "tags": [
             "analytics",
             "backend"
@@ -324,7 +324,7 @@
         },
         {
           "id": "etl",
-          "text": "Construiu pipelines de ETL em Python na AWS orquestrados com Airflow, com validação e deduplicação na ingestão.",
+          "text": "Construí pipelines de ETL em Python na AWS orquestrados com Airflow, com validação e deduplicação na ingestão.",
           "tags": [
             "backend",
             "analytics"
@@ -356,7 +356,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Criou a prática de big data da empresa na AWS e liderou o time de inteligência de dados de 3 pessoas, atendendo clientes de telecom no Brasil e nos EUA, uma empresa de pontos de cartão de crédito e uma emissora de TV.",
+          "text": "Criei a prática de big data da empresa na AWS e liderei o time de inteligência de dados de 3 pessoas, atendendo clientes de telecom no Brasil e nos EUA, uma empresa de pontos de cartão de crédito e uma emissora de TV.",
           "tags": [
             "architect",
             "fde"
@@ -364,7 +364,7 @@
         },
         {
           "id": "presto-sampling",
-          "text": "Acrescentou ao Presto, que só amostrava por porcentagem, a amostragem de tamanho exato (até 10 mil linhas), servida por uma API em Node.js.",
+          "text": "Acrescentei ao Presto, que só amostrava por porcentagem, a amostragem de tamanho exato (até 10 mil linhas), servida por uma API em Node.js.",
           "tags": [
             "backend",
             "architect"
@@ -372,7 +372,7 @@
         },
         {
           "id": "performance-lab",
-          "text": "Conduziu o laboratório de desempenho que definiu ORC com Snappy como padrão de armazenamento, e depois entregou a um cliente dos EUA uma tabela de 1 bilhão de linhas em que qualquer agregação ou filtro respondia em menos de 10 segundos.",
+          "text": "Conduzi o laboratório de desempenho que definiu ORC com Snappy como padrão de armazenamento, e depois entreguei a um cliente dos EUA uma tabela de 1 bilhão de linhas em que qualquer agregação ou filtro respondia em menos de 10 segundos.",
           "tags": [
             "architect",
             "analytics"
@@ -400,7 +400,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Coordenou as entregas da plataforma de CRM que atendia todas as contas de pequenas, médias e grandes empresas da Claro: hotfixes, planejamento de migração e desenvolvimento até o release.",
+          "text": "Coordenei as entregas da plataforma de CRM que atendia todas as contas de pequenas, médias e grandes empresas da Claro: hotfixes, planejamento de migração e desenvolvimento até o release.",
           "tags": [
             "fde",
             "architect"
@@ -408,14 +408,14 @@
         },
         {
           "id": "sanity-tests",
-          "text": "Rodou sanity tests e validações antes de cada release num ambiente espelho da produção com até 20% dos dados de produção, e configurou os servidores Oracle WebLogic desse ambiente.",
+          "text": "Rodei sanity tests e validações antes de cada release num ambiente espelho da produção com até 20% dos dados de produção, e configurei os servidores Oracle WebLogic desse ambiente.",
           "tags": [
             "backend"
           ]
         },
         {
           "id": "plsql",
-          "text": "Escreveu e revisou PL/SQL e hotfixes de produção para contas PME e corporativas.",
+          "text": "Escrevi e revisei PL/SQL e hotfixes de produção para contas PME e corporativas.",
           "tags": [
             "backend"
           ]
@@ -470,7 +470,7 @@
         },
         {
           "id": "ai-agents",
-          "text": "Liderou agentes de IA de programação em sessões com escopo definido, com testes como critério de aceite; 14 ADRs e um site de documentação em três línguas.",
+          "text": "Liderei agentes de IA de programação em sessões com escopo definido, com testes como critério de aceite; 14 ADRs e um site de documentação em três línguas.",
           "tags": [
             "fde",
             "architect"
@@ -751,7 +751,7 @@
     },
     {
       "id": "power-metal",
-      "name": "Power metal: cantor e tecladista; toca teclado na Visions, banda tributo ao Stratovarius em São Paulo (show para mais de 500 pessoas no Manifesto Bar); compõe como Philosoverse"
+      "name": "Power metal: cantor e tecladista; toco teclado na Visions, banda tributo ao Stratovarius em São Paulo (show para mais de 500 pessoas no Manifesto Bar); componho como Philosoverse"
     }
   ],
   "topics": {

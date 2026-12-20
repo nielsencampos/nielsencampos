@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261218.082115.BRT",
+  "version": "20261219.213502.BRT",
   "lang": "pt-BR",
   "size": "medium",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-18",
+  "build_date": "2026-12-19",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidade de produto, atuação junto ao cliente, documentação em primeiro lugar",
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Liderou a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses, para um cliente dos EUA, num time de 3, traduzindo-os com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
+          "text": "Liderei a migração de ~250 objetos de IBM Db2 e Fortra Sequel ViewPoint para o Snowflake em 4 meses, para um cliente dos EUA, num time de 3, traduzindo-os com agentes de IA (Snowflake Cortex Code com modelos da Anthropic) para os modelos do cliente; primeiros relatórios na 3ª semana, nota 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -54,7 +54,7 @@
         },
         {
           "id": "production-fixes",
-          "text": "Destravou relatórios que nunca tinham sido entregues em 3 clientes, corrigindo a leitura dos dados de origem a partir da necessidade do negócio, e garantiu cada correção com Great Expectations e testes dbt.",
+          "text": "Destravei relatórios que nunca tinham sido entregues em 3 clientes, corrigindo a leitura dos dados de origem a partir da necessidade do negócio, e garanti cada correção com Great Expectations e testes dbt.",
           "tags": [
             "analytics",
             "fde",
@@ -111,7 +111,7 @@
       "bullets": [
         {
           "id": "b3-pipeline",
-          "text": "Desenhou e entregou em 4 meses um pipeline de dados de mercado da B3 em tempo real: feed handlers em Python publicando no Kafka do Amazon MSK, consumidores que validavam e deduplicavam, e o último preço de cada ticker no Amazon S3.",
+          "text": "Desenhei e entreguei em 4 meses um pipeline de dados de mercado da B3 em tempo real: feed handlers em Python publicando no Kafka do Amazon MSK, consumidores que validavam e deduplicavam, e o último preço de cada ticker no Amazon S3.",
           "tags": [
             "architect",
             "backend",
@@ -120,7 +120,7 @@
         },
         {
           "id": "b3-latency",
-          "text": "Manteve as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
+          "text": "Mantive as cotações em até 5 segundos em picos de milhões de mensagens por minuto no auge do pregão, com autoscaling do MSK e um supervisor próprio (Python e React, numa EC2) que reiniciava todo feed parado por 5 minutos.",
           "tags": [
             "backend",
             "architect"
@@ -150,7 +150,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Liderou como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
+          "text": "Liderei como tech lead um time de 8–9 engenheiros que construiu do zero a plataforma de dados da Ânima na nuvem, acelerando as respostas às perguntas do negócio.",
           "tags": [
             "architect",
             "fde",
@@ -160,7 +160,7 @@
         },
         {
           "id": "platform",
-          "text": "Integrou 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.",
+          "text": "Integrei 80 fontes de dados (a maioria Oracle, algumas SQL Server) numa plataforma desenhada com Airflow, Amazon S3, Databricks e Snowflake, com checagens de qualidade entre todas as camadas.",
           "tags": [
             "architect",
             "analytics"
@@ -168,7 +168,7 @@
         },
         {
           "id": "catalog",
-          "text": "Construiu um catálogo de dados em Streamlit cobrindo toda a plataforma, com checagens de qualidade que alimentavam o Snowflake e o Databricks, além de APIs REST que moviam dados entre as empresas do grupo (Ânima, Vertex, Inspirali).",
+          "text": "Construí um catálogo de dados em Streamlit cobrindo toda a plataforma, com checagens de qualidade que alimentavam o Snowflake e o Databricks, além de APIs REST que moviam dados entre as empresas do grupo (Ânima, Vertex, Inspirali).",
           "tags": [
             "backend",
             "architect"
@@ -195,7 +195,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construiu em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
+          "text": "Construí em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.",
           "tags": [
             "backend",
             "analytics"
@@ -225,7 +225,7 @@
       "bullets": [
         {
           "id": "emr",
-          "text": "Reduziu de até 15 dias para 2 dias um pipeline pesado em R de uma empresa de viagens, em 3 meses, trocando um servidor sempre ligado por um cluster Amazon EMR que só subia quando o job rodava.",
+          "text": "Reduzi de até 15 dias para 2 dias um pipeline pesado em R de uma empresa de viagens, em 3 meses, trocando um servidor sempre ligado por um cluster Amazon EMR que só subia quando o job rodava.",
           "tags": [
             "architect",
             "backend",
@@ -258,7 +258,7 @@
       "bullets": [
         {
           "id": "big-data-practice",
-          "text": "Criou a prática de big data da empresa na AWS e liderou o time de inteligência de dados de 3 pessoas, atendendo clientes de telecom no Brasil e nos EUA, uma empresa de pontos de cartão de crédito e uma emissora de TV.",
+          "text": "Criei a prática de big data da empresa na AWS e liderei o time de inteligência de dados de 3 pessoas, atendendo clientes de telecom no Brasil e nos EUA, uma empresa de pontos de cartão de crédito e uma emissora de TV.",
           "tags": [
             "architect",
             "fde"
@@ -266,7 +266,7 @@
         },
         {
           "id": "performance-lab",
-          "text": "Conduziu o laboratório de desempenho que definiu ORC com Snappy como padrão de armazenamento, e depois entregou a um cliente dos EUA uma tabela de 1 bilhão de linhas em que qualquer agregação ou filtro respondia em menos de 10 segundos.",
+          "text": "Conduzi o laboratório de desempenho que definiu ORC com Snappy como padrão de armazenamento, e depois entreguei a um cliente dos EUA uma tabela de 1 bilhão de linhas em que qualquer agregação ou filtro respondia em menos de 10 segundos.",
           "tags": [
             "architect",
             "analytics"
@@ -294,7 +294,7 @@
       "bullets": [
         {
           "id": "claro-crm",
-          "text": "Coordenou as entregas da plataforma de CRM que atendia todas as contas de pequenas, médias e grandes empresas da Claro: hotfixes, planejamento de migração e desenvolvimento até o release.",
+          "text": "Coordenei as entregas da plataforma de CRM que atendia todas as contas de pequenas, médias e grandes empresas da Claro: hotfixes, planejamento de migração e desenvolvimento até o release.",
           "tags": [
             "fde",
             "architect"
