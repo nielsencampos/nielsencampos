@@ -71,8 +71,9 @@ en-US = [
 pt-BR = [
     # The Portuguese resume: words of the trade and "3ª semana".
     "reconstruível", "deduplicavam", "ª",
-    # "Mentorou", past tense of "mentorar", in the example's translation.
-    "Mentorou",
+    # Past tense of "mentorar": "Mentorei" in the example's translation, "Mentorou" in the committed
+    # content/ until the owner's translation is in the first person too.
+    "Mentorei", "Mentorou",
     # Brazilian dev jargon built on an English verb.
     "commitados", "commitado", "commitada", "commitou",
     # Git and GitHub, as Brazilian developers write them.

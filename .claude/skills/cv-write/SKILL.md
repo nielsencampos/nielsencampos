@@ -70,7 +70,11 @@ One sentence per bullet, as the content rules want it:
 6. **Names:** a client only if the user allows it; otherwise the sector ("a
    healthcare client", "a public-sector energy company"). Never a forbidden
    term.
-7. **Short:** about 25 words at most; the `short` PDF has one page for
+7. **First person, implied:** the owner speaks, with no "I" in a bullet:
+   "Migrated", never "He migrated" or "Migrates". The same in interests and
+   descriptions: "play keys", not "plays keys". The translations say it in the
+   verb (`Migrei`, `Migré`).
+8. **Short:** about 25 words at most; the `short` PDF has one page for
    everything (see `docs/pdf.md`).
 
 Show two versions when the choice is real (one leading with the business

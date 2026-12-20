@@ -19,14 +19,14 @@ experience:
     title: Engenheiro de Dados Sênior
     location: Remoto
     bullets:
-      migration: Migrou 120 relatórios para o Snowflake em 3 meses, com testes dbt em todos os modelos.
-      on-call: Reduziu em 40% as falhas de pipeline em 6 meses com checagens de qualidade na ingestão.
+      migration: Migrei 120 relatórios para o Snowflake em 3 meses, com testes dbt em todos os modelos.
+      on-call: Reduzi em 40% as falhas de pipeline em 6 meses com checagens de qualidade na ingestão.
   globex:
     title: Engenheiro de Dados
     location: Springfield, Estados Unidos
     bullets:
-      spark: Reescreveu um job noturno de Spark na AWS, de 4 horas para 25 minutos.
-      mentoring: Mentorou 3 engenheiros júnior com revisão de código e pareamento.
+      spark: Reescrevi um job noturno de Spark na AWS, de 4 horas para 25 minutos.
+      mentoring: Mentorei 3 engenheiros júnior com revisão de código e pareamento.
 projects:
   weather-pipeline:
     bullets:

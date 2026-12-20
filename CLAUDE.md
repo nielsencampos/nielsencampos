@@ -71,7 +71,8 @@ npm ci --prefix site && npm run example --prefix site # the site from the exampl
 
 The owner's content follows rules the `cv-*` skills in `.claude/skills/` apply: each bullet is a
 skill plus a measurable result (no number → `todo`, and ask); product before technology; only what
-is true, nothing inflated; nothing generic; English first, with pt-BR and es-419; ATS-friendly;
+is true, nothing inflated; nothing generic; the owner's first person with no pronoun (`Migrated`,
+`Migrei`, `Migré`), never the third; English first, with pt-BR and es-419; ATS-friendly;
 dated experience within `lookback_years`, dates as month and year, no graduation year; `short`
 fits 1 A4 page, `medium` 2, never by shrinking the font or the margins; `settings.forbidden_terms`
 never appear anywhere. `/cv-explain` writes the explanations of the topics in `topics/` (1 to 3

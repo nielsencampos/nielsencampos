@@ -67,7 +67,7 @@ add them to the loop: those lines count against the budget as well.
 ## 2. Read every text against the content rules
 
 For each bullet of `experience` and `projects`, the summaries, the headline,
-the pitch, `linkedin.about` and the `content` descriptions:
+the pitch, `linkedin.about`, the interests and the `content` descriptions:
 
 1. **No measurable result:** a bullet with no number or concrete outcome
    (time, count, percentage, size, speed, duration, a before → after).
@@ -90,6 +90,11 @@ the pitch, `linkedin.about` and the `content` descriptions:
 7. **Translations:** a pt-BR or es-419 text whose numbers, names or dates
    differ from the English one, or a name that was translated (company,
    product, technology).
+8. **Third person:** a text that speaks of the owner as someone else, in any
+   language: "plays keys" (should be "play keys"), `Migrou` (`Migrei`),
+   `Migró` (`Migré`). Check every verb of the owner in the sentence. A verb
+   with another subject (a team "que construiu") and a noun-phrase bullet are
+   fine.
 
 ## 3. Sizes and tags coverage
 
@@ -132,7 +137,7 @@ Then one ranked, numbered list, most serious first:
 2. **Untrue or unproven:** topic without evidence,
    claim that sounds inflated, translation that changed a fact.
 3. **Weak:** bullet without a measurable result, technology before product,
-   generic phrasing, wrong keyword form.
+   generic phrasing, wrong keyword form, third person.
 4. **Coverage:** tags and sizes gaps.
 
 Each finding: where (`experience[acme].bullets[migration]`), the quoted
@@ -140,6 +145,6 @@ text (only that text), what is wrong in one sentence, and the fix: a
 rewritten bullet when the facts are already in the data, or the question to
 ask the owner when a number is missing (never a made-up number). End with
 `Next:` the commands to run after the fixes, such as `/cv-write` for the weak
-bullets and `/cv-translate` for missing translations.
+bullets and `/cv-translate` for missing or third-person translations.
 
 Changes nothing.

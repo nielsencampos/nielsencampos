@@ -5,7 +5,7 @@ texts in another one, keyed by the ids of the items, in the same nesting:
       acme-senior:
         title: Engenheira de Dados Sênior
         bullets:
-          migration: Migrou ...
+          migration: Migrei ...
 """
 
 from __future__ import annotations

@@ -3,10 +3,10 @@ name: cv-translate
 description: >
   Create or update the translations of data.yml (data.pt-BR.yml and
   data.es-419.yml, or the languages of cv.toml) from the English texts that
-  `i18n.source_texts` lists: only the keys that are missing, left over or
-  changed, in natural Brazilian Portuguese and Latin American Spanish, in the
-  owner's voice, with names untranslated and numbers and facts unchanged; then
-  runs `cv validate --strict`. Use for "translate my resume", "update the
+  `i18n.source_texts` lists: only the keys that are missing, left over,
+  changed or in the third person, in natural Brazilian Portuguese and Latin
+  American Spanish, in the owner's first person, with names untranslated and
+  numbers and facts unchanged; then runs `cv validate --strict`. Use for "translate my resume", "update the
   translations", "cv validate says not translated", "I changed a bullet",
   /cv-translate.
 ---
@@ -76,6 +76,10 @@ EOF
   changed since the last translation, or, if they do not remember, compare
   each English text with its translations and list the ones that no longer
   say the same thing. Translate only those.
+- **Third person:** a translation that speaks of the owner in the third
+  person (`Migrou`, `Migró`) breaks the rule of section 2, even when the
+  English did not change. Read every existing translation for it, and change
+  only the person of the owner's verbs: the rest of the wording stays.
 
 Leave every other key as it is, even if you would word it differently: the
 owner may have chosen that wording.
@@ -90,14 +94,22 @@ owner may have chosen that wording.
   `Apache Airflow`, `Delta Live Tables`). Keywords that job posts in that
   language keep in English stay in English ("pipeline", "data quality" only
   if posts there use it; "CI/CD", "pull request").
-- **Brazilian Portuguese:** the way a Brazilian engineer writes, verbs in the
-  third person of the past (`Migrou`, `Reduziu`) to match the existing
-  translations, no Portugal forms ("equipa", "ficheiro", "utilizador").
+- **First person, no pronoun:** the owner is the one speaking, in every text.
+  What they did is in the simple past: `Migrei`, `Reduzi` in pt-BR; `Migré`,
+  `Reduje` in es-419; never `Eu migrei`, `Yo migré`. What is still true stays
+  in the present (`Construo`, `Construyo`).
+  - Every verb of the owner in the sentence, not only the first: "Reduzi as
+    falhas em 40% e entreguei...", "Reduje las fallas un 40% y entregué...".
+  - A verb with another subject keeps its person: a team "que construiu...",
+    a supervisor "que reiniciava...".
+  - A bullet that is a noun phrase ("Pipeline medallion sobre...") stays one.
+- **Brazilian Portuguese:** the way a Brazilian engineer writes, no Portugal
+  forms ("equipa", "ficheiro", "utilizador").
 - **Latin American Spanish:** neutral, no `vosotros`, no Spain forms
   ("ordenador", "fichero"); "computadora", "archivo", "equipo".
 - **The owner's voice:** read the existing translations first and match
-  their tone, verbs and terms; same length as the English or shorter (the
-  `short` PDF has one page in every language).
+  their tone and terms (not a third person); same length as the English or
+  shorter (the `short` PDF has one page in every language).
 - **No machine-literal phrasing:** rebuild the sentence in the language
   instead of following the English word order; no false friends
   ("realizar" for "realize", "aplicar" for "apply to a job"), no "fez uso de".
@@ -113,7 +125,7 @@ experience:
   acme-senior:
     title: Engenheiro de Dados Sênior
     bullets:
-      migration: Migrou 120 relatórios para o Snowflake em 3 meses, com testes dbt em todos os modelos.
+      migration: Migrei 120 relatórios para o Snowflake em 3 meses, com testes dbt em todos os modelos.
 ```
 
 ## 3. Check
@@ -129,7 +141,7 @@ in. Fix and run it again.
 ## Output
 
 Very simple English (or the user's language): per language, the keys
-translated, the keys re-translated (and why: numbers, changed text), the
-leftovers removed or moved (after a yes), and the `cv validate --strict`
-result. Show the new texts only for the keys that changed, never the whole
+translated, the keys re-translated (and why: numbers, changed text, third
+person), the leftovers removed or moved (after a yes), and the
+`cv validate --strict` result. Show the new texts only for the keys that changed, never the whole
 file.
