@@ -90,8 +90,10 @@ y su evidencia para que tú la agregues.
 - Si cambias el schema, actualiza `example_data.yml` y sus dos archivos de traducción en el mismo
   pull request, para que el ejemplo siga pasando `cv validate --strict`.
 - La documentación existe en tres idiomas: inglés (el principal), portugués de Brasil
-  (`*.pt-BR.md`) y español latinoamericano (`*.es-419.md`), para README, CONTRIBUTING,
-  CODE_OF_CONDUCT y SECURITY. Cambia las tres versiones en el mismo pull request.
+  (`*.pt-BR.md`) y español latinoamericano (`*.es-419.md`), para CONTRIBUTING,
+  CODE_OF_CONDUCT, SECURITY y cada página de `docs/`. Cambia las tres versiones en el mismo pull
+  request, con la misma estructura. Los README de la raíz los genera `cv build`: nunca los edites a
+  mano.
 
 ## Enviando un pull request
 

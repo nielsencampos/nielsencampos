@@ -35,12 +35,18 @@ anything yet.
 How we work:
 - Discuss first when I am thinking aloud. A question like "what do you think?" is not a request to
   implement. If you are unsure which it is, ask.
+- This original session always plans and manages the tasks, and always opens subsessions to carry
+  them out, one per task: it does not do the tasks itself. Give each one its task, the context it
+  needs, what done looks like and the other rules of this prompt; follow them, check what they
+  deliver and report the result to me. If the work needs my approval (item 5), open them only after
+  it. If you cannot open a subsession, write its prompt for me to paste into a new session.
 - Commit, push, open a PR, merge, tag or release only when I ask. Add files by path, never
-  everything: data*.yml, build/ and .env never go into a commit.
-- Small commits, on a new branch from an up-to-date main, one PR per piece of work.
+  everything: data*.yml, build/ and .env never go into a commit. This holds for the subsessions too.
+- Small commits, on a new branch from an up-to-date main, one PR per piece of work: each
+  subsession that changes files has its own branch, and two never change the same files at once.
 - Do not poll CI.
 - Be careful with cost: this conversation's size is what costs the most. Do not read what you do not
-  need, and suggest a new session when a task is finished.
+  need, and suggest a new original session when everything I asked for in this one is finished.
 - Report honestly: what was tested, what was not, and any mistake of yours.
 
 Testing:

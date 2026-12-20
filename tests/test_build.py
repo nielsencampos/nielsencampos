@@ -29,6 +29,7 @@ from cv.cli import main
 from cv.errors import BuildError
 from cv.labels import LABELS, labels
 from cv.linkedin import LIMITS, length
+from cv.readme import md
 from cv.schema import PUBLIC_IDENTITY_FIELDS, SIZES
 from cv.select import Resume, Translator, select, years_before
 
@@ -408,6 +409,66 @@ def test_readme_with_empty_sections(tmp_path: Path) -> None:
     )
     old = resume(Source(ended, s.config, s.translations, later.build_date), "short", "en")
     assert "## Experience" not in readme.render(old, {"en": "README.md"}, "V")
+
+
+def test_readme_escapes_the_text_of_the_data(tmp_path: Path) -> None:
+    def edit(d: dict[str, Any]) -> None:
+        d["identity"]["headline"] = "Data *Engineer*"
+        d["identity"]["pitch"] = "1. I turn `SELECT *` into List<String>."
+        bullet(d)["text"] = "Migrated 120 __init__ and COUNT(*) of [a](b), R&D; &lt; 5~10 to 20~30."
+        d["projects"][0]["name"] = "dbt <core>"
+        d["skills"]["languages"] = ["C++", "C#", "_private_"]
+
+    build_public(source(tmp_path, edit), tmp_path)
+    en = (tmp_path / "README.md").read_text("utf-8")
+    assert "\n**Data \\*Engineer\\***\n" in en
+    assert "\n1\\. I turn \\`SELECT \\*\\` into List\\<String>.\n" in en
+    assert "\n- Migrated 120 \\_\\_init\\_\\_ and COUNT(\\*) of [a\\](b), R&D; " in en
+    assert " R&D; \\&lt; 5\\~10 to 20\\~30.\n" in en
+    assert "### [dbt \\<core>](https://" in en
+    assert ":** C++, C#, \\_private\\_\n" in en
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Moved ~250 tables (~30%) in ~4 months, 97%+ of them CI/CD.",
+        "5~10 people",
+        "R&D, AT&T; C1 - B2 -> C++ / C# #1",
+        "SELECT * FROM snake_case_table WHERE a < 5 and b > 3",
+        "2.5 years [remote]! (client-facing) | 8–9 engineers: $5",
+        r"C:\data",
+        "-5% cost",
+    ],
+)
+def test_readme_leaves_ordinary_text_as_typed(text: str) -> None:
+    """The committed READMEs are compared byte for byte with a fresh build (cv release)."""
+    assert md(text) == text
+
+
+@pytest.mark.parametrize(
+    ("text", "escaped"),
+    [
+        ("# one", r"\# one"),
+        ("- one", r"\- one"),
+        ("+ one", r"\+ one"),
+        ("> one", r"\> one"),
+        ("1) one", r"1\) one"),
+        ("---", r"\---"),
+        ("~~~ one", r"\~\~\~ one"),
+        ("[x] one", r"\[x] one"),
+        ("[one]: two", r"\[one]: two"),
+        ("one\n- two", "one\n\\- two"),
+        ("Developer, C #", r"Developer, C \#"),
+        (r"a\*b", r"a\\\*b"),
+        ("one\\", "one\\\\"),
+        ("~~one~~", r"~~one\~\~"),
+        ("&#42; &copy;", r"\&#42; \&copy;"),
+        ("<https://example.com>", r"\<https://example.com>"),
+    ],
+)
+def test_readme_escapes_markdown(text: str, escaped: str) -> None:
+    assert md(text) == escaped
 
 
 # --- LinkedIn ----------------------------------------------------------------------------------

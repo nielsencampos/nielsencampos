@@ -32,7 +32,7 @@ identity:
     city: Springfield
     state: IL
     country: United States
-  other_citizenships: []
+  other_citizenships: [Italy]
   address:
     street: Example Street
     number: "100"

@@ -268,11 +268,11 @@ def render_private(
     found: list[Private] = []
     for lang in langs:
         selected = resume(src, size=size, lang=lang, tags=tags)
-        country = Translator(lang, src.config, src.translations)(
-            ("identity", "address", "country"), src.data.identity.address.country
-        )
+        t = Translator(lang, src.config, src.translations)
+        keys = i18n.country_keys(src.data.identity)
+        countries = {name: t(key, name) for name, key in keys.items()}
         fields = shown(
-            src.data, show, lang=lang, build_date=src.build_date, base=src.base, country=country
+            src.data, show, lang=lang, build_date=src.build_date, base=src.base, countries=countries
         )
         done = pdf.render(selected, fields, src.version, about)
         pdf.check_budget(selected, done.pages)

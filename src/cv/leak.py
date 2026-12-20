@@ -33,6 +33,7 @@ from pydantic import ValidationError
 from pypdf import PdfReader
 from pypdf.generic import DictionaryObject, StreamObject
 
+from cv.checks import phrase
 from cv.load import read_yaml
 from cv.schema import Identity
 
@@ -70,19 +71,16 @@ def patterns(identity: Identity) -> dict[str, re.Pattern[str]]:
     return {
         "email": re.compile(re.escape(identity.email), re.IGNORECASE),
         "phone": re.compile(_phone(identity.phone)),
-        "street": re.compile(rf"(?<!\w){re.escape(identity.address.street)}(?!\w)", re.IGNORECASE),
+        "street": phrase(identity.address.street),
         "postal code": re.compile(_code(identity.address.postal_code), re.IGNORECASE),
         "birth date": re.compile(r"(?<!\d)(?:" + "|".join(dates) + r")(?!\d)"),
     }
 
 
 def forbidden(terms: list[str]) -> dict[str, re.Pattern[str]]:
-    """settings.forbidden_terms as whole words, case ignored. Named by position, never by the
-    term: the name of a finding may end up in a log."""
-    return {
-        f"forbidden term #{n}": re.compile(rf"(?<!\w){re.escape(term)}(?!\w)", re.IGNORECASE)
-        for n, term in enumerate(terms, start=1)
-    }
+    """settings.forbidden_terms as whole words, case ignored, wrapped or not. Named by
+    position, never by the term: the name of a finding may end up in a log."""
+    return {f"forbidden term #{n}": phrase(term) for n, term in enumerate(terms, start=1)}
 
 
 def xmp(holder: DictionaryObject) -> list[str]:

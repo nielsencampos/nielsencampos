@@ -178,6 +178,48 @@ def test_personal_values(repo: Path, capsys: pytest.CaptureFixture[str]) -> None
     assert "(the values of " in out
 
 
+@pytest.mark.parametrize(
+    "gap",
+    ["\n", "  ", "\t", "\r\n", " \n    ", "\u00a0", "\n> ", "\n> > ", "\n# ", "\n    # ", "\n// "],
+)
+def test_wrapped_personal_values(repo: Path, capsys: pytest.CaptureFixture[str], gap: str) -> None:
+    """A line break between the words hides nothing, and the line is where the value starts."""
+    shutil.copy(EXAMPLE, repo / "data.yml")
+    text = f"One\ntwo Umbrella{gap}Corp.\n\nOn Example{gap}Street.\n"
+    (repo / "docs").mkdir()
+    (repo / "docs/a.md").write_bytes(text.encode())
+    git(repo, "add", "--", "docs/a.md")
+    code, out = run(repo, capsys)
+    assert code == 1
+    street = text[: text.index("Example")].count("\n") + 1
+    assert "docs/a.md:2: forbidden term #1\n" in out
+    assert f"docs/a.md:{street}: street\n" in out
+    assert "2 finding(s) in 1 file(s)" in out
+    assert not re.search("umbrella|corp|example|street,", out, re.IGNORECASE)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "UmbrellaCorp",
+        "Umbrella\nCorporation",
+        "Umbrella, Corp",
+        "Umbrella > Corp",  # a prefix counts at the start of a line only
+        "- Umbrella\n- Corp",  # two items of a list
+        "| Umbrella | Corp |",
+    ],
+)
+def test_words_that_are_not_the_term(text: str) -> None:
+    (rx,) = leak.forbidden(["Umbrella Corp"]).values()
+    assert rx.search(text) is None
+
+
+def test_term_with_symbols_after_a_line_break() -> None:
+    """A word that starts like a line prefix is still a word of the term."""
+    (rx,) = leak.forbidden(["Umbrella #1 (Corp)"]).values()
+    assert rx.search("Umbrella\n#1\n(Corp)") and rx.search("Umbrella\n> #1 (Corp)")
+
+
 def test_a_build_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str], built: Path) -> None:
     """--tree: what cv build --out wrote, with the example's own values as personal rules."""
     shutil.copytree(built, tmp_path, dirs_exist_ok=True)

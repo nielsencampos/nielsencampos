@@ -281,6 +281,26 @@ def test_nationality_adds_other_citizenships(tmp_path: Path) -> None:
     assert fields.nationality == "United States, Italy"
 
 
+def test_nationality_in_the_language_of_the_resume(tmp_path: Path) -> None:
+    def nationality(s: Source, lang: str) -> str:
+        path = build_private(
+            s, tmp_path, size="short", langs=[lang], show=frozenset({"nationality", "address"})
+        )[1]
+        return leak.pdf_text(path)
+
+    s = prepare(write(tmp_path), CONFIG, BUILD)
+    assert "Nationality: United States, Italy" in nationality(s, "en")
+    assert "Nacionalidade: Estados Unidos, Itália" in nationality(s, "pt-BR")
+    assert "Nacionalidad: Estados Unidos, Italia" in nationality(s, "es-419")
+
+    def abroad(d: dict[str, Any]) -> None:
+        d["identity"]["birthplace"]["country"] = "Italy"
+        d["identity"]["other_citizenships"] = ["United States", "Italy"]
+
+    s = prepare(write(tmp_path, abroad), CONFIG, BUILD)
+    assert "Nacionalidade: Itália, Estados Unidos" in nationality(s, "pt-BR")
+
+
 # --- pieces ------------------------------------------------------------------------------------
 
 

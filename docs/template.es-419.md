@@ -90,14 +90,16 @@ propio archivo, `data.<lang>.yml`, con los mismos textos identificados por el `i
 elementos, con el mismo anidamiento. Los nombres (empresas, escuelas, productos, tecnologías) se
 escriben una sola vez, en `data.yml`, y nunca se traducen. De la dirección, solo se traduce el país
 de la ubicación pública (`identity.address.country`); la ciudad y el estado son nombres, escritos
-como en `data.yml`.
+como en `data.yml`. Un país de `birthplace` o de `other_citizenships` distinto de ese se traduce por
+su nombre tal como está en `data.yml` (`identity.countries.Italy: Italia`); solo lo escribe
+`--show nationality`.
 
 ```yaml
 experience:
   acme-senior:
     title: Engenheira de Dados Sênior
     bullets:
-      migration: Migrou 120 relatórios ...
+      migration: Migrei 120 relatórios ...
 ```
 
 ## 3. La configuración: `cv.toml`
@@ -166,15 +168,19 @@ npm run build --prefix site    # o `npm run example --prefix site`, a partir de 
 
 ## 7. Un release
 
+Un release le pone un tag a lo que `main` ya tiene y no hace ningún commit: primero, haz merge de
+`content/` y de los README de tu último build en `main`, con un pull request. Después, en `main`
+actualizado:
+
 ```bash
 uv run cv release --dry-run   # genera y verifica, no cambia nada
-uv run cv release             # pregunta y luego hace commit, tag, push y publica el release
+uv run cv release             # pregunta, crea y envía el tag, publica y borra los anteriores
 ```
 
 Un release es una versión de tu currículum: un tag con el nombre del momento del build
 (`20261217.081100.BRT`) y un release de GitHub con los PDF públicos. El sitio y el README enlazan
-los PDF del último release, así que hasta el primero esos enlaces dan 404. Consulta
-[release.es-419.md](release.es-419.md).
+los PDF del último release, el único que se conserva, así que hasta el primero esos enlaces dan 404.
+Consulta [release.es-419.md](release.es-419.md).
 
 ## El modelo de privacidad
 

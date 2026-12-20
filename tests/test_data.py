@@ -216,6 +216,32 @@ def test_forbidden_terms_match_whole_words(tmp_path: Path) -> None:
     ]
 
 
+def test_forbidden_term_across_a_line_break(tmp_path: Path) -> None:
+    def edit(d: dict[str, Any]) -> None:
+        bullet(d)["text"] += " Client: Umbrella\nCorp."
+
+    assert messages(run(tmp_path, edit, strict=False)) == [
+        "error: experience[acme-senior].bullets[migration].text: mentions forbidden term #1",
+    ]
+
+
+def test_topic_evidence_across_a_line_break(tmp_path: Path) -> None:
+    """A phrase wrapped inside one text proves a topic; two neighbours of a stack do not."""
+
+    def edit(d: dict[str, Any]) -> None:
+        bullet(d)["text"] += " Led a\nteam."
+        d["experience"][0]["stack"] += ["Blue", "Green"]
+        d["topics"]["data"] += [
+            {"topic": "Leadership", "evidence": "Led a team"},
+            {"topic": "Deploys", "evidence": "Blue Green"},
+        ]
+
+    assert [m for m in messages(run(tmp_path, edit, strict=False)) if m.startswith("error")] == [
+        "error: topics.data[Deploys]: its evidence 'Blue Green' is not in any bullet, stack, "
+        "skill or summary",
+    ]
+
+
 def test_topic_without_evidence(tmp_path: Path) -> None:
     def edit(d: dict[str, Any]) -> None:
         d["topics"]["data"] += ["Kafka", {"topic": "Leadership", "evidence": "Led a team"}]
@@ -299,6 +325,27 @@ def test_the_country_of_the_location_is_translated(tmp_path: Path) -> None:
     assert messages(run(tmp_path, translations={"es-419": edit})) == [
         "error: data.es-419.yml: identity.address.country: not translated"
     ]
+
+
+def test_the_other_countries_of_the_nationality_are_translated(tmp_path: Path) -> None:
+    """Only those that differ from the country of the address, which has its own key."""
+    sources = source_texts(load_data(EXAMPLE))
+    assert [k for k in sources if k[:2] == ("identity", "countries")] == [
+        ("identity", "countries", "Italy")
+    ]
+
+    def untranslated(t: dict[str, Any]) -> None:
+        del t["identity"]["countries"]
+
+    assert messages(run(tmp_path, translations={"pt-BR": untranslated})) == [
+        "error: data.pt-BR.yml: identity.countries.Italy: not translated"
+    ]
+
+    def home(d: dict[str, Any]) -> None:
+        d["identity"]["other_citizenships"] = ["United States"]
+
+    both = {"pt-BR": untranslated, "es-419": untranslated}
+    assert messages(run(tmp_path, home, translations=both)) == []
 
 
 def test_translation_file_missing_or_malformed(tmp_path: Path) -> None:

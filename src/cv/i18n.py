@@ -5,7 +5,7 @@ texts in another one, keyed by the ids of the items, in the same nesting:
       acme-senior:
         title: Engenheira de Dados Sênior
         bullets:
-          migration: Migrou ...
+          migration: Migrei ...
 """
 
 from __future__ import annotations
@@ -13,12 +13,20 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from cv.schema import CVData
+from cv.schema import CVData, Identity
 
 KeyPath = tuple[str, ...]
 
 
 LINKEDIN_ONLY: tuple[KeyPath, ...] = (("linkedin", "about"),)
+
+
+def country_keys(identity: Identity) -> dict[str, KeyPath]:
+    """The countries a resume writes, by name as typed -> key path. The one of the address is in
+    the public location; the others, only in --show nationality, are keyed by their name."""
+    others = [identity.birthplace.country, *identity.other_citizenships]
+    keys: dict[str, KeyPath] = {name: ("identity", "countries", name) for name in others}
+    return keys | {identity.address.country: ("identity", "address", "country")}
 
 
 def source_texts(data: CVData, linkedin: bool = True) -> dict[KeyPath, str]:
@@ -30,9 +38,10 @@ def source_texts(data: CVData, linkedin: bool = True) -> dict[KeyPath, str]:
     identity = data.identity
     for field in ("headline", "tagline", "pitch", "work_mode"):
         texts[("identity", field)] = getattr(identity, field)
-    # The country of the public location (Brazil, Brasil). City and state are names: never
-    # translated, like the rest of the address, which is private.
-    texts[("identity", "address", "country")] = identity.address.country
+    # Countries (Brazil, Brasil). City and state are names: never translated, like the rest of the
+    # address, which is private.
+    for name, key in country_keys(identity).items():
+        texts[key] = name
     for size in ("short", "medium", "extended"):
         texts[("summary", size)] = getattr(data.summary, size)
     for exp in data.experience:

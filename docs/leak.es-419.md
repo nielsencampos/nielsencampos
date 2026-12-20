@@ -32,7 +32,7 @@ solo los tres primeros caracteres.
 
 | Reglas | Dónde | Qué |
 |---|---|---|
-| personales | donde existe `data.yml` (la computadora del dueño) | los valores de `identity` que no son públicos: `email`; `phone`, por sus últimos siete dígitos con cualquier separador, para que coincida en cualquier formato; `address.street`; `address.postal_code`, con o sin separadores; `birth_date` como `YYYY-MM-DD`, con el día primero o el mes primero, con `-`, `/` o `.`. Y cada uno de los `settings.forbidden_terms`, como palabra completa, nombrado solo por su posición |
+| personales | donde existe `data.yml` (la computadora del dueño) | los valores de `identity` que no son públicos: `email`; `phone`, por sus últimos siete dígitos con cualquier separador, para que coincida en cualquier formato; `address.street`; `address.postal_code`, con o sin separadores; `birth_date` como `YYYY-MM-DD`, con el día primero o el mes primero, con `-`, `/` o `.`. Y cada uno de los `settings.forbidden_terms`, como palabra completa, nombrado solo por su posición. En la calle y en los términos prohibidos, un salto de línea entre dos palabras vale como un espacio, también cuando la línea siguiente empieza con `>`, `#` o `//` |
 | genéricas | en todas partes, también en el CI | cualquier cosa con forma de dirección de correo; un teléfono internacional (`+` y de 10 a 15 dígitos); un teléfono con el código de área entre paréntesis; `98765-4321`, que también es la forma de un ZIP+4 de Estados Unidos; un código postal brasileño (`06000-000`, `06.000-000`) |
 
 Un código postal estadounidense de cinco dígitos solos no es una regla genérica: demasiados números

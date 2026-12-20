@@ -24,9 +24,10 @@ Em cada língua:
 
 Certificações expiradas levam uma marca `expired`, e os tópicos primários e secundários a do seu
 nível. Os logotipos de produtos são marcas dos seus donos e só identificam o produto; as páginas
-com logotipos dizem isso numa nota curta. Os títulos de seção e essas marcas são as palavras do build
-(`content/<lang>/labels.json`, do `src/cv/labels.py`); as poucas palavras que só o site escreve
-("Baixar PDF", os nomes dos tamanhos) ficam no `site/words.mjs`.
+com logotipos dizem isso numa nota curta. Os títulos de seção, a marca `expired`, "Baixar PDF" e
+os nomes dos tamanhos são as palavras do build (`content/<lang>/labels.json`, do
+`src/cv/labels.py`); as poucas palavras que só o site escreve ("Outros tamanhos", "Saiba mais", os
+nomes dos níveis) ficam no `site/words.mjs`.
 
 As línguas são as do `cv.toml`, na ordem dele, que o `cv build` escreve em `content/languages.json`: a primeira
 é a raiz do site.
