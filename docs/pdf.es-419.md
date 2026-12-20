@@ -32,7 +32,7 @@ campo (`src/cv/private.py`):
 | `address` | el barrio antes de la ciudad, el estado y el país; la calle, el número, el complemento y el código postal quedan ocultos |
 | `address-full` | la dirección completa, en el orden de su país (Brasil, Estados Unidos o un orden genérico), con el código postal en el formato de cada país (`06000-000`, `62701-1234`) |
 | `age` | la edad en la fecha del build, calculada a partir de `birth_date` |
-| `nationality` | el país de `birthplace` más `other_citizenships` |
+| `nationality` | el país de `birthplace` más `other_citizenships`. En un currículum traducido, un país igual a `identity.address.country` usa la traducción de ese campo; cualquier otro país usa `identity.countries.<país>` del archivo de traducción |
 | `photo` | `identity.photo` (relativa a la carpeta de `data.yml`) arriba a la derecha. Apagada por defecto: muchos empleos internacionales y muchos ATS prefieren que no haya foto |
 | `education-dates` | el inicio y el fin de cada título (si no, nunca aparece el año de graduación) |
 | `grade` | la nota de cada título que la tenga |

@@ -8,6 +8,7 @@ have. Each option fills exactly one field of Shown.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from datetime import date
 from pathlib import Path
 from typing import Literal, get_args
@@ -131,16 +132,18 @@ def shown(
     lang: str,
     build_date: date,
     base: Path,
-    country: str | None = None,
+    countries: Mapping[str, str] | None = None,
 ) -> Shown:
     """The fields asked for, and only those. base: the folder of data.yml, where the photo path
-    starts. country: the country of the address in this language (identity.address.country of
-    its translation), as the public location writes it; None: as in data.yml."""
+    starts. countries: each country of identity as typed -> its name in this language
+    (i18n.country_keys); None: as in data.yml."""
     unknown = set(show) - set(SHOW_OPTIONS)
     if unknown:
         raise BuildError(f"--show: unknown option(s) {', '.join(sorted(unknown))}")
     words = labels(lang)
     who = data.identity
+    named = countries or {}
+    country = named.get(who.address.country, who.address.country)
     fields: dict[str, object] = {}
     if "email" in show:
         fields["email"] = who.email
@@ -148,14 +151,14 @@ def shown(
         fields["phone"] = format_phone(who.phone)
     if "address" in show:
         a = who.address
-        fields["address"] = f"{a.neighborhood}, {a.city}, {a.state}, {country or a.country}"
+        fields["address"] = f"{a.neighborhood}, {a.city}, {a.state}, {country}"
     if "address-full" in show:
         fields["address_full"] = format_address(who.address, country)
     if "age" in show:
         fields["age"] = words.age.format(years=age_on(who.birth_date, build_date))
     if "nationality" in show:
-        countries = [who.birthplace.country, *who.other_citizenships]
-        fields["nationality"] = ", ".join(dict.fromkeys(countries))
+        names = [who.birthplace.country, *who.other_citizenships]
+        fields["nationality"] = ", ".join(dict.fromkeys(named.get(name, name) for name in names))
     if "photo" in show:
         photo = (base / who.photo).resolve()
         if not photo.is_file():

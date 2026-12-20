@@ -327,6 +327,27 @@ def test_the_country_of_the_location_is_translated(tmp_path: Path) -> None:
     ]
 
 
+def test_the_other_countries_of_the_nationality_are_translated(tmp_path: Path) -> None:
+    """Only those that differ from the country of the address, which has its own key."""
+    sources = source_texts(load_data(EXAMPLE))
+    assert [k for k in sources if k[:2] == ("identity", "countries")] == [
+        ("identity", "countries", "Italy")
+    ]
+
+    def untranslated(t: dict[str, Any]) -> None:
+        del t["identity"]["countries"]
+
+    assert messages(run(tmp_path, translations={"pt-BR": untranslated})) == [
+        "error: data.pt-BR.yml: identity.countries.Italy: not translated"
+    ]
+
+    def home(d: dict[str, Any]) -> None:
+        d["identity"]["other_citizenships"] = ["United States"]
+
+    both = {"pt-BR": untranslated, "es-419": untranslated}
+    assert messages(run(tmp_path, home, translations=both)) == []
+
+
 def test_translation_file_missing_or_malformed(tmp_path: Path) -> None:
     path = write(tmp_path)
     translation_file(path, "pt-BR").unlink()

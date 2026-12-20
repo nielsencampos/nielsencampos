@@ -90,7 +90,9 @@ propio archivo, `data.<lang>.yml`, con los mismos textos identificados por el `i
 elementos, con el mismo anidamiento. Los nombres (empresas, escuelas, productos, tecnologías) se
 escriben una sola vez, en `data.yml`, y nunca se traducen. De la dirección, solo se traduce el país
 de la ubicación pública (`identity.address.country`); la ciudad y el estado son nombres, escritos
-como en `data.yml`.
+como en `data.yml`. Un país de `birthplace` o de `other_citizenships` distinto de ese se traduce por
+su nombre tal como está en `data.yml` (`identity.countries.Italy: Italia`); solo lo escribe
+`--show nationality`.
 
 ```yaml
 experience:

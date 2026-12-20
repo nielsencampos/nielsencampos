@@ -6,6 +6,8 @@ identity:
   work_mode: Remoto
   address:
     country: Estados Unidos
+  countries:
+    Italy: Itália
 summary:
   short: Engenheiro de Dados com 8 anos construindo pipelines em Python e SQL na AWS e no Snowflake.
   medium: >-

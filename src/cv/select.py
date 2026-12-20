@@ -4,7 +4,7 @@ Given a size, optional tags, a language, a channel and the build date, select() 
 translates them, writes the dates and computes what is computed at build (certification expiry).
 What comes out is a Resume: public data only. No field of identity outside
 PUBLIC_IDENTITY_FIELDS can reach it, because PublicIdentity has no place for one; the private
-fields chosen with --show come in Phase 3, next to the Resume, never inside it.
+fields chosen with --show are in cv.private.Shown, next to the Resume, never inside it.
 
 Rules:
 - bullets, content and interests by sizes; bullets also by tags (any tag in common);

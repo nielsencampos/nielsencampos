@@ -22,8 +22,9 @@ not a word-for-word copy of the English, and never a different fact.
   owner runs this skill in their own session. Never read backups or other
   copies (`data.old.yml`, `*.bak`).
 - The translated `identity` fields are only `headline`, `tagline`, `pitch`,
-  `work_mode` and `address.country` (the public location's country). Read
-  from the line `summary:` on, plus those five. Never print, quote or
+  `work_mode`, `address.country` (the public location's country) and
+  `countries` (private: the owner writes it, see `OWNER` below). Read
+  from the line `summary:` on, plus the first five. Never print, quote or
   translate the other `identity` fields (the rest of the address is private).
 - Never write a `settings.forbidden_terms` entry in a translation
   (`cv validate` checks the translations too), and never print the list.
@@ -57,16 +58,24 @@ for lang in config.translations:
     path = i18n.translation_file(main, lang)
     done = i18n.flatten(read_yaml(path)) if path.exists() else {}
     for key, text in source.items():
-        if key not in done:
+        if key[:2] == ("identity", "countries"):  # private: never print the country
+            if key not in done:
+                print(f"{lang} OWNER    identity.countries")
+        elif key not in done:
             print(f"{lang} MISSING  {i18n.dotted(key)}")
         elif digits(text) != digits(done[key]):
             print(f"{lang} NUMBERS  {i18n.dotted(key)}")
     for key in sorted(done.keys() - source.keys() - set(i18n.LINKEDIN_ONLY)):
-        print(f"{lang} LEFTOVER {i18n.dotted(key)}")
+        private = key[:2] == ("identity", "countries")
+        print(f"{lang} LEFTOVER {i18n.dotted(key[:2] if private else key)}")
 EOF
 ```
 
 - `MISSING`: translate it.
+- `OWNER`: a country of `birthplace` or `other_citizenships` with no
+  translation. Ask the owner to add it to the translation file, under
+  `identity.countries`, by its name in `data.yml`; do not ask which it is.
+  Until then `cv validate` names the country: have the owner run it.
 - `NUMBERS`: the numbers differ from the English (the English changed, or the
   translation is wrong): translate it again from the English.
 - `LEFTOVER`: the item was renamed or removed in `data.yml`. Ask before

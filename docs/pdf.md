@@ -31,7 +31,7 @@ field (`src/cv/private.py`):
 | `address` | the neighborhood before city, state and country; street, number, complement and postal code stay hidden |
 | `address-full` | the whole address, in the order of its country (Brazil, United States, or a generic order), postal code formatted per country (`06000-000`, `62701-1234`) |
 | `age` | the age on the build date, computed from `birth_date` |
-| `nationality` | the country of `birthplace` plus `other_citizenships` |
+| `nationality` | the country of `birthplace` plus `other_citizenships`. In a translated resume, a country equal to `identity.address.country` uses the translation of that field; any other country uses `identity.countries.<country>` of the translation file |
 | `photo` | `identity.photo` (relative to the folder of `data.yml`) at the top right. Off by default: many international jobs and ATS prefer none |
 | `education-dates` | the start and end of each degree (never the graduation year otherwise) |
 | `grade` | the grade of each degree that has one |

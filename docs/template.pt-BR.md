@@ -89,6 +89,8 @@ O `data.yml` é escrito na primeira língua do `cv.toml`. Cada outra língua tem
 Nomes (empresas, escolas, produtos, tecnologias) são escritos uma vez só, no `data.yml`, e nunca
 são traduzidos. Do endereço, só o país da localização pública é traduzido
 (`identity.address.country`); a cidade e o estado são nomes, escritos como no `data.yml`.
+Um país do `birthplace` ou das `other_citizenships` diferente dele é traduzido pelo nome escrito no
+`data.yml` (`identity.countries.Italy: Itália`); só o `--show nationality` o escreve.
 
 ```yaml
 experience:

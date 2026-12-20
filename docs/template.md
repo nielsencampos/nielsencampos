@@ -85,6 +85,8 @@ The photo is public: put it in `assets/photo.png` and set `identity.photo: asset
 Names (companies, schools, products, technologies) are written once, in `data.yml`, and are never
 translated. Of the address, only the country of the public location is translated
 (`identity.address.country`); the city and the state are names, written as in `data.yml`.
+A country of `birthplace` or `other_citizenships` that differs from it is translated under its name as
+typed in `data.yml` (`identity.countries.Italy: Itália`); only `--show nationality` writes it.
 
 ```yaml
 experience:
