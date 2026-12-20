@@ -83,4 +83,4 @@ Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
 
 <sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
 
-<sub>Version 20261218.082115.BRT</sub>
+<sub>Version 20261219.213502.BRT</sub>

@@ -18,7 +18,7 @@ Como Data Platform Engineer con más de 20 años en tecnología, he dedicado los
 
 feb 2025 – nov 2026 · Remoto (clientes en EE. UU.)
 
-- Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.
+- Lideré la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.
 
 ### Ingeniero de Datos · phData
 
@@ -28,14 +28,14 @@ ene 2024 – ene 2025 · Remoto (clientes en EE. UU.)
 
 dic 2022 – ene 2024 · Remoto, Brasil
 
-- Mantuvo las cotizaciones en hasta 5 segundos en picos de millones de mensajes por minuto en la hora pico de la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.
+- Mantuve las cotizaciones en hasta 5 segundos en picos de millones de mensajes por minuto en la hora pico de la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.
 
 ### Data Platform Engineer y Tech Lead · Ânima Educação
 
 dic 2021 – nov 2022 · Brasil
 
-- Lideró como tech lead un equipo de 8–9 ingenieros que construyó desde cero la plataforma de datos de Ânima en la nube, acelerando las respuestas a las preguntas del negocio.
-- Integró 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.
+- Lideré como tech lead un equipo de 8–9 ingenieros que construyó desde cero la plataforma de datos de Ânima en la nube, acelerando las respuestas a las preguntas del negocio.
+- Integré 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.
 
 ### Ingeniero de Software · AgileThought
 
@@ -43,7 +43,7 @@ nov 2020 – oct 2021 · Brasil
 
 Cliente: Santander
 
-- Construyó en Python el primer motor Spark en un clúster Cloudera on-premises para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.
+- Construí en Python el primer motor Spark en un clúster Cloudera on-premises para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.
 
 ### Ingeniero de Big Data (freelance) · Independent
 
@@ -83,4 +83,4 @@ Portugués (Nativo) · Inglés (C1) · Español (Básico) · Japonés (Elemental
 
 <sub>Este currículum está hecho como código. [Haz el tuyo a partir de este repositorio](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.es-419.md).</sub>
 
-<sub>Versión 20261218.082115.BRT</sub>
+<sub>Versión 20261219.213502.BRT</sub>

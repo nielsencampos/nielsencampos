@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261218.082115.BRT",
+  "version": "20261219.213502.BRT",
   "lang": "es-419",
   "size": "short",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-18",
+  "build_date": "2026-12-19",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidad de producto, trato directo con el cliente, documentación primero",
@@ -45,7 +45,7 @@
       "bullets": [
         {
           "id": "db2-migration",
-          "text": "Lideró la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.",
+          "text": "Lideré la migración de ~250 objetos de IBM Db2 y Fortra Sequel ViewPoint a Snowflake en 4 meses para un cliente de EE. UU., en un equipo de 3, traduciéndolos con agentes de IA (Snowflake Cortex Code con modelos de Anthropic) a los modelos del cliente; primeros reportes en la 3.ª semana, calificación 10/10.",
           "tags": [
             "architect",
             "analytics",
@@ -102,7 +102,7 @@
       "bullets": [
         {
           "id": "b3-latency",
-          "text": "Mantuvo las cotizaciones en hasta 5 segundos en picos de millones de mensajes por minuto en la hora pico de la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.",
+          "text": "Mantuve las cotizaciones en hasta 5 segundos en picos de millones de mensajes por minuto en la hora pico de la bolsa, con autoscaling de MSK y un supervisor propio (Python y React, en una EC2) que reiniciaba todo feed detenido por 5 minutos.",
           "tags": [
             "backend",
             "architect"
@@ -132,7 +132,7 @@
       "bullets": [
         {
           "id": "tech-lead",
-          "text": "Lideró como tech lead un equipo de 8–9 ingenieros que construyó desde cero la plataforma de datos de Ânima en la nube, acelerando las respuestas a las preguntas del negocio.",
+          "text": "Lideré como tech lead un equipo de 8–9 ingenieros que construyó desde cero la plataforma de datos de Ânima en la nube, acelerando las respuestas a las preguntas del negocio.",
           "tags": [
             "architect",
             "fde",
@@ -142,7 +142,7 @@
         },
         {
           "id": "platform",
-          "text": "Integró 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.",
+          "text": "Integré 80 fuentes de datos (la mayoría Oracle, algunas SQL Server) en una plataforma diseñada con Airflow, Amazon S3, Databricks y Snowflake, con controles de calidad entre todas las capas.",
           "tags": [
             "architect",
             "analytics"
@@ -169,7 +169,7 @@
       "bullets": [
         {
           "id": "spark-engine",
-          "text": "Construyó en Python el primer motor Spark en un clúster Cloudera on-premises para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.",
+          "text": "Construí en Python el primer motor Spark en un clúster Cloudera on-premises para un producto confidencial de Santander: todas sus transformaciones de datos en 10 minutos, en un entorno bancario restringido, programado con Control-M.",
           "tags": [
             "backend",
             "analytics"
