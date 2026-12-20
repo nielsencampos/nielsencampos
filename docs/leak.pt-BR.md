@@ -32,7 +32,7 @@ três primeiros caracteres.
 
 | Regras | Onde | O quê |
 |---|---|---|
-| pessoais | onde o `data.yml` existe (o computador do dono) | os valores da `identity` que não são públicos: `email`; `phone`, pelos sete últimos dígitos com quaisquer separadores, para que todo formato bata; `address.street`; `address.postal_code`, com ou sem separadores; `birth_date` como `YYYY-MM-DD`, com o dia ou o mês primeiro, com `-`, `/` ou `.`. E cada um dos `settings.forbidden_terms`, como palavra inteira, citado só pela sua posição |
+| pessoais | onde o `data.yml` existe (o computador do dono) | os valores da `identity` que não são públicos: `email`; `phone`, pelos sete últimos dígitos com quaisquer separadores, para que todo formato bata; `address.street`; `address.postal_code`, com ou sem separadores; `birth_date` como `YYYY-MM-DD`, com o dia ou o mês primeiro, com `-`, `/` ou `.`. E cada um dos `settings.forbidden_terms`, como palavra inteira, citado só pela sua posição. Na rua e nos termos proibidos, uma quebra de linha entre duas palavras vale como um espaço, mesmo quando a linha seguinte começa com `>`, `#` ou `//` |
 | genéricas | em todo lugar, inclusive no CI | qualquer coisa com cara de e-mail; um telefone internacional (`+` e de 10 a 15 dígitos); um telefone com o DDD entre parênteses; `98765-4321`, que também é o formato de um ZIP+4 dos Estados Unidos; um CEP brasileiro (`06000-000`, `06.000-000`) |
 
 Um CEP americano só com cinco dígitos não é uma regra genérica: números demais têm esse formato. A

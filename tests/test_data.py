@@ -216,6 +216,32 @@ def test_forbidden_terms_match_whole_words(tmp_path: Path) -> None:
     ]
 
 
+def test_forbidden_term_across_a_line_break(tmp_path: Path) -> None:
+    def edit(d: dict[str, Any]) -> None:
+        bullet(d)["text"] += " Client: Umbrella\nCorp."
+
+    assert messages(run(tmp_path, edit, strict=False)) == [
+        "error: experience[acme-senior].bullets[migration].text: mentions forbidden term #1",
+    ]
+
+
+def test_topic_evidence_across_a_line_break(tmp_path: Path) -> None:
+    """A phrase wrapped inside one text proves a topic; two neighbours of a stack do not."""
+
+    def edit(d: dict[str, Any]) -> None:
+        bullet(d)["text"] += " Led a\nteam."
+        d["experience"][0]["stack"] += ["Blue", "Green"]
+        d["topics"]["data"] += [
+            {"topic": "Leadership", "evidence": "Led a team"},
+            {"topic": "Deploys", "evidence": "Blue Green"},
+        ]
+
+    assert [m for m in messages(run(tmp_path, edit, strict=False)) if m.startswith("error")] == [
+        "error: topics.data[Deploys]: its evidence 'Blue Green' is not in any bullet, stack, "
+        "skill or summary",
+    ]
+
+
 def test_topic_without_evidence(tmp_path: Path) -> None:
     def edit(d: dict[str, Any]) -> None:
         d["topics"]["data"] += ["Kafka", {"topic": "Leadership", "evidence": "Led a team"}]

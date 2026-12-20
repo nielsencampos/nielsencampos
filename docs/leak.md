@@ -31,7 +31,7 @@ first three characters only.
 
 | Rules | Where | What |
 |---|---|---|
-| personal | where `data.yml` exists (the owner's computer) | the values of `identity` that are not public: `email`; `phone`, by its last seven digits with any separators, so every format matches; `address.street`; `address.postal_code`, with or without separators; `birth_date` as `YYYY-MM-DD`, day first or month first, with `-`, `/` or `.`. And every `settings.forbidden_terms`, as a whole word, named by its position only |
+| personal | where `data.yml` exists (the owner's computer) | the values of `identity` that are not public: `email`; `phone`, by its last seven digits with any separators, so every format matches; `address.street`; `address.postal_code`, with or without separators; `birth_date` as `YYYY-MM-DD`, day first or month first, with `-`, `/` or `.`. And every `settings.forbidden_terms`, as a whole word, named by its position only. In the street and the forbidden terms, a line break between two words counts as a space, also when the next line starts with `>`, `#` or `//` |
 | generic | everywhere, CI included | anything shaped like an e-mail address; an international phone (`+` and 10 to 15 digits); a phone with its area code in brackets; `98765-4321`, which is also the shape of a US ZIP+4; a Brazilian postal code (`06000-000`, `06.000-000`) |
 
 A US postal code of five digits alone is not a generic rule: too many numbers have that shape. The

@@ -20,9 +20,20 @@ class Problem:
         return f"{self.level}: {self.where}: {self.message}"
 
 
+# Between two words of a phrase: any whitespace, and after a line break also what starts a quoted or
+# commented line (>, #, //). Not - or *: they start the next item of a list.
+_GAP = r"(?:\s+|[^\S\n]*(?:\n(?:[^\S\n]|[>#/])*)+)"
+
+
+def phrase(term: str) -> re.Pattern[str]:
+    """The term as a whole word or phrase, case ignored: "Go" is in "Python or Go", not "Google".
+    Wrapped text counts: a line break between two words is as good as a space."""
+    words = _GAP.join(map(re.escape, term.split()))
+    return re.compile(rf"(?<!\w){words}(?!\w)", re.IGNORECASE)
+
+
 def mentions(text: str, term: str) -> bool:
-    """The term as a whole word or phrase, case ignored: "Go" is in "Python or Go", not "Google"."""
-    return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, re.IGNORECASE) is not None
+    return phrase(term).search(text) is not None
 
 
 def evidence_corpus(
@@ -51,7 +62,8 @@ def evidence_corpus(
         parts.append(edu.degree)
     parts += [c.name for c in data.certifications]
     parts += [s.name for group in data.skills.values() for s in group]
-    return "\n".join(parts)
+    # Not a whitespace: a phrase must be in one text, not in two neighbours of a stack.
+    return "\0".join(parts)
 
 
 def proved(topic: Topic, corpus: str) -> bool:
