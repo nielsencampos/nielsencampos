@@ -329,7 +329,7 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "phonenumbers", specifier = ">=9.0.45" },
     { name = "pydantic", specifier = ">=2.10.0" },
-    { name = "pypdf", specifier = ">=7.4.1" },
+    { name = "pypdf", specifier = ">=7.4.2" },
     { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "tzdata", specifier = ">=2026.6" },
     { name = "weasyprint", specifier = ">=70.0" },
@@ -345,7 +345,7 @@ dev = [
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "pytest-cov", specifier = ">=5.0.0" },
     { name = "ruff", specifier = ">=0.9.0" },
-    { name = "types-pyyaml", specifier = ">=6.0.12" },
+    { name = "types-pyyaml", specifier = ">=6.0.12.20261220" },
 ]
 
 [[package]]
@@ -812,11 +812,11 @@ wheels = [
 
 [[package]]
 name = "pypdf"
-version = "7.4.1"
+version = "7.4.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a3/55/7918ddc750266280cd85ed9d059f429e1130fd4e40b33641217e05b211c0/pypdf-7.4.1.tar.gz", hash = "sha256:b4bea2fabd23f45eb2857fa96260314b8303e65d9d2e616b73f7ab81147724b8", size = 7299631, upload-time = "2026-12-17T14:23:33.751Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/eb/29d0fc2724ebf0d78be78e6d3f48b2eb3bb44440136b666a0becc2ce99b9/pypdf-7.4.2.tar.gz", hash = "sha256:f1051628b0743fbbb547b7d2a2cfac8a66dafd038605502b8a0f5fd815ce9f59", size = 7301874, upload-time = "2026-12-19T09:25:11.256Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/98/7f/2652eb83be862f3486bbebd884f1a5418ee3cc8f771247348b3874548811/pypdf-7.4.1-py3-none-any.whl", hash = "sha256:0704ea479dc0c794e559dfc90fa0855abf13b92dc3a8c67ceef09b77b822391a", size = 440882, upload-time = "2026-12-17T14:23:31.906Z" },
+    { url = "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl", hash = "sha256:50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7", size = 441183, upload-time = "2026-12-19T09:25:08.781Z" },
 ]
 
 [[package]]
@@ -988,11 +988,11 @@ wheels = [
 
 [[package]]
 name = "types-pyyaml"
-version = "6.0.12.20261217"
+version = "6.0.12.20261220"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9a/37/1e224390143c8abdfba444586e5f393b237aea10ae2811316d02ee108b7d/types_pyyaml-6.0.12.20261217.tar.gz", hash = "sha256:34474947c7dde601b2afef65857add97b9abd5a3f22b84b57202aa5449db892f", size = 19390, upload-time = "2026-12-17T07:51:55.656Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a8/15/2448ba21f33c8a1b1eef7fdc2626dee3064bf46c0d285def28b110db4b8e/types_pyyaml-6.0.12.20261220.tar.gz", hash = "sha256:3b04312cb013424b07765f8ab386cd26b5e2b7f22026afe2ea74e3992726067e", size = 19436, upload-time = "2026-12-20T07:17:30.204Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/59/bbfe6fc3205ac9bdd33ccf4814ad076e756aedd603bb9bf3454db4c32cfe/types_pyyaml-6.0.12.20261217-py3-none-any.whl", hash = "sha256:046572601c2bbc19561b8dbc9f9c1fdc3e8c560230f9b36f10c1dcc00e50731d", size = 21488, upload-time = "2026-12-17T07:51:54.898Z" },
+    { url = "https://files.pythonhosted.org/packages/36/78/3c3a46c49bddee9391e86f327088e5a052f188d47f92b5e1b91a7f82ab3f/types_pyyaml-6.0.12.20261220-py3-none-any.whl", hash = "sha256:d64bf06d1c034cfbf3c9abebefdb3df3432511e21703a2225322b1d7f973feee", size = 21498, upload-time = "2026-12-20T07:17:29.359Z" },
 ]
 
 [[package]]
