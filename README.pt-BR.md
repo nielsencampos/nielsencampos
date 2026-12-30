@@ -83,4 +83,4 @@ Português (Nativo) · Inglês (C1) · Espanhol (Básico) · Japonês (Elementar
 
 <sub>Este currículo é feito como código. [Faça o seu a partir deste repositório](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.pt-BR.md).</sub>
 
-<sub>Versão 20261219.213502.BRT</sub>
+<sub>Versão 20261230.095356.BRT</sub>

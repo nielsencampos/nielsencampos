@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261219.213502.BRT",
+  "version": "20261230.095356.BRT",
   "lang": "es-419",
   "size": "medium",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-19",
+  "build_date": "2026-12-30",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidad de producto, trato directo con el cliente, documentación primero",
@@ -305,6 +305,44 @@
   ],
   "projects": [
     {
+      "id": "rattle-streaming-poc",
+      "name": "Rattle Streaming PoC",
+      "url": "https://nielsencampos.github.io/rattle-streaming-poc/",
+      "version": "v0.5.0",
+      "start": "dic 2026",
+      "end": "actualidad",
+      "dates": "dic 2026 – actualidad",
+      "stack": [
+        "Rattle",
+        "Go",
+        "Python",
+        "Kafka",
+        "PostgreSQL",
+        "MCP",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "bullets": [
+        {
+          "id": "consumers",
+          "text": "Construí, como prueba de concepto, un pipeline de streaming de Kafka a PostgreSQL que procesó 4.937.093 registros reales de sismos sin perder ni repetir ninguno en 9 ejecuciones; núcleo en Rattle, el lenguaje con verificación formal de Anthropic.",
+          "tags": [
+            "architect",
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "query-plans",
+          "text": "Aumenté cerca de un 50% el rendimiento de tres consumidores (de ~2.300 a ~3.400–3.600 eventos/s) al descubrir que PostgreSQL replanificaba ~98% de las llamadas y forzar planes genéricos.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dummy-user-manager",
       "name": "Dummy User Manager",
       "url": "https://nielsencampos.github.io/dummy-user-manager/",
@@ -334,14 +372,6 @@
           ]
         },
         {
-          "id": "security",
-          "text": "Seguridad probada de extremo a extremo: verificación de contraseñas filtradas mediante k-anonymity, ninguna credencial filtrada en logs o respuestas, y network policies de Kubernetes probadas desde dentro del clúster.",
-          "tags": [
-            "backend",
-            "architect"
-          ]
-        },
-        {
           "id": "coverage",
           "text": "Cobertura exigida en el CI de 97%+ (Python) y 95%+ (Go) sobre bases de datos reales, además de QA con Playwright.",
           "tags": [
@@ -354,29 +384,38 @@
       "id": "lotofacil",
       "name": "Lotofácil Data Pipeline",
       "url": "https://nielsencampos.github.io/lotofacil/",
-      "version": "v2.1.1",
+      "version": "v3.0.1",
       "start": "sep 2026",
       "end": "actualidad",
       "dates": "sep 2026 – actualidad",
       "stack": [
         "Python",
         "dbt",
-        "PostgreSQL",
+        "DuckDB",
         "MCP",
         "Docker"
       ],
       "bullets": [
         {
           "id": "medallion",
-          "text": "Pipeline medallion (JSON en bruto, bronze, silver en star schema, gold) sobre 3.854 sorteos, reconstruible desde los archivos en bruto, con pruebas dbt en todas las capas y un reporte estadístico en tres idiomas generado offline.",
+          "text": "Pipeline medallion (JSON en bruto, bronze, silver en star schema, gold) sobre 3.861 sorteos, reconstruible desde los archivos en bruto, con pruebas dbt en todas las capas y un reporte estadístico en tres idiomas generado offline.",
           "tags": [
             "analytics",
             "architect"
           ]
         },
         {
+          "id": "duckdb",
+          "text": "Reduje dbt run de 46,9 s a 6,5 s al migrar de PostgreSQL a DuckDB: 24 tablas idénticas, sin servidor.",
+          "tags": [
+            "analytics",
+            "architect",
+            "backend"
+          ]
+        },
+        {
           "id": "mcp",
-          "text": "Servidor MCP de solo lectura para asistentes de IA, mediante un rol dedicado en la base de datos, distribuido en Docker.",
+          "text": "Servidor MCP de solo lectura para asistentes de IA, con límite de 5 s por consulta SQL libre, en Docker.",
           "tags": [
             "fde",
             "backend"
@@ -645,6 +684,11 @@
         "topic": "Data Migration",
         "slug": "data-migration",
         "tier": null
+      },
+      {
+        "topic": "Data Streaming",
+        "slug": "data-streaming",
+        "tier": null
       }
     ],
     "python_backend": [
@@ -686,6 +730,11 @@
       {
         "topic": "Go",
         "slug": "go",
+        "tier": null
+      },
+      {
+        "topic": "Formal Verification",
+        "slug": "formal-verification",
         "tier": null
       }
     ],
@@ -797,6 +846,11 @@
       {
         "topic": "AI Agents",
         "slug": "ai-agents",
+        "tier": null
+      },
+      {
+        "topic": "AI-Assisted Development",
+        "slug": "ai-assisted-development",
         "tier": null
       },
       {
