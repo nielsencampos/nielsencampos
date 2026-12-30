@@ -82,7 +82,7 @@ The photo is public: put it in `assets/photo.png` and set `identity.photo: asset
 
 `data.yml` is written in the first language of `cv.toml`. Each other language has its own file,
 `data.<lang>.yml`, with the same texts keyed by the ids of the items, in the same nesting.
-Names (companies, schools, products, technologies) are written once, in `data.yml`, and are never
+Names (companies, schools, products, technologies) are written once, in `data.yml`, and are not
 translated. Of the address, only the country of the public location is translated
 (`identity.address.country`); the city and the state are names, written as in `data.yml`.
 A country of `birthplace` or `other_citizenships` that differs from it is translated under its name as
@@ -94,6 +94,17 @@ experience:
     title: Engenheira de Dados Sênior
     bullets:
       migration: Migrei 120 relatórios ...
+```
+
+A name that is really a description may be translated too, if you want: the company of an experience
+and a skill, by its name as typed in `data.yml`. Without it, they stay as in `data.yml`.
+
+```yaml
+experience:
+  freelance:
+    company: Autônomo
+skills:
+  AI agents: agentes de IA
 ```
 
 ## 3. The settings: `cv.toml`

@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 import yaml
 
+from cv.build import prepare, resume
 from cv.cli import main
 from cv.config import Config, load_config
 from cv.i18n import flatten, source_texts, translation_file
@@ -346,6 +347,31 @@ def test_the_other_countries_of_the_nationality_are_translated(tmp_path: Path) -
 
     both = {"pt-BR": untranslated, "es-419": untranslated}
     assert messages(run(tmp_path, home, translations=both)) == []
+
+
+def test_a_company_and_a_skill_may_be_translated(tmp_path: Path) -> None:
+    """Optional: the example translates none and is valid. A key of no item is still an error."""
+
+    def edit(t: dict[str, Any]) -> None:
+        t["experience"]["globex"]["company"] = "Autônomo"
+        t["skills"] = {"Python": "Píton"}
+
+    assert messages(run(tmp_path, translations={"pt-BR": edit})) == []
+    src = prepare(tmp_path / "data.yml", CONFIG)
+    translated = resume(src, size="extended", lang="pt-BR")
+    assert "Autônomo" in [e.company for e in translated.experience]
+    assert [s.name for s in translated.skills["languages"]] == ["Píton", "SQL"]
+    for lang in ("en", "es-419"):
+        other = resume(src, size="extended", lang=lang)
+        assert "Autônomo" not in [e.company for e in other.experience]
+        assert other.skills["languages"][0].name == "Python"
+
+    def unknown(t: dict[str, Any]) -> None:
+        t["skills"] = {"COBOL": "COBOL"}
+
+    assert messages(run(tmp_path, translations={"pt-BR": unknown})) == [
+        "error: data.pt-BR.yml: skills.COBOL: not in the main file (renamed or removed?)"
+    ]
 
 
 def test_translation_file_missing_or_malformed(tmp_path: Path) -> None:

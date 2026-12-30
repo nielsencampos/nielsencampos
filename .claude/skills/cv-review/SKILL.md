@@ -89,7 +89,7 @@ the pitch, `linkedin.about`, the interests and the `content` descriptions:
    number claimed in two places with different values.
 7. **Translations:** a pt-BR or es-419 text whose numbers, names or dates
    differ from the English one, or a name that was translated (company,
-   product, technology).
+   product, technology; not a description, such as "AI agents").
 8. **Third person:** a text that speaks of the owner as someone else, in any
    language: "plays keys" (should be "play keys"), `Migrou` (`Migrei`),
    `Migró` (`Migré`). Check every verb of the owner in the sentence. A verb

@@ -86,7 +86,7 @@ A foto é pública: coloque-a em `assets/photo.png` e defina `identity.photo: as
 
 O `data.yml` é escrito na primeira língua do `cv.toml`. Cada outra língua tem o seu arquivo,
 `data.<lang>.yml`, com os mesmos textos indexados pelos ids dos itens, no mesmo aninhamento.
-Nomes (empresas, escolas, produtos, tecnologias) são escritos uma vez só, no `data.yml`, e nunca
+Nomes (empresas, escolas, produtos, tecnologias) são escritos uma vez só, no `data.yml`, e não
 são traduzidos. Do endereço, só o país da localização pública é traduzido
 (`identity.address.country`); a cidade e o estado são nomes, escritos como no `data.yml`.
 Um país do `birthplace` ou das `other_citizenships` diferente dele é traduzido pelo nome escrito no
@@ -98,6 +98,17 @@ experience:
     title: Engenheira de Dados Sênior
     bullets:
       migration: Migrei 120 relatórios ...
+```
+
+Um nome que é só uma descrição também pode ser traduzido, se você quiser: a empresa de uma
+experiência e uma habilidade, pelo nome escrito no `data.yml`. Sem isso, ficam como no `data.yml`.
+
+```yaml
+experience:
+  freelance:
+    company: Autônomo
+skills:
+  AI agents: agentes de IA
 ```
 
 ## 3. As configurações: `cv.toml`

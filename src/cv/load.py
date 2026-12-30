@@ -97,13 +97,14 @@ def check_translation(
         return [Problem("error", path.name, str(error))]
     source = i18n.source_texts(data, linkedin)
     # A LinkedIn-only text may stay in a language without LinkedIn texts: it is only not used.
+    allowed = {*i18n.LINKEDIN_ONLY, *i18n.optional_texts(data)}
     problems = [
         Problem(
             "error",
             f"{path.name}: {i18n.dotted(key)}",
             "not in the main file (renamed or removed?)",
         )
-        for key in translated.keys() - source.keys() - set(i18n.LINKEDIN_ONLY)
+        for key in translated.keys() - source.keys() - allowed
     ]
     problems += [
         Problem(level, f"{path.name}: {i18n.dotted(key)}", "not translated")
