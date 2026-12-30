@@ -73,7 +73,7 @@ Mar 2015 – Jun 2017 · São Paulo, Brazil
 
 ## Certifications
 
-- SnowPro Advanced: Data Engineer · Snowflake · Dec 2024 (valid through Dec 2026)
+- SnowPro Advanced: Data Engineer · Snowflake · Dec 2024 (expired Dec 2026)
 
 ## Languages
 
@@ -83,4 +83,4 @@ Portuguese (Native) · English (C1) · Spanish (Basic) · Japanese (Elementary)
 
 <sub>This resume is built as code. [Make yours from this repository](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.md).</sub>
 
-<sub>Version 20261219.213502.BRT</sub>
+<sub>Version 20261230.101922.BRT</sub>

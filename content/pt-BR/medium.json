@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261219.213502.BRT",
+  "version": "20261230.101922.BRT",
   "lang": "pt-BR",
   "size": "medium",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-19",
+  "build_date": "2026-12-30",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidade de produto, atuação junto ao cliente, documentação em primeiro lugar",
@@ -205,7 +205,7 @@
     },
     {
       "id": "independent",
-      "company": "Independent",
+      "company": "Autônomo",
       "title": "Engenheiro de Big Data (freelancer)",
       "client": null,
       "location": "Brasil",
@@ -305,6 +305,44 @@
   ],
   "projects": [
     {
+      "id": "rattle-streaming-poc",
+      "name": "Rattle Streaming PoC",
+      "url": "https://nielsencampos.github.io/rattle-streaming-poc/",
+      "version": "v0.5.0",
+      "start": "dez 2026",
+      "end": "atual",
+      "dates": "dez 2026 – atual",
+      "stack": [
+        "Rattle",
+        "Go",
+        "Python",
+        "Kafka",
+        "PostgreSQL",
+        "MCP",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "bullets": [
+        {
+          "id": "consumers",
+          "text": "Construí, como prova de conceito, um pipeline de streaming do Kafka ao PostgreSQL que processou 4.937.093 registros reais de terremotos sem perder nem repetir nenhum em 9 execuções; núcleo em Rattle, a linguagem com verificação formal da Anthropic.",
+          "tags": [
+            "architect",
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "query-plans",
+          "text": "Aumentei em cerca de 50% a vazão de três consumidores (de ~2.300 para ~3.400–3.600 eventos/s) ao descobrir que o PostgreSQL replanejava ~98% das chamadas e forçar planos genéricos.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dummy-user-manager",
       "name": "Dummy User Manager",
       "url": "https://nielsencampos.github.io/dummy-user-manager/",
@@ -334,14 +372,6 @@
           ]
         },
         {
-          "id": "security",
-          "text": "Segurança testada de ponta a ponta: checagem de senhas vazadas via k-anonymity, nenhuma credencial vazando em logs ou respostas, e network policies do Kubernetes testadas de dentro do cluster.",
-          "tags": [
-            "backend",
-            "architect"
-          ]
-        },
-        {
           "id": "coverage",
           "text": "Cobertura exigida no CI de 97%+ (Python) e 95%+ (Go) em bancos de dados reais, além de QA com Playwright.",
           "tags": [
@@ -354,29 +384,38 @@
       "id": "lotofacil",
       "name": "Lotofácil Data Pipeline",
       "url": "https://nielsencampos.github.io/lotofacil/",
-      "version": "v2.1.1",
+      "version": "v3.0.1",
       "start": "set 2026",
       "end": "atual",
       "dates": "set 2026 – atual",
       "stack": [
         "Python",
         "dbt",
-        "PostgreSQL",
+        "DuckDB",
         "MCP",
         "Docker"
       ],
       "bullets": [
         {
           "id": "medallion",
-          "text": "Pipeline medallion (JSON bruto, bronze, silver em star schema, gold) sobre 3.854 concursos, reconstruível a partir dos arquivos brutos, com testes dbt em todas as camadas e um relatório estatístico em três línguas gerado offline.",
+          "text": "Pipeline medallion (JSON bruto, bronze, silver em star schema, gold) sobre 3.861 concursos, reconstruível a partir dos arquivos brutos, com testes dbt em todas as camadas e um relatório estatístico em três línguas gerado offline.",
           "tags": [
             "analytics",
             "architect"
           ]
         },
         {
+          "id": "duckdb",
+          "text": "Reduzi o dbt run de 46,9 s para 6,5 s ao migrar do PostgreSQL ao DuckDB: 24 tabelas iguais, sem servidor.",
+          "tags": [
+            "analytics",
+            "architect",
+            "backend"
+          ]
+        },
+        {
           "id": "mcp",
-          "text": "Servidor MCP somente leitura para assistentes de IA, por meio de um papel dedicado no banco de dados, distribuído em Docker.",
+          "text": "Servidor MCP somente leitura para assistentes de IA, com limite de 5 s por consulta SQL livre, em Docker.",
           "tags": [
             "fde",
             "backend"
@@ -437,7 +476,7 @@
       "issuer": "Snowflake",
       "issued": "dez 2024",
       "valid_through": "dez 2026",
-      "expired": false
+      "expired": true
     }
   ],
   "languages": [
@@ -564,7 +603,7 @@
         "name": "MCP"
       },
       {
-        "name": "AI agents"
+        "name": "agentes de IA"
       },
       {
         "name": "Claude Code"
@@ -645,6 +684,11 @@
         "topic": "Data Migration",
         "slug": "data-migration",
         "tier": null
+      },
+      {
+        "topic": "Data Streaming",
+        "slug": "data-streaming",
+        "tier": null
       }
     ],
     "python_backend": [
@@ -686,6 +730,11 @@
       {
         "topic": "Go",
         "slug": "go",
+        "tier": null
+      },
+      {
+        "topic": "Formal Verification",
+        "slug": "formal-verification",
         "tier": null
       }
     ],
@@ -797,6 +846,11 @@
       {
         "topic": "AI Agents",
         "slug": "ai-agents",
+        "tier": null
+      },
+      {
+        "topic": "AI-Assisted Development",
+        "slug": "ai-assisted-development",
         "tier": null
       },
       {

@@ -49,7 +49,7 @@ JSON, because the site (Astro) reads it natively. Each file is one `Resume` from
 | `experience` | in the lookback window, with `start`, `end` and `dates` already written in the language; `bullets` of this size and tags |
 | `projects` | only those with a bullet of this size and tags |
 | `education` | without dates or grade (those are PDF `--show` options) |
-| `certifications` | with `expired`, computed on `build_date` |
+| `certifications` | with `expired`, computed on `build_date`: after the month of `valid_through`, or from that month on with `lapsed: true` |
 | `languages`, `skills`, `content`, `interests`, `topics` | `topics` keep their `tier` and get the `slug` of their explanation |
 | `linkedin_about` | the About as written, without pitch or Topics; `null` in a language not in `linkedin_languages` |
 

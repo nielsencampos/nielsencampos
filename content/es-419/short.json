@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261219.213502.BRT",
+  "version": "20261230.101922.BRT",
   "lang": "es-419",
   "size": "short",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-19",
+  "build_date": "2026-12-30",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidad de producto, trato directo con el cliente, documentación primero",
@@ -179,7 +179,7 @@
     },
     {
       "id": "independent",
-      "company": "Independent",
+      "company": "Independiente",
       "title": "Ingeniero de Big Data (freelance)",
       "client": null,
       "location": "Brasil",
@@ -261,7 +261,7 @@
       "issuer": "Snowflake",
       "issued": "dic 2024",
       "valid_through": "dic 2026",
-      "expired": false
+      "expired": true
     }
   ],
   "languages": [
@@ -388,7 +388,7 @@
         "name": "MCP"
       },
       {
-        "name": "AI agents"
+        "name": "agentes de IA"
       },
       {
         "name": "Claude Code"
@@ -460,6 +460,11 @@
         "topic": "Data Migration",
         "slug": "data-migration",
         "tier": null
+      },
+      {
+        "topic": "Data Streaming",
+        "slug": "data-streaming",
+        "tier": null
       }
     ],
     "python_backend": [
@@ -501,6 +506,11 @@
       {
         "topic": "Go",
         "slug": "go",
+        "tier": null
+      },
+      {
+        "topic": "Formal Verification",
+        "slug": "formal-verification",
         "tier": null
       }
     ],
@@ -612,6 +622,11 @@
       {
         "topic": "AI Agents",
         "slug": "ai-agents",
+        "tier": null
+      },
+      {
+        "topic": "AI-Assisted Development",
+        "slug": "ai-assisted-development",
         "tier": null
       },
       {

@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261219.213502.BRT",
+  "version": "20261230.101922.BRT",
   "lang": "en",
   "size": "extended",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-19",
+  "build_date": "2026-12-30",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Product mindset, client-facing, documentation-first",
@@ -425,6 +425,84 @@
   ],
   "projects": [
     {
+      "id": "rattle-streaming-poc",
+      "name": "Rattle Streaming PoC",
+      "url": "https://nielsencampos.github.io/rattle-streaming-poc/",
+      "version": "v0.5.0",
+      "start": "Dec 2026",
+      "end": "Present",
+      "dates": "Dec 2026 – Present",
+      "stack": [
+        "Rattle",
+        "Go",
+        "Python",
+        "Kafka",
+        "PostgreSQL",
+        "MCP",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "bullets": [
+        {
+          "id": "consumers",
+          "text": "Built a proof-of-concept streaming pipeline, Kafka to PostgreSQL, that processed 4,937,093 real earthquake records with none lost or repeated in 9 runs; core in Rattle, Anthropic's formally verified language.",
+          "tags": [
+            "architect",
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "query-plans",
+          "text": "Raised throughput by about 50% in three consumers (~2,300 to ~3,400–3,600 events/s) by finding that PostgreSQL re-planned ~98% of the calls and forcing generic plans.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "ai-agents",
+          "text": "Led AI coding agents (Claude Code) across three parallel language tracks, with 73 ADRs, reviews and planted defects as quality gates, in 166 merged pull requests.",
+          "tags": [
+            "architect",
+            "fde",
+            "backend"
+          ]
+        },
+        {
+          "id": "libraries",
+          "text": "Built 16 Rattle libraries from scratch, including Kafka and PostgreSQL clients (wire codec, CRC32C, SCRAM-SHA-256) and JSON.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "mcp",
+          "text": "Shipped a read-only MCP server in Rattle, proved to send only the SQL written in the program, with 1.0 MiB of peak memory, a 0.17 MB image and the same answers as its Python and Go versions.",
+          "tags": [
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "comparison",
+          "text": "Measured the same consumer in Go, Python and Rattle, 3 runs each: 18 min 10 s, 18 min 34 s and 19 min 36 s on average, with peak memory of 63, 128 and 28 MiB.",
+          "tags": [
+            "analytics",
+            "architect"
+          ]
+        },
+        {
+          "id": "librdkafka",
+          "text": "Isolated a librdkafka failure with a stress test (28 errors in 1,020 runs, 0 in 1,020 on the release candidate) and reported evidence upstream.",
+          "tags": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dummy-user-manager",
       "name": "Dummy User Manager",
       "url": "https://nielsencampos.github.io/dummy-user-manager/",
@@ -482,29 +560,38 @@
       "id": "lotofacil",
       "name": "Lotofácil Data Pipeline",
       "url": "https://nielsencampos.github.io/lotofacil/",
-      "version": "v2.1.1",
+      "version": "v3.0.1",
       "start": "Sep 2026",
       "end": "Present",
       "dates": "Sep 2026 – Present",
       "stack": [
         "Python",
         "dbt",
-        "PostgreSQL",
+        "DuckDB",
         "MCP",
         "Docker"
       ],
       "bullets": [
         {
           "id": "medallion",
-          "text": "Medallion pipeline (raw JSON, bronze, silver star schema, gold) over 3,854 draws, rebuildable from raw files, with dbt tests on every layer and a trilingual statistics report built offline.",
+          "text": "Medallion pipeline (raw JSON, bronze, silver star schema, gold) over 3,861 draws, rebuildable from raw files, with dbt tests on every layer and a trilingual statistics report built offline.",
           "tags": [
             "analytics",
             "architect"
           ]
         },
         {
+          "id": "duckdb",
+          "text": "Cut dbt run time from 46.9 s to 6.5 s by migrating from PostgreSQL to DuckDB: 24 identical tables, no server.",
+          "tags": [
+            "analytics",
+            "architect",
+            "backend"
+          ]
+        },
+        {
           "id": "mcp",
-          "text": "Read-only MCP server for AI assistants through a dedicated database role, shipped in Docker.",
+          "text": "Read-only MCP server for AI assistants, with a 5-second limit per free SQL query, shipped in Docker.",
           "tags": [
             "fde",
             "backend"
@@ -572,7 +659,7 @@
       "issuer": "Snowflake",
       "issued": "Dec 2024",
       "valid_through": "Dec 2026",
-      "expired": false
+      "expired": true
     }
   ],
   "languages": [
@@ -800,6 +887,11 @@
         "topic": "Data Migration",
         "slug": "data-migration",
         "tier": null
+      },
+      {
+        "topic": "Data Streaming",
+        "slug": "data-streaming",
+        "tier": null
       }
     ],
     "python_backend": [
@@ -841,6 +933,11 @@
       {
         "topic": "Go",
         "slug": "go",
+        "tier": null
+      },
+      {
+        "topic": "Formal Verification",
+        "slug": "formal-verification",
         "tier": null
       }
     ],
@@ -952,6 +1049,11 @@
       {
         "topic": "AI Agents",
         "slug": "ai-agents",
+        "tier": null
+      },
+      {
+        "topic": "AI-Assisted Development",
+        "slug": "ai-assisted-development",
         "tier": null
       },
       {

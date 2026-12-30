@@ -31,9 +31,9 @@ def country_keys(identity: Identity) -> dict[str, KeyPath]:
 
 def source_texts(data: CVData, linkedin: bool = True) -> dict[KeyPath, str]:
     """Every text that is translated, by its key path. Names (companies, schools, products,
-    technologies) are not: they are written the same in every language. linkedin: False for a
-    language without LinkedIn texts (cv.toml's linkedin_languages), which needs no LINKEDIN_ONLY
-    text."""
+    technologies) are not: they are written the same in every language, but for optional_texts().
+    linkedin: False for a language without LinkedIn texts (cv.toml's linkedin_languages), which
+    needs no LINKEDIN_ONLY text."""
     texts: dict[KeyPath, str] = {}
     identity = data.identity
     for field in ("headline", "tagline", "pitch", "work_mode"):
@@ -66,6 +66,18 @@ def source_texts(data: CVData, linkedin: bool = True) -> dict[KeyPath, str]:
         texts[("interests", interest.id, "name")] = interest.name
     if linkedin:
         texts[("linkedin", "about")] = data.linkedin.about
+    return texts
+
+
+def optional_texts(data: CVData) -> dict[KeyPath, str]:
+    """The names that a translation may write in its language, and need not: a company that is a
+    description ("Independent"), a skill that is a common noun ("AI agents"). Without a
+    translation, they are written as in the main file."""
+    texts: dict[KeyPath, str] = {
+        ("experience", exp.id, "company"): exp.company for exp in data.experience
+    }
+    for group in data.skills.values():
+        texts |= {("skills", skill.name): skill.name for skill in group}
     return texts
 
 

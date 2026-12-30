@@ -1,11 +1,11 @@
 {
   "format": 4,
-  "version": "20261219.213502.BRT",
+  "version": "20261230.101922.BRT",
   "lang": "es-419",
   "size": "extended",
   "tags": [],
   "channel": "site",
-  "build_date": "2026-12-19",
+  "build_date": "2026-12-30",
   "identity": {
     "name": "Nielsen Mendes Campos",
     "headline": "Data Platform Engineer · Mentalidad de producto, trato directo con el cliente, documentación primero",
@@ -287,7 +287,7 @@
     },
     {
       "id": "independent",
-      "company": "Independent",
+      "company": "Independiente",
       "title": "Ingeniero de Big Data (freelance)",
       "client": null,
       "location": "Brasil",
@@ -425,6 +425,84 @@
   ],
   "projects": [
     {
+      "id": "rattle-streaming-poc",
+      "name": "Rattle Streaming PoC",
+      "url": "https://nielsencampos.github.io/rattle-streaming-poc/",
+      "version": "v0.5.0",
+      "start": "dic 2026",
+      "end": "actualidad",
+      "dates": "dic 2026 – actualidad",
+      "stack": [
+        "Rattle",
+        "Go",
+        "Python",
+        "Kafka",
+        "PostgreSQL",
+        "MCP",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "bullets": [
+        {
+          "id": "consumers",
+          "text": "Construí, como prueba de concepto, un pipeline de streaming de Kafka a PostgreSQL que procesó 4.937.093 registros reales de sismos sin perder ni repetir ninguno en 9 ejecuciones; núcleo en Rattle, el lenguaje con verificación formal de Anthropic.",
+          "tags": [
+            "architect",
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "query-plans",
+          "text": "Aumenté cerca de un 50% el rendimiento de tres consumidores (de ~2.300 a ~3.400–3.600 eventos/s) al descubrir que PostgreSQL replanificaba ~98% de las llamadas y forzar planes genéricos.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "ai-agents",
+          "text": "Lideré agentes de IA de programación (Claude Code) en tres frentes paralelos, uno por lenguaje, con 73 ADR, revisiones y defectos plantados como criterios de calidad, en 166 pull requests aceptados.",
+          "tags": [
+            "architect",
+            "fde",
+            "backend"
+          ]
+        },
+        {
+          "id": "libraries",
+          "text": "Construí desde cero 16 bibliotecas en Rattle, incluidos clientes de Kafka y PostgreSQL (códec del protocolo, CRC32C, SCRAM-SHA-256) y JSON.",
+          "tags": [
+            "backend",
+            "architect"
+          ]
+        },
+        {
+          "id": "mcp",
+          "text": "Entregué un servidor MCP de solo lectura en Rattle, con demostración de que solo envía el SQL escrito en el programa, un pico de memoria de 1,0 MiB, una imagen de 0,17 MB y las mismas respuestas que las versiones en Python y Go.",
+          "tags": [
+            "backend",
+            "fde"
+          ]
+        },
+        {
+          "id": "comparison",
+          "text": "Medí el mismo consumidor en Go, Python y Rattle, con 3 ejecuciones de cada uno: 18 min 10 s, 18 min 34 s y 19 min 36 s en promedio, con un pico de memoria de 63, 128 y 28 MiB.",
+          "tags": [
+            "analytics",
+            "architect"
+          ]
+        },
+        {
+          "id": "librdkafka",
+          "text": "Aislé una falla de librdkafka con una prueba de estrés (28 errores en 1.020 ejecuciones, 0 en 1.020 en la versión candidata) y envié evidencia al proyecto.",
+          "tags": [
+            "backend"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dummy-user-manager",
       "name": "Dummy User Manager",
       "url": "https://nielsencampos.github.io/dummy-user-manager/",
@@ -482,29 +560,38 @@
       "id": "lotofacil",
       "name": "Lotofácil Data Pipeline",
       "url": "https://nielsencampos.github.io/lotofacil/",
-      "version": "v2.1.1",
+      "version": "v3.0.1",
       "start": "sep 2026",
       "end": "actualidad",
       "dates": "sep 2026 – actualidad",
       "stack": [
         "Python",
         "dbt",
-        "PostgreSQL",
+        "DuckDB",
         "MCP",
         "Docker"
       ],
       "bullets": [
         {
           "id": "medallion",
-          "text": "Pipeline medallion (JSON en bruto, bronze, silver en star schema, gold) sobre 3.854 sorteos, reconstruible desde los archivos en bruto, con pruebas dbt en todas las capas y un reporte estadístico en tres idiomas generado offline.",
+          "text": "Pipeline medallion (JSON en bruto, bronze, silver en star schema, gold) sobre 3.861 sorteos, reconstruible desde los archivos en bruto, con pruebas dbt en todas las capas y un reporte estadístico en tres idiomas generado offline.",
           "tags": [
             "analytics",
             "architect"
           ]
         },
         {
+          "id": "duckdb",
+          "text": "Reduje dbt run de 46,9 s a 6,5 s al migrar de PostgreSQL a DuckDB: 24 tablas idénticas, sin servidor.",
+          "tags": [
+            "analytics",
+            "architect",
+            "backend"
+          ]
+        },
+        {
           "id": "mcp",
-          "text": "Servidor MCP de solo lectura para asistentes de IA, mediante un rol dedicado en la base de datos, distribuido en Docker.",
+          "text": "Servidor MCP de solo lectura para asistentes de IA, con límite de 5 s por consulta SQL libre, en Docker.",
           "tags": [
             "fde",
             "backend"
@@ -572,7 +659,7 @@
       "issuer": "Snowflake",
       "issued": "dic 2024",
       "valid_through": "dic 2026",
-      "expired": false
+      "expired": true
     }
   ],
   "languages": [
@@ -699,7 +786,7 @@
         "name": "MCP"
       },
       {
-        "name": "AI agents"
+        "name": "agentes de IA"
       },
       {
         "name": "Claude Code"
@@ -800,6 +887,11 @@
         "topic": "Data Migration",
         "slug": "data-migration",
         "tier": null
+      },
+      {
+        "topic": "Data Streaming",
+        "slug": "data-streaming",
+        "tier": null
       }
     ],
     "python_backend": [
@@ -841,6 +933,11 @@
       {
         "topic": "Go",
         "slug": "go",
+        "tier": null
+      },
+      {
+        "topic": "Formal Verification",
+        "slug": "formal-verification",
         "tier": null
       }
     ],
@@ -952,6 +1049,11 @@
       {
         "topic": "AI Agents",
         "slug": "ai-agents",
+        "tier": null
+      },
+      {
+        "topic": "AI-Assisted Development",
+        "slug": "ai-assisted-development",
         "tier": null
       },
       {

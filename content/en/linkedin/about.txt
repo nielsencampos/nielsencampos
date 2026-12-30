@@ -21,10 +21,10 @@ Open source, built as products
 Outside work: astronomy, chess, and power metal, where I sing, play keyboards and write as Philosoverse. I also co-create "Tu tens dados em casa?", a channel about data told with humor.
 
 Topics
-Data Platform: Data Platform Engineering | Data Architecture | Data Engineering | Medallion Architecture | Data Quality | Data Governance | Data Modeling | Change Data Capture | Data Migration
-Python Backend: Python | FastAPI | Pydantic | REST | OpenAPI | pytest | Streamlit | Go
+Data Platform: Data Platform Engineering | Data Architecture | Data Engineering | Medallion Architecture | Data Quality | Data Governance | Data Modeling | Change Data Capture | Data Migration | Data Streaming
+Python Backend: Python | FastAPI | Pydantic | REST | OpenAPI | pytest | Streamlit | Go | Formal Verification
 Data Stack: Snowflake | dbt | Airflow | Databricks | Unity Catalog | Delta Live Tables | Spark | Kafka | PostgreSQL | MySQL | Teradata
 Cloud Delivery: AWS | Azure | Microsoft Fabric | Docker | Kubernetes | Helm | Terraform | CI/CD | GitHub Actions
-AI: AI Agents | MCP | Claude Code | Snowflake Cortex Code | LLM Integration
+AI: AI Agents | AI-Assisted Development | MCP | Claude Code | Snowflake Cortex Code | LLM Integration
 Product and Client: Product Thinking | Client-Facing Delivery | Technical Documentation
 Leadership: Technical Leadership | Mentoring | Solution Architecture | Forward Deployed Engineering

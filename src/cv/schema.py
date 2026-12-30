@@ -232,10 +232,16 @@ class Certification(Model):
     issuer: Text
     issued: Month
     valid_through: Month | None = None
+    # The day it ended, inside the month of valid_through, has passed: expired from that month on.
+    lapsed: bool = False
 
     def expired(self, on: date) -> bool:
-        """Computed at build, never typed: valid through the last day of valid_through."""
-        return self.valid_through is not None and on > self.valid_through.last_day
+        """Computed at build: valid through the last day of valid_through or, when lapsed, until
+        that month."""
+        end = self.valid_through
+        if end is None:
+            return False
+        return on > end.last_day or (self.lapsed and (on.year, on.month) == (end.year, end.month))
 
 
 class LanguageSkill(Model):

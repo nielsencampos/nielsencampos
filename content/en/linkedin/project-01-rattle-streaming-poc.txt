@@ -1,0 +1,14 @@
+Name: Rattle Streaming PoC
+Start: Dec 2026
+End: Present
+URL: https://nielsencampos.github.io/rattle-streaming-poc/
+Skills: Rattle, Go, Python, Kafka, PostgreSQL, MCP, Docker, GitHub Actions
+
+Description:
+• Built a proof-of-concept streaming pipeline, Kafka to PostgreSQL, that processed 4,937,093 real earthquake records with none lost or repeated in 9 runs; core in Rattle, Anthropic's formally verified language.
+• Raised throughput by about 50% in three consumers (~2,300 to ~3,400–3,600 events/s) by finding that PostgreSQL re-planned ~98% of the calls and forcing generic plans.
+• Led AI coding agents (Claude Code) across three parallel language tracks, with 73 ADRs, reviews and planted defects as quality gates, in 166 merged pull requests.
+• Built 16 Rattle libraries from scratch, including Kafka and PostgreSQL clients (wire codec, CRC32C, SCRAM-SHA-256) and JSON.
+• Shipped a read-only MCP server in Rattle, proved to send only the SQL written in the program, with 1.0 MiB of peak memory, a 0.17 MB image and the same answers as its Python and Go versions.
+• Measured the same consumer in Go, Python and Rattle, 3 runs each: 18 min 10 s, 18 min 34 s and 19 min 36 s on average, with peak memory of 63, 128 and 28 MiB.
+• Isolated a librdkafka failure with a stress test (28 errors in 1,020 runs, 0 in 1,020 on the release candidate) and reported evidence upstream.

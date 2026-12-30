@@ -134,7 +134,8 @@ certifications:
     name: Example Cloud Data Engineer
     issuer: Example Cloud
     issued: 2024-05
-    valid_through: 2027-05   # expired or not is computed at build
+    valid_through: 2027-05   # expired or not is computed at build, after the last day of the month
+    # lapsed: true           # its day in that month has passed: expired from that month on
 
 languages:
   - {name: English, level: Native}

@@ -50,7 +50,7 @@ mais o `"format"`, que sobe quando o formato muda:
 | `experience` | dentro da janela de lookback, com `start`, `end` e `dates` já escritos na língua; os `bullets` deste tamanho e destas tags |
 | `projects` | só os que têm um bullet deste tamanho e destas tags |
 | `education` | sem datas nem nota (essas são opções `--show` do PDF) |
-| `certifications` | com `expired`, calculado na `build_date` |
+| `certifications` | com `expired`, calculado na `build_date`: depois do mês de `valid_through`, ou já nesse mês com `lapsed: true` |
 | `languages`, `skills`, `content`, `interests`, `topics` | `topics` mantêm o `tier` e ganham o `slug` da sua explicação |
 | `linkedin_about` | o Sobre como foi escrito, sem o pitch nem o bloco de tópicos; `null` numa língua fora de `linkedin_languages` |
 

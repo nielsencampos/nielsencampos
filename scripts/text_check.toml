@@ -61,6 +61,7 @@ all = [
     "Cláudio", "MWAA", "MSK", "DMS", "DevOps", "Gateway", "ORC", "Snappy", "QA", "amd64", "arm64",
     "analytics", "associates", "autoscaling", "hotfixes", "ticker", "telecom", "sanity", "stored",
     "procedures", "premise", "power", "anonymity", "rebuildable", "ADRs",
+    "Rattle", "DuckDB", "librdkafka", "MiB", "CRC32C", "SCRAM",
 ]
 en-US = [
     # Portuguese names in the English resume: the channel "Tu tens dados em casa?", Sem Parar.
@@ -73,6 +74,8 @@ en-US = [
 pt-BR = [
     # The Portuguese resume: words of the trade and "3ª semana".
     "reconstruível", "deduplicavam", "ª",
+    # The command "dbt run".
+    "run",
     # Past tense of "mentorar": "Mentorei" in the example's translation, "Mentorou" in the committed
     # content/ until the owner's translation is in the first person too.
     "Mentorei", "Mentorou",
@@ -111,7 +114,9 @@ pt-BR = [
 es-419 = [
     # The Spanish resume: Portuguese names (the channel, Sem Parar) and words of the trade.
     "tens", "em", "casa", "Sem", "Parar", "cocreador", "deduplicaban", "deduplicación",
-    "reconstruible", "semisénior",
+    "reconstruible", "semisénior", "códec", "replanificaba",
+    # The command "dbt run".
+    "run",
     # Git and GitHub, as Latin American developers write them.
     "git", "tag", "tags", "releases", "builds", "Commits", "main", "Actions", "action", "deploy",
     "runners", "skill",

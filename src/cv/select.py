@@ -212,6 +212,10 @@ class Translator:
         except KeyError:
             raise BuildError(f"{self.lang}: {'.'.join(key)}: not translated") from None
 
+    def optional(self, key: KeyPath, text: str) -> str:
+        """A name of i18n.optional_texts(): as in the main file when it has no translation."""
+        return self.texts.get(key, text)
+
 
 def public_identity(data: CVData, t: Translator) -> PublicIdentity:
     identity = data.identity
@@ -277,7 +281,7 @@ def select(
         experience.append(
             ExperienceView(
                 id=exp.id,
-                company=exp.company,
+                company=t.optional(("experience", exp.id, "company"), exp.company),
                 title=t(("experience", exp.id, "title"), exp.title),
                 client=exp.client,
                 location=t(("experience", exp.id, "location"), exp.location),
@@ -368,7 +372,8 @@ def select(
             for lang_ in data.languages
         ],
         skills={
-            group: [SkillView(name=s.name) for s in skills] for group, skills in data.skills.items()
+            group: [SkillView(name=t.optional(("skills", s.name), s.name)) for s in skills]
+            for group, skills in data.skills.items()
         },
         content=[
             ContentView(

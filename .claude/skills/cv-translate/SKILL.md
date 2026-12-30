@@ -65,7 +65,7 @@ for lang in config.translations:
             print(f"{lang} MISSING  {i18n.dotted(key)}")
         elif digits(text) != digits(done[key]):
             print(f"{lang} NUMBERS  {i18n.dotted(key)}")
-    for key in sorted(done.keys() - source.keys() - set(i18n.LINKEDIN_ONLY)):
+    for key in sorted(done.keys() - source.keys() - {*i18n.LINKEDIN_ONLY, *i18n.optional_texts(data)}):
         private = key[:2] == ("identity", "countries")
         print(f"{lang} LEFTOVER {i18n.dotted(key[:2] if private else key)}")
 EOF
@@ -98,7 +98,8 @@ owner may have chosen that wording.
 - **Same facts.** Every number, unit, date, name, team size and duration as
   in the English. Number format of the language: `1.400+` and `7,32` in pt-BR
   and es-419, where the English has `1,400+` and `7.32`.
-- **Names stay as they are:** companies, clients, schools, products,
+- **Names stay as they are** (but for the optional keys of `i18n.optional_texts`, a company or a
+  skill that is a description, such as "AI agents", when the owner asks): companies, clients, schools, products,
   projects, technologies, certifications, and the stack (`Snowflake`, `dbt`,
   `Apache Airflow`, `Delta Live Tables`). Keywords that job posts in that
   language keep in English stay in English ("pipeline", "data quality" only
