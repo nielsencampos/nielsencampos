@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261230.095356.BRT",
+  "version": "20261230.100803.BRT",
   "lang": "pt-BR",
   "size": "medium",
   "tags": [],
@@ -205,7 +205,7 @@
     },
     {
       "id": "independent",
-      "company": "Independent",
+      "company": "Autônomo",
       "title": "Engenheiro de Big Data (freelancer)",
       "client": null,
       "location": "Brasil",
@@ -603,7 +603,7 @@
         "name": "MCP"
       },
       {
-        "name": "AI agents"
+        "name": "agentes de IA"
       },
       {
         "name": "Claude Code"

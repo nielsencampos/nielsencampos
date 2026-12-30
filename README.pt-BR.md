@@ -45,7 +45,7 @@ Cliente: Santander
 
 - Construí em Python o primeiro motor Spark num cluster Cloudera on-premises para um produto confidencial do Santander: todas as transformações de dados em 10 minutos, num ambiente bancário restrito, agendado com Control-M.
 
-### Engenheiro de Big Data (freelancer) · Independent
+### Engenheiro de Big Data (freelancer) · Autônomo
 
 ago 2018 – jan 2020 · Brasil
 
@@ -64,7 +64,7 @@ mar 2015 – jun 2017 · São Paulo, Brasil
 - **Dados:** Snowflake, dbt, Airflow, Databricks, Unity Catalog, Delta Live Tables, Spark, Kafka, Debezium, PostgreSQL, MySQL, Teradata
 - **Nuvem e infraestrutura:** AWS, Azure, Microsoft Fabric, Azure DevOps, Docker, Kubernetes, Helm, Terraform, GitHub Actions
 - **Backend:** FastAPI, Pydantic, REST, OpenAPI, Streamlit
-- **IA:** MCP, AI agents, Claude Code
+- **IA:** MCP, agentes de IA, Claude Code
 - **Qualidade:** pytest, Great Expectations, Playwright, Ruff, Pyright
 
 ## Formação
@@ -83,4 +83,4 @@ Português (Nativo) · Inglês (C1) · Espanhol (Básico) · Japonês (Elementar
 
 <sub>Este currículo é feito como código. [Faça o seu a partir deste repositório](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.pt-BR.md).</sub>
 
-<sub>Versão 20261230.095356.BRT</sub>
+<sub>Versão 20261230.100803.BRT</sub>
