@@ -1,6 +1,6 @@
 {
   "format": 4,
-  "version": "20261230.100803.BRT",
+  "version": "20261230.101922.BRT",
   "lang": "en",
   "size": "extended",
   "tags": [],
@@ -659,7 +659,7 @@
       "issuer": "Snowflake",
       "issued": "Dec 2024",
       "valid_through": "Dec 2026",
-      "expired": false
+      "expired": true
     }
   ],
   "languages": [

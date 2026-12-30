@@ -73,7 +73,7 @@ mar 2015 – jun 2017 · São Paulo, Brasil
 
 ## Certificações
 
-- SnowPro Advanced: Data Engineer · Snowflake · dez 2024 (válida até dez 2026)
+- SnowPro Advanced: Data Engineer · Snowflake · dez 2024 (expirada dez 2026)
 
 ## Idiomas
 
@@ -83,4 +83,4 @@ Português (Nativo) · Inglês (C1) · Espanhol (Básico) · Japonês (Elementar
 
 <sub>Este currículo é feito como código. [Faça o seu a partir deste repositório](https://github.com/nielsencampos/nielsencampos/blob/HEAD/docs/template.pt-BR.md).</sub>
 
-<sub>Versão 20261230.100803.BRT</sub>
+<sub>Versão 20261230.101922.BRT</sub>
