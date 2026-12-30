@@ -50,7 +50,7 @@ JSON, porque el sitio (Astro) lo lee de forma nativa. Cada archivo es un `Resume
 | `experience` | dentro de la ventana de `lookback`, con `start`, `end` y `dates` ya escritos en el idioma; las `bullets` de este tamaño y estos tags |
 | `projects` | solo los que tienen una viñeta de este tamaño y estos tags |
 | `education` | sin fechas ni nota (esas son opciones `--show` del PDF) |
-| `certifications` | con `expired`, calculado sobre `build_date` |
+| `certifications` | con `expired`, calculado sobre `build_date`: después del mes de `valid_through`, o ya en ese mes con `lapsed: true` |
 | `languages`, `skills`, `content`, `interests`, `topics` | `topics` conservan su `tier` y reciben el `slug` de su explicación |
 | `linkedin_about` | el Acerca de tal como está escrito, sin pitch ni el bloque de temas; `null` en un idioma fuera de `linkedin_languages` |
 

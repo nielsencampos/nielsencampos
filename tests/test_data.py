@@ -169,6 +169,11 @@ def test_certification_expiry() -> None:
     assert not cert.expired(date(2027, 5, 31))
     assert cert.expired(date(2027, 6, 1))
     assert not cert.model_copy(update={"valid_through": None}).expired(date(2100, 1, 1))
+    lapsed = cert.model_copy(update={"lapsed": True})
+    assert not lapsed.expired(date(2027, 4, 30))
+    assert lapsed.expired(date(2027, 5, 1))
+    assert lapsed.expired(date(2027, 6, 1))
+    assert not lapsed.model_copy(update={"valid_through": None}).expired(date(2100, 1, 1))
 
 
 # --- load errors -------------------------------------------------------------------------------
