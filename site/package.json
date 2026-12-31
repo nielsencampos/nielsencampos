@@ -13,8 +13,8 @@
     "example": "cd .. && uv run cv build --size extended --data example_data.yml --out build/example && cd site && CV_CONTENT=build/example/content npm run build"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.3",
-    "astro": "7.5.2"
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3"
   },
   "overrides": {
     "css-what": "8.1.0",
